@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고프랑 구매대행 안내</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F6F2;--card:#FFFFFF;--ink:#22272E;--mut:#6D7680;--blue:#2D55A5;--tint:#EDF1FA;--line:#DFE2DC;--ok:#2E7D4F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans KR',sans-serif;line-height:1.6;font-size:15px}
+.wrap{max-width:620px;margin:0 auto;padding:28px 18px 64px}
+h1,h2{line-height:1.3;letter-spacing:-.01em}
+input[type=number]{font-family:inherit;font-size:16px;color:var(--ink)}
+a{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.brand{font-weight:700;color:var(--blue);font-size:14px;letter-spacing:.14em}
+header h1{font-size:25px;font-weight:700;margin:6px 0 4px}
+header p{color:var(--mut);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px}
+.tabs button{font-family:inherit;font-size:14px;font-weight:600;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+<header>
+  <div class="brand">GOFRANCE 고프랑</div>
+  <h1>고프랑 구매대행 안내</h1>
+  <p>해당하시는 구매대행 종류를 선택해 주세요.</p>
+  <div class="tabs" role="tablist">
+    <button id="tabAbout" class="on" role="tab" aria-selected="true">고프랑 소개<br><small>왜 고프랑인가요?</small></button>
+    <button id="tabUsed" role="tab" aria-selected="false">중고 구매대행<br><small>르봉꾸앙 · 빈테드</small></button>
+    <button id="tabNew" role="tab" aria-selected="false">일반 구매대행<br><small>신품 · 브랜드 · 전문용품</small></button>
+  </div>
+</header>
+
+<style>
+.view{display:none}
+.view.on{display:block}
+.vtitle{font-size:19px;font-weight:700;margin-top:26px}
+.vsub{color:var(--mut);font-size:13.5px;margin-top:2px}
+.info{margin-top:18px}
+.info h2{font-size:17px;margin-bottom:12px}
+.info ol{padding-left:20px;display:grid;gap:10px;font-size:14px}
+.info ol li b{font-weight:600}
+.info .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:14.5px;margin-bottom:8px}
+.note ul{padding-left:18px;font-size:13.5px;color:var(--mut);display:grid;gap:6px}
+</style>
+
+<!-- ───────── 고프랑 소개 ───────── -->
+<style>
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;font-size:14px}
+.about-card h2{font-size:16px;margin-bottom:8px}
+.about-card p{color:var(--mut);font-size:13.5px}
+.about-card p b{color:var(--ink);font-weight:600}
+.diff{list-style:none;margin-top:10px;display:grid;gap:8px}
+.diff li{padding-left:20px;position:relative;font-size:13.5px;color:var(--mut)}
+.diff li::before{content:"·";position:absolute;left:6px;color:var(--blue);font-weight:700}
+.diff li b{color:var(--ink);font-weight:600}
+.incl{background:var(--blue);color:#fff;border-radius:14px;padding:20px 18px;margin-top:16px}
+.incl h2{font-size:16px;margin-bottom:12px}
+.incl ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.incl li{padding-left:24px;position:relative}
+.incl li::before{content:"✓";position:absolute;left:0;font-weight:700}
+</style>
+<div class="view on" id="viewAbout">
+<div class="vtitle">왜 고프랑 구매대행일까요?</div>
+
+<section class="about-card">
+  <h2>고프랑 구매대행의 차별점</h2>
+  <ul class="diff">
+    <li><b>명품 · 고가 제품 · 까다로운 물품도 안전하게</b> — 다각도 검수 사진과 동영상, 안전 포장으로 고가 거래도 믿고 맡기실 수 있습니다</li>
+    <li>브랜드 공식 사이트·부티크의 <b>신품 구매</b>부터, 현지 업체 컨택·전화 문의가 필요한 <b>전문 물품, 고가 장비·기계</b>까지 진행합니다</li>
+    <li><b>개인·사업자 모두</b> 이용 가능 · 사업자 통관 업무도 가능합니다 (사업자 통관 시 미리 문의)</li>
+  </ul>
+</section>
+
+<section class="about-card">
+  <h2>르봉꾸앙(Le bon coin)이 무엇인가요?</h2>
+  <p>빈티지 가구와 조명, 그릇, 명품부터 기계·장비까지 — <b>어디서도 구할 수 없는 모든 것이 다 있는 프랑스 최대 중고 거래 사이트</b>입니다. 다만 프랑스 현지에서만 거래할 수 있어 해외 직구가 불가능하고, 판매자와 프랑스어로 직접 소통해야 해서 진입장벽이 높습니다. 고프랑이 현지에서 판매자와 직접 소통, 구매·수령하여 <b>사기 우려 없이 안전하게</b> 이용하실 수 있습니다.</p>
+</section>
+
+<section class="incl">
+  <h2>고프랑 수수료에는 이 모든 것이 포함됩니다</h2>
+  <ul>
+    <li>구매·결제 대행</li>
+    <li>판매자 소통 (프랑스어)</li>
+    <li>주문·배송 관리</li>
+    <li>검수 사진 다각도 8장 이상 · 고가 제품 동영상 촬영</li>
+    <li>경제적·안전한 포장 방법 안내</li>
+  </ul>
+</section>
+</div>
+
+<!-- ───────── 중고 구매대행 ───────── -->
+<div class="view" id="viewUsed">
+<div class="vtitle">르봉꾸앙(Le bon coin) · 빈테드(Vinted) 및 중고제품 구매대행</div>
+
+<section class="info">
+  <h2>수수료 안내</h2>
+  <ol>
+    <li><b>고프랑 구매·조율 수수료</b><div class="sub">500€ 미만 30€ · 1,000€ 미만 6% · 1,000€ 이상 5%<br>판매자·사이트별 각각 계산, 합산 X — 예) 같은 판매자에게 여러 개 주문 30€ / 판매자 3곳 주문 30€×3</div></li>
+    <li><b>봉꾸앙 사이트 결제 수수료</b><div class="sub">봉꾸앙 시스템 안전 결제 · 물품 금액의 5.5%</div></li>
+    <li><b>봉꾸앙 배송비 (별도)</b><div class="sub">파리 내 소형 15€~ (픽업포인트 도착·픽업 포함) · 고가·대형은 건별 확인</div></li>
+    <li><b>국제배송비</b><div class="sub">도착 후 실측·포장하여 안내 · 가장 경제적이고 안전한 방식으로 포장</div></li>
+    <li><b>세금</b><div class="sub">150€ 미만 면세 · 150€ 이상은 FTA 관세 면제, 부가세 10%만 (유럽 원산지)</div></li>
+    <li><b>결제 방법</b><div class="sub">① 한화 송금 (우리은행) · ② 유로 송금 (프랑스 법인계좌)</div></li>
+  </ol>
+  <div class="note">
+    <h3>구매 전 꼭 확인해 주세요</h3>
+    <ul>
+      <li>중고 거래 특성상 진·가품 여부와 물품 상태는 보증이 어렵습니다.</li>
+      <li>송금 후 구매 진행 중에는 취소·환불이 불가합니다.</li>
+      <li>반품은 물품 파손 시에만 가능하며, 반품 정책 및 환불은 르봉꾸앙 정책에 따릅니다.</li>
+      <li>판매자와의 흥정·네고 요청은 불가합니다.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>배송 기간 안내</h3>
+    <ul style="list-style:none;padding-left:0">
+      <li>① 결제 후 판매자 발송 — 1주 이내</li>
+      <li>② 고프랑 창고 도착 — 4~7일 · 도착 후 검수 사진 전달</li>
+      <li>③ 한국행 국제배송 시작</li>
+      <li>④ 통관 후 우체국 인계 → 자택 배송 (150유로 이상은 세금 납부 후 인계)</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.lead{margin-top:26px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px}
+.lead b{font-weight:600}
+.lead .sub{color:var(--mut);font-size:13px;margin-top:3px}
+</style>
+<section class="lead">
+  <b>대략적인 견적 확인을 원하시면 하단 견적서를 활용해 주세요.</b>
+  <div class="sub">실제 거래 시 배송 가능 여부, 픽업 필요 여부에 따라 배송비는 달라질 수 있습니다.</div>
+</section>
+
+<style>
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:14px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--mut);font-size:12.5px;margin-top:5px}
+.euro{position:relative}
+.euro input{width:100%;padding:12px 14px 12px 38px;border:1.5px solid var(--line);border-radius:10px;background:#FCFCFA}
+.euro input:focus{outline:none;border-color:var(--blue)}
+.euro::before{content:"€";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}
+</style>
+<section class="calc">
+  <div class="field">
+    <label for="price">물품 금액</label>
+    <div class="euro"><input type="number" id="price" inputmode="decimal" min="0" step="0.01" placeholder="예: 350"></div>
+    <div class="hint">봉꾸앙·빈테드에 표시된 판매 가격(유로)을 입력해 주세요.</div>
+  </div>
+</section>
+
+<style>
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
+.receipt h2{font-size:15px;padding:16px 20px 0}
+.rows{padding:10px 20px 16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row .l{color:var(--mut)}.row .l b{color:var(--ink);font-weight:600}
+.row:last-child{border-bottom:none}
+.total{background:var(--tint);padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline}
+.total .cap{font-weight:600;font-size:14px}
+.total .amt{font-size:27px;font-weight:700;color:var(--blue)}
+.krw{padding:0 20px 16px;background:var(--tint);font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.krw input{width:88px;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px}
+.aftr{padding:14px 20px 18px;border-top:1px solid var(--line)}
+.aftr h3{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.aftr ul{list-style:none}
+.aftr li{font-size:13px;color:var(--mut);padding:4px 0;display:flex;justify-content:space-between;gap:10px}
+.aftr li span:last-child{color:var(--ink);font-weight:500;text-align:right;white-space:nowrap}
+.tax-free{color:var(--ok)!important}
+</style>
+<section class="receipt">
+  <h2>1차 결제 예상 금액 (송금 시점)</h2>
+  <div class="rows">
+    <div class="row"><span class="l">물품 금액</span><span class="num" id="rPrice">—</span></div>
+    <div class="row"><span class="l">봉꾸앙 배송비 <b>15€~</b> (파리 내 소형 기준 · 픽업포인트 도착·픽업 포함)</span><span class="num" id="rShip">—</span></div>
+    <div class="row"><span class="l">사이트 결제 수수료 <b>물품 금액의 5.5%</b></span><span class="num" id="rSite">—</span></div>
+    <div class="row"><span class="l">고프랑 구매·조율 수수료 <b id="rFeeRule"></b></span><span class="num" id="rGof">—</span></div>
+  </div>
+  <div class="total"><span class="cap">합계</span><span style="text-align:right"><span class="amt num" id="rTotal">€ 0.00</span><br><span class="amt num" id="rTotalKrw" style="color:var(--ink)">0원</span></span></div>
+  <div class="krw">적용 환율: 1€ = <b class="num" id="fxShow"></b>원 <span id="fxInfo"></span></div>
+  <div class="aftr">
+    <h3>별도 확인·안내되는 비용</h3>
+    <ul>
+      <li><span>고프랑 직접 픽업 · 지방 픽업</span><span>건별 확인 필요</span></li>
+      <li><span>국제배송비 (한국행)</span><span>물품 도착 후 실측·포장하여 안내</span></li>
+      <li><span>재포장 박스비용</span><span>별도 (특수포장은 추가 청구)</span></li>
+      <li><span>세금 (한국 통관 시)</span><span id="rTax">—</span></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<!-- ───────── 새상품 · 명품 일반 구매대행 ───────── -->
+<style>
+.flow{list-style:none;margin-top:14px;display:grid;gap:0}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;position:relative}
+.flow li+li{margin-top:22px}
+.flow li+li::before{content:"+";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:22px;height:22px;line-height:22px;text-align:center;color:var(--mut);font-weight:600}
+.flow b{font-weight:600;font-size:14.5px}
+.flow .sub{color:var(--mut);font-size:13px;margin-top:3px}
+.feebox{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:14px}
+.feebox b{font-weight:600}
+.feebox ul{list-style:none;margin-top:8px;display:grid;gap:6px;font-size:13.5px}
+.feebox li{display:flex;justify-content:space-between;gap:12px}
+.feebox li span:last-child{font-weight:600;color:var(--blue);text-align:right;white-space:nowrap}
+</style>
+<div class="view" id="viewNew">
+<div class="vtitle">일반 구매대행</div>
+<div class="vsub">신품, 브랜드 제품, 기계·전문용품 등 프랑스 온라인 사이트와 업체를 통한 구매를 대행해 드립니다. 아래 내용 확인 후 카카오톡으로 컨펌해 주시면 수수료 포함 견적을 안내드립니다.</div>
+
+<section class="info">
+  <h2>수수료 안내</h2>
+  <div class="feebox">
+    <b>고프랑 구매대행 수수료</b>
+    <ul>
+      <li><span>기본</span><span>30유로</span></li>
+      <li><span>기계류 및 업체 컨택·소통 후 구매가 필요한 경우</span><span>물품 금액의 7~10%</span></li>
+    </ul>
+  </div>
+
+  <h2 style="margin-top:24px">총 비용 구성</h2>
+  <ul class="flow">
+    <li><b>물품대금</b><div class="sub">구매 사이트의 실제 판매 금액 기준</div></li>
+    <li><b>사이트 결제 수수료</b><div class="sub">사이트·결제 방식에 따라 발생 시에만 청구 (없으면 청구 없음)</div></li>
+    <li><b>프랑스 국내 배송비</b><div class="sub">구매 사이트 → 고프랑 배송비 · 사이트별 상이</div></li>
+    <li><b>고프랑 구매대행 수수료</b><div class="sub">물품대금·배송비와 별도 청구</div></li>
+    <li><b>국제 배송비</b><div class="sub">도착 후 실측·포장하여 안내 · 구매 시점에는 미확정</div></li>
+    <li><b>세금</b><div class="sub">미화 150달러 이상 부과 · 유럽 원산지는 FTA 관세 면제 가능</div></li>
+  </ul>
+
+  <div class="note">
+    <h3>구매 전 꼭 확인해 주세요</h3>
+    <ul>
+      <li>상품 링크와 함께 옵션·색상·사이즈·수량을 정확히 알려주세요.</li>
+      <li>가격·재고는 실제 주문 시점에 따라 달라질 수 있으며, 품절·가격 변동 시 별도 안내드립니다.</li>
+      <li>주문 완료 후에는 옵션 변경·취소가 어려울 수 있습니다. 교환·반품은 오배송 또는 물품에 이상이 있는 경우에만 가능합니다. 반품 시 구매대행 수수료는 환불이 어렵습니다.</li>
+      <li>배송 일정은 사이트 출고, 프랑스 국내 배송, 국제 배송 및 통관 상황에 따라 달라질 수 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h3>결제 방법</h3>
+    <ul>
+      <li>① 한화 송금 (우리은행) · ② 유로 송금 (프랑스 법인계좌)</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<style>
+.cta{margin-top:28px;text-align:center}
+.cta p{font-size:14px;color:var(--mut);margin-bottom:12px}
+.cta a.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:12px}
+.cta .url{font-size:12.5px;color:var(--mut);margin-top:10px;word-break:break-all}
+footer{margin-top:36px;text-align:center;font-size:12px;color:var(--mut)}
+</style>
+<section class="cta">
+  <p>위 내용을 모두 확인하셨다면, 카카오톡으로 구매 컨펌 후 신청서를 작성해 주세요.<br>(이미 작성하셨다면 생략해 주세요)</p>
+  <a class="btn" href="https://gofran.co.kr/Booking?svc=daehang">구매대행 신청서 작성하기</a>
+  <div class="url">gofran.co.kr/Booking?svc=daehang</div>
+</section>
+<footer>GOFRANCE 고프랑 · 중고 · 일반 구매대행</footer>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>'€ '+v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SHIP=15;
+const FX_RATE=1460,FX_DATE='12/4';
+$('fxShow').textContent=FX_RATE.toLocaleString('ko-KR');
+$('fxInfo').textContent='('+FX_DATE+' 기준 · 매주 월요일 갱신)';
+function gofranFee(a){if(a<=0)return{fee:0,rule:''};if(a<500)return{fee:30,rule:'(500€ 미만 · 정액 30€)'};if(a<1000)return{fee:a*.06,rule:'(1,000€ 미만 · 6%)'};return{fee:a*.05,rule:'(1,000€ 이상 · 5%)'}}
+function calc(){
+  const a=parseFloat($('price').value)||0;
+  const site=a*.055;
+  const g=gofranFee(a);
+  const total=a>0?a+SHIP+site+g.fee:0;
+  $('rPrice').textContent=a>0?fmt(a):'—';
+  $('rShip').textContent=a>0?fmt(SHIP):'—';
+  $('rSite').textContent=a>0?fmt(site):'—';
+  $('rFeeRule').textContent=g.rule;
+  $('rGof').textContent=a>0?fmt(g.fee):'—';
+  $('rTotal').textContent=fmt(total);
+  $('rTotalKrw').textContent='약 '+Math.round(total*FX_RATE).toLocaleString('ko-KR')+'원';
+  const tax=$('rTax');
+  if(a<=0){tax.textContent='—';tax.className='';}
+  else if(a<150){tax.textContent='면세 (150유로 미만)';tax.className='tax-free';}
+  else{tax.textContent='부가세 10% 예상 ≈ '+fmt(a*.1)+' (EU 원산지·FTA 기준)';tax.className='';}
+}
+$('price').addEventListener('input',calc);
+calc();
+
+const views={about:['viewAbout','tabAbout'],used:['viewUsed','tabUsed'],new:['viewNew','tabNew']};
+function show(which){
+  for(const k in views){
+    const on=k===which;
+    $(views[k][0]).classList.toggle('on',on);
+    $(views[k][1]).classList.toggle('on',on);
+    $(views[k][1]).setAttribute('aria-selected',on);
+  }
+}
+for(const k in views){
+  $(views[k][1]).addEventListener('click',()=>{if(location.hash!=='#'+k)location.hash=k;else show(k);});
+}
+function route(){const h=location.hash.slice(1);show(views[h]?h:'about');}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
