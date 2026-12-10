@@ -126,7 +126,7 @@ input{font-family:inherit}
     <ul>
       <li>📦 박스 : 첫 1kg <b>19€</b>, 이후 <b>1kg당 +6€</b></li>
       <li>🧳 캐리어 : 첫 1kg <b>19.5€</b>, 이후 <b>1kg당 +6.5€</b></li>
-      <li>캐리어는 포장 기준으로 가로·세로·높이 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 추가됩니다</li>
+      <li>캐리어 사이즈는 <b>바퀴 포함</b>으로 재주세요 — 포장 기준으로 가로·세로·높이 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 추가됩니다</li>
       <li>부피무게 = 가로 × 세로 × 높이(cm) ÷ 5000</li>
       <li>실제무게와 부피무게 중 <b>더 큰 쪽</b>이 적용무게 → 1kg 단위 올림이 청구무게</li>
       <li>무게를 아직 모르시면 비워두세요 — 부피무게 기준으로 계산해 드립니다</li>
@@ -275,7 +275,7 @@ footer b{color:var(--ink)}
         '<div class="seg">'+
         '<button data-type="box" data-ti="'+i+'" class="'+(b.type==='box'?'on':'')+'">📦 박스</button>'+
         '<button data-type="carrier" data-ti="'+i+'" class="'+(b.type==='carrier'?'on':'')+'">🧳 캐리어</button></div>'+
-        (b.type==='carrier'?'<div class="box-note" style="margin:0 0 12px">🧳 캐리어는 포장 기준으로 가로·세로·높이 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 반영돼요</div>':'')+
+        (b.type==='carrier'?'<div class="box-note" style="margin:0 0 12px">🧳 캐리어 사이즈는 <b>바퀴 포함</b>으로 재주세요!<br>포장 기준으로 가로·세로·높이 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 반영돼요</div>':'')+
         '<div class="fields">'+
         fld('가로','l',i,'cm','예: 60')+fld('세로','w',i,'cm','예: 40')+fld('높이','h',i,'cm','예: 40')+
         '<div class="wkg">'+fld('실제 무게 (모르시면 비워두세요)','kg',i,'kg','선택 입력')+'</div>'+
