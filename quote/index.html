@@ -238,7 +238,7 @@ footer b{color:var(--ink)}
     var fee=(b.type!=='carrier'&&b.buy)?boxFee(hasDim?vol:applied):0;
     var disc=student?studentDisc(b.type,charge):0;
     var price=base+heavy+fee-disc;
-    return{ok:true,vol:vol,applied:applied,charge:charge,base:base,heavy:heavy,fee:fee,disc:disc,price:price,
+    return{ok:true,vol:vol,actKg:hasKg?kg:0,applied:applied,charge:charge,base:base,heavy:heavy,fee:fee,disc:disc,price:price,
       volBased:!hasKg&&hasDim,noDim:!hasDim&&hasKg,over70:applied>=70};
   }
 
@@ -252,6 +252,7 @@ footer b{color:var(--ink)}
     if(!r.ok)return '<span>크기 또는 무게를 입력하시면 금액이 계산됩니다</span>';
     var h='<div class="br-meta">'+
       (r.vol>0?'<span>부피무게 '+r.vol.toFixed(1)+'kg</span>':'')+
+      (b.type==='carrier'&&r.actKg>0?'<span>실중량 '+(r.actKg%1?r.actKg.toFixed(1):r.actKg)+'kg<small> (포장 +2kg 포함)</small></span>':'')+
       '<span>적용무게 '+(r.applied%1?r.applied.toFixed(1):r.applied)+'kg</span>'+
       '<span>청구무게 <b>'+r.charge+'kg</b></span></div>'+
       '<div class="br-lines">'+
