@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>고프랑 지방 발송 안내</title>
-<meta name="claude:search" content="고프랑(Gofrance) 지방→파리 발송 안내 페이지. 자택 픽업(UPS·FedEx)과 우체국 접수(La Poste 데포) 두 가지 방법의 준비 순서, 운송장·별도주소 부착법, 포장 방법, 픽업 당일 유의사항, 도장 받기 안내. 사진 샘플 포함.">
+<meta name="claude:search" content="고프랑(Gofrance) 지방→파리 발송 안내 페이지. 자택 픽업(UPS·FedEx)과 우체국 접수(La Poste 데포) 두 가지 방법의 준비 순서, 운송장·별도주소 부착법, 포장 방법, 픽업 당일 유의사항, 도장 받기 안내. 국기 클릭으로 한국어/프랑스어 전환. envoi depuis la province, enlèvement à domicile, dépôt à La Poste.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Parisienne&display=swap">
 <style>
 :root{color-scheme:light;
@@ -15,10 +15,17 @@
 body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-top:10px}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px 72px}
 .tri{position:fixed;top:0;left:0;right:0;z-index:50;height:9px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%);border-bottom:1px solid var(--line)}
+body.fr .t.ko{display:none}
+body:not(.fr) .t.fr{display:none}
 
 /* header */
 .hd{padding:38px 0 26px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .logo{font:400 32px/1 'Parisienne',cursive}
+.flags{display:inline-flex;gap:6px;margin-left:10px;vertical-align:-2px}
+.flagbtn{border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.flag{width:26px;height:18px;border:1px solid var(--line);display:block;opacity:.45;transition:opacity .2s}
+.flagbtn.on .flag{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.flagbtn:hover .flag{opacity:1}
 .hd h1{margin-top:12px;font:400 25px/1.3 var(--ser);letter-spacing:-.03em}
 .hd .sub{margin-top:4px;font-size:12.5px;color:var(--mute)}
 .hd .fr-col{font:italic 11px/1.5 var(--lb);color:var(--mute);text-align:right;white-space:nowrap;flex:none}
@@ -63,7 +70,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
 
 /* contact */
 .total{margin-top:36px;background:var(--ink);color:#fff;padding:24px 20px;text-align:center}
-.total .t{font-size:13px;opacity:.8;line-height:1.8}
+.total .t2{font-size:13px;opacity:.8;line-height:1.8}
 .total .n{font:700 24px/1.3 var(--lb);letter-spacing:.04em;margin-top:8px}
 .total .n a{color:#fff;text-decoration:none}
 .total .s{font-size:11px;opacity:.6;margin-top:8px;letter-spacing:.14em}
@@ -83,39 +90,63 @@ section[data-pane].show{display:block}
 <div class="wrap">
   <header class="hd">
     <div>
-      <div class="logo">gofrance</div>
-      <h1>지방 발송 안내</h1>
-      <p class="sub">지방에서 파리 창고로 짐을 보내는 두 가지 방법이에요 :)</p>
+      <div class="logo">gofrance<span class="flags">
+        <button class="flagbtn" id="btnFr" type="button" title="Voir en français" aria-label="Voir en français">
+        <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="프랑스 국기"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>
+        </button>
+        <button class="flagbtn on" id="btnKo" type="button" title="한국어로 보기" aria-label="한국어로 보기">
+        <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="대한민국 국기"><rect width="30" height="20" fill="#ffffff"/>
+          <g fill="#111111">
+            <g transform="translate(5,4.8) rotate(-34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
+            <g transform="translate(25,4.8) rotate(34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
+            <g transform="translate(5,15.2) rotate(34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
+            <g transform="translate(25,15.2) rotate(-34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
+          </g>
+          <circle cx="15" cy="10" r="5.5" fill="#0047A0"/>
+          <path d="M9.5,10 a5.5,5.5 0 0 1 11,0 a2.75,2.75 0 0 1 -5.5,0 a2.75,2.75 0 0 0 -5.5,0 Z" fill="#CD2E3A"/>
+        </svg>
+        </button>
+      </span></div>
+      <h1><span class="t ko">지방 발송 안내</span><span class="t fr">Envoyer vos bagages depuis la province</span></h1>
+      <p class="sub"><span class="t ko">지방에서 파리 창고로 짐을 보내는 두 가지 방법이에요 :)</span><span class="t fr">Deux façons d'envoyer vos cartons vers notre entrepôt à Paris :)</span></p>
     </div>
     <div class="fr-col">Paris<br>— Corée<br><span style="letter-spacing:.14em;font-style:normal;font-size:10px">DOOR TO DOOR</span></div>
   </header>
 
   <div class="seg" role="tablist">
-    <button type="button" id="tabPickup" role="tab">🏠 자택 픽업</button>
-    <button type="button" id="tabDepot" role="tab">📮 우체국 접수</button>
+    <button type="button" id="tabPickup" role="tab">🏠 <span class="t ko">자택 픽업</span><span class="t fr">Enlèvement à domicile</span></button>
+    <button type="button" id="tabDepot" role="tab">📮 <span class="t ko">우체국 접수</span><span class="t fr">Dépôt à La Poste</span></button>
   </div>
 
   <!-- ───────── 자택 픽업 ───────── -->
   <section data-pane="pickup">
     <div class="notice">
-      <b>UPS · FedEx 등 기사님이 자택으로 방문 픽업하는 경우</b>예요.<br>
-      픽업 날짜와 운송장은 개별 카톡/이메일로 보내드립니다. 메일이 안 보이면 <b>스팸함</b>도 확인해주세요!
+      <span class="t ko"><b>UPS · FedEx 등 기사님이 자택으로 방문 픽업하는 경우</b>예요.<br>
+      픽업 날짜와 운송장은 개별 카톡/이메일로 보내드립니다. 메일이 안 보이면 <b>스팸함</b>도 확인해주세요!</span>
+      <span class="t fr"><b>Cas d'un enlèvement à domicile par UPS, FedEx, etc.</b><br>
+      La date d'enlèvement et le bordereau vous sont envoyés par WhatsApp/e-mail. Pensez à vérifier vos <b>spams</b> !</span>
     </div>
 
     <div class="item">
       <div class="no"><b>1</b><span>📦</span></div>
       <div>
-        <h2>포장 상태 확인</h2>
-        <ul>
+        <h2><span class="t ko">포장 상태 확인</span><span class="t fr">Vérifier l'emballage</span></h2>
+        <ul class="t ko">
           <li class="no-x">박스 옆 <b>손잡이 구멍</b>은 반드시 테이프로 단단히 막아주세요</li>
           <li class="tip">박스 내부는 <b>여유 공간 없이</b> 채워서 포장해주세요</li>
           <li class="tip">테이핑은 아래·위로 <span class="hl">단단하게</span> 둘러주세요</li>
           <li class="no-x">여유 공간이 있거나 테이핑이 부실하면 배송 중 <b class="r">파손 위험</b>이 있어요</li>
         </ul>
+        <ul class="t fr">
+          <li class="no-x">Fermez soigneusement les <b>poignées ajourées</b> du carton avec du ruban adhésif</li>
+          <li class="tip">Remplissez le carton <b>sans espace vide</b> à l'intérieur</li>
+          <li class="tip">Entourez le carton de ruban adhésif, <span class="hl">solidement</span>, en haut et en bas</li>
+          <li class="no-x">Un carton mal rempli ou mal scotché risque d'être <b class="r">endommagé pendant le transport</b></li>
+        </ul>
         <div class="ph one">
           <figure>
-            <img src="depot_box.png" alt="포장 샘플: 테이핑을 격자로 단단히 두른 박스" loading="lazy">
-            <figcaption><b>포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</figcaption>
+            <img src="depot_box.png" alt="포장 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</span><span class="t fr"><b>Exemple d'emballage</b> — ruban adhésif partout, haut et bas</span></figcaption>
           </figure>
         </div>
       </div>
@@ -124,17 +155,23 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>2</b><span>🏷️</span></div>
       <div>
-        <h2>운송장 + 별도주소 부착 <small>분실 주의!</small></h2>
-        <ul>
+        <h2><span class="t ko">운송장 + 별도주소 부착 <small>분실 주의!</small></span><span class="t fr">Coller le bordereau + l'adresse supplémentaire <small>risque de perte !</small></span></h2>
+        <ul class="t ko">
           <li class="tip">운송장은 <b>단면으로 출력</b>해서 박스 위에 붙여주세요</li>
           <li class="tip"><b>별도주소</b>도 출력해서 하나씩 잘라 박스 위에 부착해주세요</li>
           <li class="tip">둘 다 물에 젖거나 찢어지지 않게 <span class="hl">투명테이프로 전체 덮기!</span></li>
           <li class="no-x">박스별 운송장이 서로 달라요 — <b class="r">같은 운송장이 여러 박스에 붙지 않도록</b> 꼭 확인해주세요</li>
         </ul>
+        <ul class="t fr">
+          <li class="tip">Imprimez le bordereau <b>en recto simple</b> et collez-le sur le dessus du carton</li>
+          <li class="tip">Imprimez aussi <b>l'adresse supplémentaire</b>, découpez-la et collez-en une par carton</li>
+          <li class="tip">Recouvrez les deux entièrement de <span class="hl">ruban adhésif transparent</span> (pluie, déchirures)</li>
+          <li class="no-x">Chaque carton a son propre bordereau — <b class="r">ne collez jamais le même bordereau sur plusieurs cartons</b></li>
+        </ul>
         <div class="ph one">
           <figure>
-            <img src="labels.png" alt="부착 샘플: 운송장과 별도주소를 박스 윗면에 부착" loading="lazy">
-            <figcaption><b>부착 샘플</b> — 운송장 + 별도주소를 윗면에, 투명테이프로 덮기</figcaption>
+            <img src="labels.png" alt="부착 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>부착 샘플</b> — 운송장 + 별도주소를 윗면에, 투명테이프로 덮기</span><span class="t fr"><b>Exemple</b> — bordereau + adresse sur le dessus, sous adhésif transparent</span></figcaption>
           </figure>
         </div>
       </div>
@@ -143,14 +180,17 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>3</b><span>📸</span></div>
       <div>
-        <h2>사진 전송</h2>
-        <ul>
+        <h2><span class="t ko">사진 전송</span><span class="t fr">Envoyer des photos</span></h2>
+        <ul class="t ko">
           <li class="tip">송장 부착과 포장 상태 확인을 위해 <b>각각의 박스 사진</b>과 <b>전체가 한눈에 보이는 사진</b>을 보내주세요!</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Envoyez-nous <b>une photo de chaque carton</b> et <b>une photo d'ensemble</b> pour vérifier l'emballage et les bordereaux !</li>
         </ul>
         <div class="ph one">
           <figure>
-            <img src="photo_sample.png" alt="사진 샘플: 송장이 부착된 박스 전체가 한눈에 보이는 사진" loading="lazy">
-            <figcaption><b>사진 샘플</b> — 송장 부착 상태와 전체 박스가 한눈에</figcaption>
+            <img src="photo_sample.png" alt="사진 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>사진 샘플</b> — 송장 부착 상태와 전체 박스가 한눈에</span><span class="t fr"><b>Exemple de photo</b> — bordereaux et ensemble des cartons visibles</span></figcaption>
           </figure>
         </div>
       </div>
@@ -159,11 +199,16 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>4</b><span>🛗</span></div>
       <div>
-        <h2>짐은 미리 0층으로</h2>
-        <ul>
+        <h2><span class="t ko">짐은 미리 0층으로</span><span class="t fr">Descendre les cartons au rez-de-chaussée</span></h2>
+        <ul class="t ko">
           <li class="tip">준비가 끝나면 짐을 미리 <span class="hl">0층(로비)</span>에 내려다 놓아주세요 — 기사님 도착 시 바로 가져가실 수 있어요</li>
           <li class="no-x">0층에 쌓아둔 박스의 <b class="r">분실 여부는 직접 체크</b> 부탁드려요</li>
           <li class="ok-o">아께이(관리인)가 있다면 맡겨놓는 것도 좋아요!</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Une fois prêts, descendez les cartons au <span class="hl">rez-de-chaussée (hall)</span> — le chauffeur les emportera directement</li>
+          <li class="no-x">Vous restez responsable de la <b class="r">surveillance des cartons</b> déposés dans le hall</li>
+          <li class="ok-o">S'il y a un(e) gardien(ne), vous pouvez les lui confier !</li>
         </ul>
       </div>
     </div>
@@ -171,15 +216,22 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>5</b><span>📞</span></div>
       <div>
-        <h2>픽업 당일 — 전화 필수 체크! <small>중요!!</small></h2>
-        <ul>
+        <h2><span class="t ko">픽업 당일 — 전화 필수 체크! <small>중요!!</small></span><span class="t fr">Le jour J — restez joignable ! <small>important !!</small></span></h2>
+        <ul class="t ko">
           <li class="tip">픽업 예상 시간은 <b>오전 11:00 ~ 17:00</b> — 한두 시간 일찍 오실 수도 있어요</li>
           <li class="tip">당일은 <span class="hl">반드시 자택 대기</span> 부탁드려요</li>
           <li class="no-x">통화가 안 될 경우 <b class="r">픽업이 바로 취소</b>되는 경우가 많아요!</li>
         </ul>
+        <ul class="t fr">
+          <li class="tip">Passage estimé entre <b>11h00 et 17h00</b> — parfois une à deux heures plus tôt</li>
+          <li class="tip"><span class="hl">Restez chez vous</span> toute la journée de l'enlèvement</li>
+          <li class="no-x">Si vous ne répondez pas au téléphone, <b class="r">l'enlèvement est souvent annulé</b> !</li>
+        </ul>
         <div class="notice rouge" style="margin-top:12px">
-          <b>중요!!</b> 기사님 전화는 <b>Numéro privé(발신번호 없음)</b>로 떠요. (간혹 일반 번호인 경우도 있어요)<br>
-          <b>발신자 없음 수신차단</b>이 설정되어 있지 않은지 휴대폰을 필히!! 확인해주세요.
+          <span class="t ko"><b>중요!!</b> 기사님 전화는 <b>Numéro privé(발신번호 없음)</b>로 떠요. (간혹 일반 번호인 경우도 있어요)<br>
+          <b>발신자 없음 수신차단</b>이 설정되어 있지 않은지 휴대폰을 필히!! 확인해주세요.</span>
+          <span class="t fr"><b>Important !!</b> Le chauffeur appelle souvent en <b>numéro privé</b> (parfois en numéro normal).<br>
+          Vérifiez impérativement que votre téléphone ne <b>bloque pas les appels masqués</b> !</span>
         </div>
       </div>
     </div>
@@ -187,10 +239,14 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>6</b><span>🚚</span></div>
       <div>
-        <h2>기사님 전화를 받으면</h2>
-        <ul>
+        <h2><span class="t ko">기사님 전화를 받으면</span><span class="t fr">Quand le chauffeur appelle</span></h2>
+        <ul class="t ko">
           <li class="tip">어디신지 확인하고, 준비하신 후 짐을 전달해주시면 됩니다</li>
           <li class="tip">도착 10~20분 전에 전화하실 수도, 집 앞에서 전화하실 수도 있어요 — 통화하셔서 상황에 맞게 준비해주세요!</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Demandez-lui où il se trouve, préparez-vous et remettez-lui les cartons</li>
+          <li class="tip">Il peut appeler 10 à 20 minutes avant d'arriver, ou une fois devant chez vous — organisez-vous selon la situation !</li>
         </ul>
       </div>
     </div>
@@ -198,9 +254,12 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>7</b><span>💬</span></div>
       <div>
-        <h2>전달 완료 후 카톡!</h2>
-        <ul>
+        <h2><span class="t ko">전달 완료 후 카톡!</span><span class="t fr">Prévenez-nous sur WhatsApp !</span></h2>
+        <ul class="t ko">
           <li class="ok-o">짐을 전달하신 후 <b>카톡으로 알려주세요</b> — 이후 입고 및 배송 진행 상황을 안내드려요</li>
+        </ul>
+        <ul class="t fr">
+          <li class="ok-o">Une fois les cartons remis, <b>envoyez-nous un message WhatsApp (06 95 69 02 15)</b> — nous vous tiendrons informé(e) de la réception et de la livraison</li>
         </ul>
       </div>
     </div>
@@ -209,17 +268,23 @@ section[data-pane].show{display:block}
   <!-- ───────── 우체국 접수 ───────── -->
   <section data-pane="depot">
     <div class="notice">
-      <b>고객님이 직접 우체국(La Poste)에 접수하는 경우</b>예요.<br>
-      라포스트 접수 운송장은 이메일로 보내드립니다. 메일이 안 보이면 <b>스팸함</b>도 꼭 확인해주세요!
+      <span class="t ko"><b>고객님이 직접 우체국(La Poste)에 접수하는 경우</b>예요.<br>
+      라포스트 접수 운송장은 이메일로 보내드립니다. 메일이 안 보이면 <b>스팸함</b>도 꼭 확인해주세요!</span>
+      <span class="t fr"><b>Cas d'un dépôt effectué par vos soins à La Poste.</b><br>
+      Le bordereau de dépôt vous est envoyé par e-mail. Pensez à vérifier vos <b>spams</b> !</span>
     </div>
 
     <div class="item">
       <div class="no"><b>1</b><span>⚖️</span></div>
       <div>
-        <h2>무게 확인</h2>
-        <ul>
+        <h2><span class="t ko">무게 확인</span><span class="t fr">Vérifier le poids</span></h2>
+        <ul class="t ko">
           <li class="tip">안내드린 내용을 참고해서 박스 <span class="hl">무게를 꼭 확인</span>해주세요</li>
           <li class="tip">운송장에 신고된 무게와 맞아야 접수가 원활해요</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip"><span class="hl">Vérifiez bien le poids</span> de chaque carton selon nos indications</li>
+          <li class="tip">Il doit correspondre au poids déclaré sur le bordereau pour un dépôt sans souci</li>
         </ul>
       </div>
     </div>
@@ -227,21 +292,27 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>2</b><span>✂️</span></div>
       <div>
-        <h2>운송장 출력 → 반 잘라서 부착 <small>별도주소 필수!!</small></h2>
-        <ul>
+        <h2><span class="t ko">운송장 출력 → 반 잘라서 부착 <small>별도주소 필수!!</small></span><span class="t fr">Imprimer, couper en deux et coller <small>adresse supplémentaire obligatoire !!</small></span></h2>
+        <ul class="t ko">
           <li class="tip">이메일로 받은 운송장을 출력한 뒤 <span class="hl">반으로 잘라</span>, 바코드 면을 박스 위에 <b>단단히</b> 붙여주세요</li>
           <li class="no-x">남은 반장은 버리지 마세요 — 우체국에서 <b class="r">도장을 받아야</b> 해요! (5번 참고)</li>
           <li class="no-x"><b class="r">별도주소는 반드시 송장과 함께</b> 붙여주셔야 해요!!</li>
           <li class="tip">송장·별도주소 모두 <span class="hl">투명테이프로 덮어주세요</span></li>
         </ul>
+        <ul class="t fr">
+          <li class="tip">Imprimez le bordereau reçu par e-mail, <span class="hl">coupez-le en deux</span> et collez <b>solidement</b> la partie code-barres sur le carton</li>
+          <li class="no-x">Ne jetez pas l'autre moitié — elle doit être <b class="r">tamponnée à La Poste</b> ! (voir étape 5)</li>
+          <li class="no-x"><b class="r">L'adresse supplémentaire doit impérativement être collée avec le bordereau</b> !!</li>
+          <li class="tip">Recouvrez les deux de <span class="hl">ruban adhésif transparent</span></li>
+        </ul>
         <div class="ph">
           <figure>
-            <img src="depot_label.png" alt="운송장 샘플: 오른쪽 면을 잘라 박스 위에 부착, 왼쪽 반장에는 도장" loading="lazy">
-            <figcaption><b>운송장 샘플</b> — 오른쪽 면은 박스 위에, 왼쪽 반장은 도장용</figcaption>
+            <img src="depot_label.png" alt="운송장 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>운송장 샘플</b> — 오른쪽 면은 박스 위에, 왼쪽 반장은 도장용</span><span class="t fr"><b>Bordereau</b> — moitié droite sur le carton, moitié gauche pour le tampon</span></figcaption>
           </figure>
           <figure>
-            <img src="labels.png" alt="부착 샘플: 운송장과 별도주소를 박스 윗면에 함께 부착" loading="lazy">
-            <figcaption><b>부착 샘플</b> — 운송장 + 별도주소를 윗면에 함께</figcaption>
+            <img src="labels.png" alt="부착 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>부착 샘플</b> — 운송장 + 별도주소를 윗면에 함께</span><span class="t fr"><b>Exemple</b> — bordereau + adresse ensemble sur le dessus</span></figcaption>
           </figure>
         </div>
       </div>
@@ -250,16 +321,21 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>3</b><span>📦</span></div>
       <div>
-        <h2>포장 상태 확인</h2>
-        <ul>
+        <h2><span class="t ko">포장 상태 확인</span><span class="t fr">Vérifier l'emballage</span></h2>
+        <ul class="t ko">
           <li class="no-x">박스 옆 <b>손잡이 구멍</b>은 반드시 테이프로 단단히 막아주세요</li>
           <li class="tip">박스 내부는 <b>여유 공간 없이</b>, 테이핑은 아래·위로 <span class="hl">단단하게</span></li>
           <li class="no-x">여유 공간이 있거나 테이핑이 부실하면 배송 중 <b class="r">파손 위험</b>이 있어요</li>
         </ul>
+        <ul class="t fr">
+          <li class="no-x">Fermez soigneusement les <b>poignées ajourées</b> du carton avec du ruban adhésif</li>
+          <li class="tip">Pas d'espace vide à l'intérieur, et du ruban adhésif <span class="hl">solide</span> en haut et en bas</li>
+          <li class="no-x">Un carton mal rempli ou mal scotché risque d'être <b class="r">endommagé pendant le transport</b></li>
+        </ul>
         <div class="ph one">
           <figure>
-            <img src="depot_box.png" alt="포장 샘플: 테이핑을 격자로 단단히 두른 박스" loading="lazy">
-            <figcaption><b>포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</figcaption>
+            <img src="depot_box.png" alt="포장 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</span><span class="t fr"><b>Exemple d'emballage</b> — ruban adhésif partout, haut et bas</span></figcaption>
           </figure>
         </div>
       </div>
@@ -268,10 +344,14 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>4</b><span>📸</span></div>
       <div>
-        <h2>우체국 가기 전 — 사진 점검!</h2>
-        <ul>
+        <h2><span class="t ko">우체국 가기 전 — 사진 점검!</span><span class="t fr">Avant d'aller à La Poste — contrôle photo !</span></h2>
+        <ul class="t ko">
           <li class="tip">안내대로 박스에 송장을 붙이신 후 <b>사진 한 장</b> 보내주세요!</li>
           <li class="ok-o">우체국 가시기 전에 <span class="hl">점검해드릴게요 ^^</span></li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Une fois le bordereau collé, envoyez-nous <b>une photo par WhatsApp (06 95 69 02 15)</b> !</li>
+          <li class="ok-o">Nous <span class="hl">vérifions tout</span> avant votre passage à La Poste ^^</li>
         </ul>
       </div>
     </div>
@@ -279,15 +359,19 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>5</b><span>🏤</span></div>
       <div>
-        <h2>우체국 접수 + 도장 받기</h2>
-        <ul>
+        <h2><span class="t ko">우체국 접수 + 도장 받기</span><span class="t fr">Dépôt à La Poste + tampon</span></h2>
+        <ul class="t ko">
           <li class="tip">우체국에 박스를 접수해주세요</li>
           <li class="tip">접수하실 때 <span class="hl">송장의 남은 반장에 도장(Cachet)</span>을 받아오시면 됩니다 — 아래 사진처럼요!</li>
         </ul>
+        <ul class="t fr">
+          <li class="tip">Déposez vos cartons au guichet de La Poste</li>
+          <li class="tip">Faites <span class="hl">tamponner (cachet) l'autre moitié du bordereau</span> lors du dépôt — comme sur la photo !</li>
+        </ul>
         <div class="ph one">
           <figure>
-            <img src="depot_stamp.png" alt="도장 샘플: 송장 남은 반장의 Cachet 칸에 La Poste 도장" loading="lazy">
-            <figcaption><b>도장 샘플</b> — 남은 반장의 Cachet 칸에 La Poste 도장</figcaption>
+            <img src="depot_stamp.png" alt="도장 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>도장 샘플</b> — 남은 반장의 Cachet 칸에 La Poste 도장</span><span class="t fr"><b>Exemple</b> — cachet de La Poste sur la moitié conservée</span></figcaption>
           </figure>
         </div>
       </div>
@@ -296,16 +380,19 @@ section[data-pane].show{display:block}
     <div class="item">
       <div class="no"><b>6</b><span>💬</span></div>
       <div>
-        <h2>접수 완료 후 카톡!</h2>
-        <ul>
+        <h2><span class="t ko">접수 완료 후 카톡!</span><span class="t fr">Prévenez-nous sur WhatsApp !</span></h2>
+        <ul class="t ko">
           <li class="ok-o">접수를 마치셨으면 <b>도장 받은 반장 사진과 함께 카톡</b> 부탁드려요 — 이후 입고 및 배송 진행 상황을 안내드립니다</li>
+        </ul>
+        <ul class="t fr">
+          <li class="ok-o">Après le dépôt, <b>envoyez-nous la photo de la moitié tamponnée sur WhatsApp (06 95 69 02 15)</b> — nous vous tiendrons informé(e) de la suite</li>
         </ul>
       </div>
     </div>
   </section>
 
   <div class="total">
-    <div class="t">송장 부착, 짐 준비 중 조금이라도 문제되거나<br>궁금한 점이 있다면 바로 전화주세요!</div>
+    <div class="t2"><span class="t ko">송장 부착, 짐 준비 중 조금이라도 문제되거나<br>궁금한 점이 있다면 바로 전화주세요!</span><span class="t fr">Un souci ou une question en préparant vos cartons ?<br>Appelez-nous ou écrivez-nous sur WhatsApp !</span></div>
     <div class="n"><a href="tel:+33695690215">06 95 69 02 15</a></div>
     <div class="s">GOFRANCE · PARIS — CORÉE</div>
   </div>
@@ -320,6 +407,7 @@ section[data-pane].show{display:block}
 
 <script>
 (function(){
+  /* 탭 */
   var tabs={pickup:document.getElementById('tabPickup'),depot:document.getElementById('tabDepot')};
   var panes={pickup:document.querySelector('[data-pane="pickup"]'),depot:document.querySelector('[data-pane="depot"]')};
   function show(n){
@@ -335,6 +423,21 @@ section[data-pane].show{display:block}
   function fromHash(){var h=(location.hash||'').replace('#','');show(h==='depot'?'depot':'pickup')}
   window.addEventListener('hashchange',fromHash);
   fromHash();
+
+  /* 언어 전환 */
+  var btnFr=document.getElementById('btnFr'),btnKo=document.getElementById('btnKo');
+  function setLang(l){
+    document.body.classList.toggle('fr',l==='fr');
+    document.documentElement.lang=(l==='fr')?'fr':'ko';
+    btnFr.classList.toggle('on',l==='fr');
+    btnKo.classList.toggle('on',l!=='fr');
+    try{localStorage.setItem('gofrance-lang',l)}catch(e){}
+  }
+  btnFr.addEventListener('click',function(){setLang('fr')});
+  btnKo.addEventListener('click',function(){setLang('ko')});
+  var saved=null;
+  try{saved=localStorage.getItem('gofrance-lang')}catch(e){}
+  if(saved==='fr')setLang('fr');
 })();
 </script>
 </body>
