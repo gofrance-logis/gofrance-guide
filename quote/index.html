@@ -15,7 +15,8 @@
 body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px 72px}
-.tri{height:4px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%)}
+.tri{position:fixed;top:0;left:0;right:0;z-index:50;height:9px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%);border-bottom:1px solid var(--line)}
+body{padding-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
