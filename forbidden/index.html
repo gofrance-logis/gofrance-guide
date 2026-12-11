@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>고프랑 해외배송 금지 품목 안내</title>
-<meta name="claude:search" content="고프랑(Gofrance) 파리-한국 해외배송 금지 품목 안내 페이지. 발송 불가 품목 9가지(전자기기, 가연성 스프레이, 상하는 음식, 화기성 제품, 자석, 리튬배터리, 무기류, 현금, 중요 서류)를 번호 목록으로 정리. 짐보관 제한, 보낼 수 있는 품목, 술 면세 기준(10유로 미만)도 안내. 파리 메종 스타일의 세리프 디자인. 금지품목 가이드, prohibited items guide.">
+<meta name="claude:search" content="고프랑(Gofrance) 파리-한국 해외배송 금지 품목 안내 페이지. 발송 불가 품목 9가지(전자기기, 가연성 스프레이, 상하는 음식, 화기성 제품, 자석, 리튬배터리, 무기류, 현금, 중요 서류)를 번호 목록으로 정리. 국기 클릭으로 한국어/프랑스어 전환. 짐보관 제한, 보낼 수 있는 품목, 술 면세 기준(10유로 미만)도 안내. 금지품목 가이드, articles interdits, prohibited items guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Parisienne&display=swap">
 <style>
 :root{color-scheme:light;
@@ -15,6 +15,8 @@
 body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-top:10px}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px 72px}
 .tri{position:fixed;top:0;left:0;right:0;z-index:50;height:9px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%);border-bottom:1px solid var(--line)}
+body.fr .t.ko{display:none}
+body:not(.fr) .t.fr{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,16 +27,22 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
 .hd{padding:38px 0 26px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .logo{font:400 32px/1 'Parisienne',cursive}
 .flags{display:inline-flex;gap:6px;margin-left:10px;vertical-align:-2px}
-.flag{width:26px;height:18px;border:1px solid var(--line);display:block}
+.flagbtn{border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.flag{width:26px;height:18px;border:1px solid var(--line);display:block;opacity:.45;transition:opacity .2s}
+.flagbtn.on .flag{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.flagbtn:hover .flag{opacity:1}
 .hd h1{margin-top:12px;font:400 25px/1.3 var(--ser);letter-spacing:-.03em}
 .hd .sub{margin-top:4px;font-size:12.5px;color:var(--mute)}
-.hd .fr{font:italic 11px/1.5 var(--lb);color:var(--mute);text-align:right;white-space:nowrap;flex:none}
+.hd .fr-col{font:italic 11px/1.5 var(--lb);color:var(--mute);text-align:right;white-space:nowrap;flex:none}
 </style>
 <div class="wrap">
   <header class="hd">
     <div>
       <div class="logo">gofrance<span class="flags">
+        <button class="flagbtn" id="btnFr" type="button" title="Voir en français" aria-label="Voir en français">
         <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="프랑스 국기"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>
+        </button>
+        <button class="flagbtn on" id="btnKo" type="button" title="한국어로 보기" aria-label="한국어로 보기">
         <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="대한민국 국기"><rect width="30" height="20" fill="#ffffff"/>
           <g fill="#111111">
             <g transform="translate(5,4.8) rotate(-34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
@@ -45,11 +53,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
           <circle cx="15" cy="10" r="5.5" fill="#0047A0"/>
           <path d="M9.5,10 a5.5,5.5 0 0 1 11,0 a2.75,2.75 0 0 1 -5.5,0 a2.75,2.75 0 0 0 -5.5,0 Z" fill="#CD2E3A"/>
         </svg>
+        </button>
       </span></div>
-      <h1>해외배송 금지 품목</h1>
-      <p class="sub">한국 귀국 시 짐 챙기실 때 꼭 참고해주세요 :)</p>
+      <h1><span class="t ko">해외배송 금지 품목</span><span class="t fr">Articles interdits à l'expédition</span></h1>
+      <p class="sub"><span class="t ko">한국 귀국 시 짐 챙기실 때 꼭 참고해주세요 :)</span><span class="t fr">À lire avant de préparer vos bagages pour la Corée :)</span></p>
     </div>
-    <div class="fr">Paris<br>— Corée<br><span style="letter-spacing:.14em;font-style:normal;font-size:10px">DOOR TO DOOR</span></div>
+    <div class="fr-col">Paris<br>— Corée<br><span style="letter-spacing:.14em;font-style:normal;font-size:10px">DOOR TO DOOR</span></div>
   </header>
 
 <style>
@@ -57,12 +66,13 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
 .notice b{font-weight:500}
 </style>
   <section class="notice">
-    <b>🧳 파리 짐보관 이용 시</b> — 총기류 · 상하는 음식 · 폭발성/화기성/가연성 제품은 <b>보관 불가</b>, 그 외 물품은 모두 보관 가능합니다.
+    <span class="t ko"><b>🧳 파리 짐보관 이용 시</b> — 총기류 · 상하는 음식 · 폭발성/화기성/가연성 제품은 <b>보관 불가</b>, 그 외 물품은 모두 보관 가능합니다.</span>
+    <span class="t fr"><b>🧳 Consigne bagages à Paris</b> — Les armes à feu, les denrées périssables et les produits explosifs ou inflammables ne peuvent pas être stockés. Tout le reste est accepté.</span>
   </section>
 
 <style>
 .sec-t{padding-top:34px;font:700 20px/1.4 var(--ser);letter-spacing:-.02em}
-.sec-t .fr{display:block;font:italic 11px/1 var(--lb);color:var(--mute);margin-top:5px}
+.sec-t .small-fr{display:block;font:italic 11px/1 var(--lb);color:var(--mute);margin-top:5px;font-weight:400}
 .item{display:flex;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
 .item:last-of-type{border-bottom:none}
 .no{flex:none;width:44px;text-align:center}
@@ -78,16 +88,24 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
 .item li.tip::before{content:"◆";color:var(--mute);font-size:10px;top:7px}
 .item li b{font-weight:500}
 </style>
-  <h2 class="sec-t">발송이 불가한 주요 품목 9가지<span class="fr">Articles interdits à l'expédition</span></h2>
+  <h2 class="sec-t">
+    <span class="t ko">발송이 불가한 주요 품목 9가지<span class="small-fr">Articles interdits à l'expédition</span></span>
+    <span class="t fr">9 catégories d'articles interdits<span class="small-fr">발송이 불가한 주요 품목 9가지</span></span>
+  </h2>
 
   <div class="item">
     <div class="no"><b>1</b><span>💻</span></div>
     <div>
-      <h2>노트북 · 휴대폰 · 아이패드 · 카메라</h2>
-      <ul>
+      <h2><span class="t ko">노트북 · 휴대폰 · 아이패드 · 카메라</span><span class="t fr">Ordinateurs · téléphones · iPad · appareils photo</span></h2>
+      <ul class="t ko">
         <li class="tip">파손 위험이 커서 <b>직접 휴대</b>를 권장드려요</li>
         <li class="ok-o">단, <b>고장난 물품</b>이거나 <b>파손 우려가 없으신 경우</b>는 보내셔도 됩니다</li>
         <li class="no-x">가전 · 휴대용 프린터 · 스쿠터 중 <b>위험물 스티커/표시가 붙은 제품</b>은 발송 불가</li>
+      </ul>
+      <ul class="t fr">
+        <li class="tip">Risque de casse élevé — nous recommandons de les <b>transporter vous-même</b></li>
+        <li class="ok-o">Expédition possible s'ils sont <b>en panne</b> ou <b>sans risque de casse</b></li>
+        <li class="no-x">Électroménager, imprimantes portables, trottinettes avec <b>étiquette « matière dangereuse »</b> : interdits</li>
       </ul>
     </div>
   </div>
@@ -95,11 +113,16 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>2</b><span>🧯</span></div>
     <div>
-      <h2>가스충전식 스프레이 <small>폭발성 · 가연성</small></h2>
-      <ul>
+      <h2><span class="t ko">가스충전식 스프레이 <small>폭발성 · 가연성</small></span><span class="t fr">Sprays à gaz comprimé <small>explosifs · inflammables</small></span></h2>
+      <ul class="t ko">
         <li class="no-x">폭발성 · 가연성 제품은 발송 불가</li>
         <li class="ok-o">향수 · 미스트류 스프레이는 발송 가능</li>
         <li class="tip">기내 휴대/수하물 규정은 이용하시는 항공사 지침을 확인해주세요</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x">Produits explosifs ou inflammables : expédition impossible</li>
+        <li class="ok-o">Parfums et brumes (mists) : expédition possible</li>
+        <li class="tip">Pour la cabine ou la soute, consultez votre compagnie aérienne</li>
       </ul>
     </div>
   </div>
@@ -107,8 +130,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>3</b><span>🍖</span></div>
     <div>
-      <h2>상하기 쉬운 음식 · 동물뼈 <small>여름철 특히 주의!</small></h2>
-      <ul>
+      <h2><span class="t ko">상하기 쉬운 음식 · 동물뼈 <small>여름철 특히 주의!</small></span><span class="t fr">Aliments périssables · os d'animaux <small>attention en été !</small></span></h2>
+      <ul class="t ko">
         <li class="no-x">과일 · 야채 · 씨앗 · 꽃 등 식물류 발송 불가</li>
         <li class="tip">치즈 · 버터는 <b>겨울철에만</b> 발송 가능</li>
         <li class="no-x"><b>U자형 · 막대형 소시송</b>은 통관 시 제거될 수 있어요</li>
@@ -116,15 +139,26 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
         <li class="ok-o">과자, 잼 등 대부분의 식료품 가능</li>
         <li class="tip">술은 <b>1인당 1병</b> · <b>10유로 미만</b>만 면세 적용, 그 이상은 세금이 나와요!</li>
       </ul>
+      <ul class="t fr">
+        <li class="no-x">Fruits, légumes, graines, fleurs et autres végétaux : interdits</li>
+        <li class="tip">Fromage et beurre : possibles <b>uniquement en hiver</b></li>
+        <li class="no-x"><b>Saucissons en U ou en bâton</b> : risque de retrait en douane</li>
+        <li class="ok-o"><b>Mini-saucissons en sachet</b> : acceptés</li>
+        <li class="ok-o">Biscuits, confitures et la plupart des aliments : acceptés</li>
+        <li class="tip">Alcool : <b>1 bouteille par personne</b> · franchise de taxe <b>sous 10 €</b> — au-delà, des taxes s'appliquent !</li>
+      </ul>
     </div>
   </div>
 
   <div class="item">
     <div class="no"><b>4</b><span>🔥</span></div>
     <div>
-      <h2>화기성 제품</h2>
-      <ul>
+      <h2><span class="t ko">화기성 제품</span><span class="t fr">Produits inflammables</span></h2>
+      <ul class="t ko">
         <li class="no-x">폭죽(긴 막대형 점화 폭죽 주의!) · 담배 · 라이터 · 메탄올 · 페인트 · 성냥 발송 불가</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x">Feux d'artifice (attention aux bâtons à allumer !), cigarettes, briquets, méthanol, peinture, allumettes : interdits</li>
       </ul>
     </div>
   </div>
@@ -132,10 +166,14 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>5</b><span>🧲</span></div>
     <div>
-      <h2>자성이 강한 제품</h2>
-      <ul>
+      <h2><span class="t ko">자성이 강한 제품</span><span class="t fr">Produits fortement magnétiques</span></h2>
+      <ul class="t ko">
         <li class="no-x">큰 자석, 자성이 강한 가전 등은 발송 불가</li>
         <li class="ok-o">작은 기념품 자석(마그넷)은 문제없어요!</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x">Gros aimants, appareils fortement magnétiques : interdits</li>
+        <li class="ok-o">Petits magnets souvenirs : aucun problème !</li>
       </ul>
     </div>
   </div>
@@ -143,9 +181,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>6</b><span>🔋</span></div>
     <div>
-      <h2>대용량 리튬이온 배터리</h2>
-      <ul>
+      <h2><span class="t ko">대용량 리튬이온 배터리</span><span class="t fr">Grosses batteries lithium-ion</span></h2>
+      <ul class="t ko">
         <li class="no-x">큰 리튬이온 배터리는 발송 불가</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x">Les batteries lithium-ion de grande capacité ne peuvent pas être expédiées</li>
       </ul>
     </div>
   </div>
@@ -153,11 +194,16 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>7</b><span>🔪</span></div>
     <div>
-      <h2>칼 · 총 등 무기류</h2>
-      <ul>
+      <h2><span class="t ko">칼 · 총 등 무기류</span><span class="t fr">Couteaux · armes</span></h2>
+      <ul class="t ko">
         <li class="no-x"><b>총기류는 어떤 경우에도 발송 불가</b></li>
         <li class="no-x">칼은 <b>23cm를 넘으면</b> 발송이 어려워요</li>
         <li class="ok-o">주방용 칼은 <b>칼집에 넣어 다른 주방용품과 섞어</b> 꼼꼼히 포장해주세요</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x"><b>Les armes à feu sont interdites dans tous les cas</b></li>
+        <li class="no-x">Les couteaux de <b>plus de 23 cm</b> sont difficiles à expédier</li>
+        <li class="ok-o">Couteaux de cuisine : <b>dans un étui, emballés soigneusement avec d'autres ustensiles</b></li>
       </ul>
     </div>
   </div>
@@ -165,9 +211,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>8</b><span>💶</span></div>
     <div>
-      <h2>현금류</h2>
-      <ul>
+      <h2><span class="t ko">현금류</span><span class="t fr">Espèces et valeurs</span></h2>
+      <ul class="t ko">
         <li class="no-x">동전 · 지폐 · 고가의 우표는 발송 불가</li>
+      </ul>
+      <ul class="t fr">
+        <li class="no-x">Pièces, billets et timbres de valeur : interdits</li>
       </ul>
     </div>
   </div>
@@ -175,9 +224,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
   <div class="item">
     <div class="no"><b>9</b><span>📜</span></div>
     <div>
-      <h2>재발행이 안 되는 중요 서류</h2>
-      <ul>
+      <h2><span class="t ko">재발행이 안 되는 중요 서류</span><span class="t fr">Documents importants non remplaçables</span></h2>
+      <ul class="t ko">
         <li class="tip">졸업장 · 논문 원본 · 급한 서류 등은 분실 시 되돌릴 수 없으니 <b>꼭 직접 휴대</b>해주세요</li>
+      </ul>
+      <ul class="t fr">
+        <li class="tip">Diplômes, thèses originales, documents urgents : <b>à transporter impérativement avec vous</b></li>
       </ul>
     </div>
   </div>
@@ -190,15 +242,20 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
 .outro b{font-weight:500}
 </style>
   <section class="band">
-    <h2>◯ 이런 물품은 보내실 수 있어요</h2>
-    <p>대부분의 <b>식료품, 술(1인 1병 · 10유로 미만 면세), 일반 가전, 악기</b>는 포장만 잘하시면 발송 가능합니다.<br>
+    <h2><span class="t ko">◯ 이런 물품은 보내실 수 있어요</span><span class="t fr">◯ Ce que vous pouvez expédier</span></h2>
+    <p class="t ko">대부분의 <b>식료품, 술(1인 1병 · 10유로 미만 면세), 일반 가전, 악기</b>는 포장만 잘하시면 발송 가능합니다.<br>
     🍾 유리병 제품은 깨지지 않도록 <b>완충재로 꼼꼼히</b> 포장해주세요!</p>
+    <p class="t fr">La plupart des <b>produits alimentaires, l'alcool (1 bouteille/personne · franchise sous 10 €), l'électroménager courant et les instruments de musique</b> peuvent être expédiés avec un bon emballage.<br>
+    🍾 Protégez soigneusement les bouteilles en verre avec du <b>papier bulle</b> !</p>
   </section>
 
   <p class="outro">
-    소중한 택배가 반송되지 않도록 꼭 한 번 읽어봐주세요.<br>
+    <span class="t ko">소중한 택배가 반송되지 않도록 꼭 한 번 읽어봐주세요.<br>
     그만큼 저희가 민감하고 타이트하게 안내 · 운영하고 있으니 <b>잘 협조 부탁드려요!</b> 🙏<br>
-    <span style="font-size:12px;color:var(--mute)">궁금한 점은 고프랑 카카오톡 채널로 편하게 문의해 주세요 💚</span>
+    <span style="font-size:12px;color:var(--mute)">궁금한 점은 고프랑 카카오톡 채널로 편하게 문의해 주세요 💚</span></span>
+    <span class="t fr">Merci de lire attentivement cette page pour éviter tout retour de colis.<br>
+    Nous appliquons ces règles avec rigueur — <b>merci de votre coopération !</b> 🙏<br>
+    <span style="font-size:12px;color:var(--mute)">Pour toute question, écrivez-nous sur le canal KakaoTalk Gofrance 💚</span></span>
   </p>
 
 <style>
@@ -212,5 +269,23 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:
     사업자등록번호 606-86-63165 · gofran.co.kr
   </footer>
 </div>
+
+<script>
+(function(){
+  var btnFr=document.getElementById('btnFr'),btnKo=document.getElementById('btnKo');
+  function setLang(l){
+    document.body.classList.toggle('fr',l==='fr');
+    document.documentElement.lang=(l==='fr')?'fr':'ko';
+    btnFr.classList.toggle('on',l==='fr');
+    btnKo.classList.toggle('on',l!=='fr');
+    try{localStorage.setItem('gofrance-lang',l)}catch(e){}
+  }
+  btnFr.addEventListener('click',function(){setLang('fr')});
+  btnKo.addEventListener('click',function(){setLang('ko')});
+  var saved=null;
+  try{saved=localStorage.getItem('gofrance-lang')}catch(e){}
+  if(saved==='fr')setLang('fr');
+})();
+</script>
 </body>
 </html>
