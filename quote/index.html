@@ -103,16 +103,35 @@ body{padding-top:10px}
           <small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small>
         </span>
       </label>
+    </div>
+  </section>
+
+  <section class="step" aria-label="3단계 전달 방법">
+    <div class="sn"><b>03</b><i></i></div>
+    <div class="sc">
+      <h2>짐은 어떻게 전달하세요?</h2>
       <label class="chk optbox">
-        <input type="checkbox" id="laposteChk">
-        <span>📮 지방에서 라포스트(우체국)로 보내요
-          <small>파리 외 지역에서 La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>
+        <input type="radio" name="delivery" value="visit" checked>
+        <span>🏠 6구 사무실에 방문할게요
+          <small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small>
         </span>
       </label>
       <label class="chk optbox">
-        <input type="checkbox" id="pickupChk">
-        <span>🚚 지방 픽업을 신청할게요
-          <small>지방 자택 방문 수거 — 짐당 20€ + 픽업비 30€ (1회)</small>
+        <input type="radio" name="delivery" value="depot">
+        <span>📮 라포스트에 직접 데포할게요 (파리 외 지역)
+          <small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>
+        </span>
+      </label>
+      <label class="chk optbox">
+        <input type="radio" name="delivery" value="pickup_region">
+        <span>🚚 자택 픽업 신청해요 (파리 외 지역)
+          <small>짐당 20€ + 픽업비 30€ (1회)</small>
+        </span>
+      </label>
+      <label class="chk optbox">
+        <input type="radio" name="delivery" value="pickup_paris">
+        <span>🚚 자택 픽업 신청해요 (파리)
+          <small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small>
         </span>
       </label>
     </div>
@@ -135,8 +154,8 @@ body{padding-top:10px}
 .btn:hover{opacity:.85}
 .btn.ghost{background:none;color:var(--ink)}
 </style>
-  <section class="step" aria-label="3단계 견적">
-    <div class="sn"><b>03</b></div>
+  <section class="step" aria-label="4단계 견적">
+    <div class="sn"><b>04</b></div>
     <div class="sc" style="padding-bottom:0">
       <h2>예상 견적이에요</h2>
       <div class="items" id="items"></div>
@@ -179,7 +198,8 @@ body{padding-top:10px}
       <li>실제무게와 부피무게 중 큰 쪽이 적용무게, 1kg 올림이 청구무게</li>
       <li>무게를 모르시면 비워두세요 — 부피무게 기준으로 계산해요</li>
       <li>적용무게 25kg 이상 무거운 짐은 헤비차지가 추가돼요</li>
-      <li>지방 발송 — 라포스트 접수(지방데포): 박스 <b>20€</b> · 캐리어 <b>30€</b> / 지방 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li>
+      <li>파리 외 지역 — 라포스트 데포: 박스 <b>20€</b> · 캐리어 <b>30€</b> / 자택 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li>
+      <li>파리 자택 픽업은 가능 여부·비용을 조율해야 해서 상담부서 문의가 필요해요</li>
     </ul>
     <table class="rt">
       <caption>헤비차지 — 적용무게 기준</caption>
@@ -217,7 +237,7 @@ body{padding-top:10px}
 <script>
 (function(){
   var boxes=[{type:'box',l:'',w:'',h:'',kg:'',buy:false}];
-  var student=false,laposte=false,pickup=false;
+  var student=false,delivery='visit';
   var boxesEl=document.getElementById('boxes');
   var itemsEl=document.getElementById('items');
 
@@ -325,8 +345,11 @@ body{padding-top:10px}
       if(b.type==='carrier')t.nc++;else t.nb++;
       t.w+=r.charge;t.base+=r.base;t.heavy+=r.heavy;t.fee+=r.fee;t.disc+=r.disc;t.price+=r.price;}});
     var n=t.nb+t.nc;
-    if(laposte&&n>0){t.laposte=t.nb*20+t.nc*30;t.price+=t.laposte;}
-    if(pickup&&n>0){t.pickup=n*20+30;t.price+=t.pickup;}
+    if(n>0){
+      if(delivery==='depot'){t.laposte=t.nb*20+t.nc*30;t.price+=t.laposte;}
+      if(delivery==='pickup_region'){t.pickup=n*20+30;t.price+=t.pickup;}
+    }
+    t.parisPickup=(delivery==='pickup_paris'&&n>0);
     return t;
   }
   function countLabel(t){
@@ -345,6 +368,7 @@ body{padding-top:10px}
     if(t.disc>0)rows+='<div class="row"><span>학생할인</span><span>−'+fmt(t.disc)+'</span></div>';
     if(t.laposte>0)rows+='<div class="row"><span>지방데포 — 라포스트 접수</span><span>+'+fmt(t.laposte)+'</span></div>';
     if(t.pickup>0)rows+='<div class="row"><span>지방픽업 (짐당 20€ + 30€)</span><span>+'+fmt(t.pickup)+'</span></div>';
+    if(t.parisPickup)rows+='<div class="row"><span>파리 자택 픽업</span><span>상담 필요</span></div>';
     document.getElementById('tRows').innerHTML=rows;
     document.getElementById('tPrice').textContent=fmt(t.price);
   }
@@ -384,16 +408,10 @@ body{padding-top:10px}
     student=e.target.checked;
     render();
   });
-  var lpEl=document.getElementById('laposteChk'),puEl=document.getElementById('pickupChk');
-  lpEl.addEventListener('change',function(e){
-    laposte=e.target.checked;
-    if(laposte&&pickup){pickup=false;puEl.checked=false;}
-    updateTotal();
-  });
-  puEl.addEventListener('change',function(e){
-    pickup=e.target.checked;
-    if(pickup&&laposte){laposte=false;lpEl.checked=false;}
-    updateTotal();
+  document.querySelectorAll('input[name="delivery"]').forEach(function(r){
+    r.addEventListener('change',function(e){
+      if(e.target.checked){delivery=e.target.value;updateTotal();}
+    });
   });
   document.getElementById('addBox').addEventListener('click',function(){
     boxes.push({type:'box',l:'',w:'',h:'',kg:'',buy:false});
@@ -422,6 +440,8 @@ body{padding-top:10px}
     if(t.heavy>0)lines.push('헤비차지 : +'+t.heavy+'€');
     if(t.fee>0)lines.push('박스 구매비 : +'+(t.fee%1?t.fee.toFixed(1):t.fee)+'€');
     if(t.disc>0)lines.push('학생할인 : -'+t.disc+'€');
+    var dv={visit:'6구 사무실 방문',depot:'라포스트 데포 (파리 외 지역)',pickup_region:'자택 픽업 (파리 외 지역)',pickup_paris:'자택 픽업 (파리) — 상담 필요'};
+    lines.push('전달 방법 : '+dv[delivery]);
     if(t.laposte>0)lines.push('지방데포(라포스트 접수) : +'+t.laposte+'€');
     if(t.pickup>0)lines.push('지방픽업 : +'+t.pickup+'€');
     lines.push('예상 배송비 : '+(t.price%1?t.price.toFixed(1):t.price.toLocaleString())+'€');
