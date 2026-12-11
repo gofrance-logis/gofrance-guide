@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" id="htmlRoot">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>고프랑 배송비 셀프 견적</title>
-<meta name="claude:search" content="고프랑(Gofrance) 파리-한국 박스·캐리어 배송비 셀프 견적 계산기. 세 단계(짐 정보, 옵션, 견적)로 진행되며 부피무게와 청구무게, 예상 배송비(유로)가 자동 계산된다. 헤비차지, 박스구매비, 학생할인 반영, 카톡용 요약 복사 지원. 파리 메종 스타일의 세리프 디자인. 운송 견적 계산기, shipping quote calculator.">
+<meta name="claude:search" content="고프랑(Gofrance) 파리-한국 박스·캐리어 배송비 셀프 견적 계산기. 한국어·프랑스어 전환(국기 버튼), 네 단계(짐, 옵션, 전달 방법, 견적)로 부피무게·청구무게·예상 배송비(유로)가 자동 계산된다. 헤비차지, 박스구매비, 학생할인, 지방데포·픽업 반영. Calculateur d'estimation de livraison Paris-Corée.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Noto+Serif+KR:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=Parisienne&display=swap">
 <style>
 :root{color-scheme:light;
@@ -12,11 +12,10 @@
 --bleu:#0055A4;--rouge:#EF4135;
 --lb:'Libre Baskerville',Georgia,serif;--ser:'Noto Serif KR','Apple SD Gothic Neo',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-top:10px}
 button,input{font:inherit;color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px 72px}
 .tri{position:fixed;top:0;left:0;right:0;z-index:50;height:9px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%);border-bottom:1px solid var(--line)}
-body{padding-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,9 +24,12 @@ body{padding-top:10px}
 
 <style>
 .hd{padding:38px 0 26px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.logo{font:400 32px/1 'Parisienne',cursive}
-.flags{display:inline-flex;gap:6px;margin-left:10px;vertical-align:-2px}
-.flag{width:26px;height:18px;border:1px solid var(--line);display:block}
+.logo{font:400 32px/1 'Parisienne',cursive;display:flex;align-items:center;gap:12px}
+.flags{display:inline-flex;gap:6px}
+.flagbtn{background:none;border:1px solid var(--line);padding:0;cursor:pointer;display:block;opacity:.4;transition:all .2s;line-height:0}
+.flagbtn.on{opacity:1;border-color:var(--ink)}
+.flagbtn:hover{opacity:1}
+.flag{width:28px;height:19px;display:block}
 .hd h1{margin-top:12px;font:400 25px/1.3 var(--ser);letter-spacing:-.03em}
 .hd .sub{margin-top:4px;font-size:12.5px;color:var(--mute)}
 .hd .fr{font:italic 11px/1.5 var(--lb);color:var(--mute);text-align:right;white-space:nowrap;flex:none}
@@ -36,20 +38,24 @@ body{padding-top:10px}
   <header class="hd">
     <div>
       <div class="logo">gofrance<span class="flags">
-        <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="프랑스 국기"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>
-        <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="대한민국 국기"><rect width="30" height="20" fill="#ffffff"/>
-          <g fill="#111111">
-            <g transform="translate(5,4.8) rotate(-34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
-            <g transform="translate(25,4.8) rotate(34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
-            <g transform="translate(5,15.2) rotate(34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
-            <g transform="translate(25,15.2) rotate(-34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
-          </g>
-          <circle cx="15" cy="10" r="5.5" fill="#0047A0"/>
-          <path d="M9.5,10 a5.5,5.5 0 0 1 11,0 a2.75,2.75 0 0 1 -5.5,0 a2.75,2.75 0 0 0 -5.5,0 Z" fill="#CD2E3A"/>
-        </svg>
+        <button class="flagbtn" id="langFr" aria-label="Français" title="Français">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>
+        </button>
+        <button class="flagbtn on" id="langKo" aria-label="한국어" title="한국어">
+          <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ffffff"/>
+            <g fill="#111111">
+              <g transform="translate(5,4.8) rotate(-34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
+              <g transform="translate(25,4.8) rotate(34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
+              <g transform="translate(5,15.2) rotate(34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g>
+              <g transform="translate(25,15.2) rotate(-34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g>
+            </g>
+            <circle cx="15" cy="10" r="5.5" fill="#0047A0"/>
+            <path d="M9.5,10 a5.5,5.5 0 0 1 11,0 a2.75,2.75 0 0 1 -5.5,0 a2.75,2.75 0 0 0 -5.5,0 Z" fill="#CD2E3A"/>
+          </svg>
+        </button>
       </span></div>
-      <h1>배송비 셀프 견적</h1>
-      <p class="sub">세 단계면 충분해요 — 짐, 옵션, 그리고 견적.</p>
+      <h1 data-t="h1">배송비 셀프 견적</h1>
+      <p class="sub" data-t="sub">세 단계면 충분해요 — 짐, 옵션, 그리고 견적.</p>
     </div>
     <div class="fr">Paris<br>— Corée<br><span style="letter-spacing:.14em;font-style:normal;font-size:10px">DOOR TO DOOR</span></div>
   </header>
@@ -84,56 +90,34 @@ body{padding-top:10px}
 .optbox{border:1px solid var(--ink);padding:14px}
 </style>
 
-  <section class="step" aria-label="1단계 짐 정보">
+  <section class="step">
     <div class="sn"><b>01</b><i></i></div>
     <div class="sc">
-      <h2>어떤 짐을 보내세요?</h2>
+      <h2 data-t="s1h">어떤 짐을 보내세요?</h2>
       <div id="boxes" style="display:flex;flex-direction:column;gap:14px"></div>
-      <button class="addb" id="addBox">＋ 짐 추가하기 (박스/캐리어)</button>
+      <button class="addb" id="addBox" data-t="addBox">＋ 짐 추가하기 (박스/캐리어)</button>
     </div>
   </section>
 
-  <section class="step" aria-label="2단계 옵션">
+  <section class="step">
     <div class="sn"><b>02</b><i></i></div>
     <div class="sc">
-      <h2>해당되는 것이 있나요?</h2>
+      <h2 data-t="s2h">해당되는 것이 있나요?</h2>
       <label class="chk optbox">
         <input type="checkbox" id="studentChk">
-        <span>🎓 학생이세요?
-          <small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small>
-        </span>
+        <span data-t="stu">🎓 학생이세요?<small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small></span>
       </label>
     </div>
   </section>
 
-  <section class="step" aria-label="3단계 전달 방법">
+  <section class="step">
     <div class="sn"><b>03</b><i></i></div>
     <div class="sc">
-      <h2>짐은 어떻게 전달하세요?</h2>
-      <label class="chk optbox">
-        <input type="radio" name="delivery" value="visit" checked>
-        <span>🏠 6구 사무실에 방문할게요
-          <small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small>
-        </span>
-      </label>
-      <label class="chk optbox">
-        <input type="radio" name="delivery" value="depot">
-        <span>📮 라포스트에 직접 데포할게요 (파리 외 지역)
-          <small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>
-        </span>
-      </label>
-      <label class="chk optbox">
-        <input type="radio" name="delivery" value="pickup_region">
-        <span>🚚 자택 픽업 신청해요 (파리 외 지역)
-          <small>짐당 20€ + 픽업비 30€ (1회)</small>
-        </span>
-      </label>
-      <label class="chk optbox">
-        <input type="radio" name="delivery" value="pickup_paris">
-        <span>🚚 자택 픽업 신청해요 (파리)
-          <small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small>
-        </span>
-      </label>
+      <h2 data-t="s3h">짐은 어떻게 전달하세요?</h2>
+      <label class="chk optbox"><input type="radio" name="delivery" value="visit" checked><span data-t="dVisit">🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small></span></label>
+      <label class="chk optbox"><input type="radio" name="delivery" value="depot"><span data-t="dDepot">📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small></span></label>
+      <label class="chk optbox"><input type="radio" name="delivery" value="pickup_region"><span data-t="dPickR">🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small></span></label>
+      <label class="chk optbox"><input type="radio" name="delivery" value="pickup_paris"><span data-t="dPickP">🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small></span></label>
     </div>
   </section>
 
@@ -145,7 +129,7 @@ body{padding-top:10px}
 .item .d{font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.7}
 .total{background:var(--inv);color:var(--invink);padding:20px 18px;display:flex;flex-direction:column;gap:6px}
 .total .row{display:flex;justify-content:space-between;font-size:12px;opacity:.75}
-.total .grand{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid color-mix(in srgb,var(--invink) 25%,transparent);margin-top:8px;padding-top:12px}
+.total .grand{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.25);margin-top:8px;padding-top:12px}
 .total .grand b{font:400 14px var(--ser)}
 .total .grand .amt{font:400 30px var(--lb)}
 .total .hint{font-size:10.5px;opacity:.65;line-height:1.7;margin-top:6px}
@@ -154,19 +138,19 @@ body{padding-top:10px}
 .btn:hover{opacity:.85}
 .btn.ghost{background:none;color:var(--ink)}
 </style>
-  <section class="step" aria-label="4단계 견적">
+  <section class="step">
     <div class="sn"><b>04</b></div>
     <div class="sc" style="padding-bottom:0">
-      <h2>예상 견적이에요</h2>
+      <h2 data-t="s4h">예상 견적이에요</h2>
       <div class="items" id="items"></div>
       <div class="total">
         <div id="tRows"></div>
-        <div class="grand"><b>예상 배송비</b><span class="amt" id="tPrice">0€</span></div>
-        <p class="hint">자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.<br>200kg 이상은 대량짐 할인 적용이 있으니 별도 견적 문의주세요 💚</p>
+        <div class="grand"><b data-t="grand">예상 배송비</b><span class="amt" id="tPrice">0€</span></div>
+        <p class="hint" data-t="hint">자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.<br>200kg 이상은 대량짐 할인 적용이 있으니 별도 견적 문의주세요 💚</p>
       </div>
       <div class="btns">
-        <a class="btn" href="https://gofran.co.kr/Booking" target="_blank" rel="noopener">배송 신청서 작성하러 가기</a>
-        <button class="btn ghost" id="copyBtn">견적 내용 복사하기 — 카톡 문의용</button>
+        <a class="btn" href="https://gofran.co.kr/Booking" target="_blank" rel="noopener" data-t="btnGo">배송 신청서 작성하러 가기</a>
+        <button class="btn ghost" id="copyBtn" data-t="btnCopy">견적 내용 복사하기 — 카톡 문의용</button>
       </div>
     </div>
   </section>
@@ -184,48 +168,34 @@ body{padding-top:10px}
 .plain{padding:26px 0 0;display:flex;flex-direction:column;gap:10px}
 .plain .svc{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:7px}
 .ft{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:10.5px;color:var(--mute);line-height:1.8}
-.ft .logo{font-size:17px;color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:10}
+.ft .logo2{font:400 17px 'Parisienne',cursive;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:60}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
   <section class="band">
-    <h2>요금은 이렇게 계산돼요</h2>
-    <ul>
-      <li>박스 — 첫 1kg <b>19€</b>, 이후 1kg당 <b>+6€</b></li>
-      <li>캐리어 — 첫 1kg <b>19.5€</b>, 이후 1kg당 <b>+6.5€</b></li>
-      <li>캐리어 사이즈는 <b>바퀴 포함</b> · 포장 기준 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b> 자동 반영</li>
-      <li>부피무게 = 가로 × 세로 × 높이(cm) ÷ 5000</li>
-      <li>실제무게와 부피무게 중 큰 쪽이 적용무게, 1kg 올림이 청구무게</li>
-      <li>무게를 모르시면 비워두세요 — 부피무게 기준으로 계산해요</li>
-      <li>적용무게 25kg 이상 무거운 짐은 헤비차지가 추가돼요</li>
-      <li>파리 외 지역 — 라포스트 데포: 박스 <b>20€</b> · 캐리어 <b>30€</b> / 자택 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li>
-      <li>파리 자택 픽업은 가능 여부·비용을 조율해야 해서 상담부서 문의가 필요해요</li>
-    </ul>
+    <h2 data-t="rateH">요금은 이렇게 계산돼요</h2>
+    <ul id="rateList"></ul>
     <table class="rt">
-      <caption>헤비차지 — 적용무게 기준</caption>
+      <caption data-t="capHeavy">헤비차지 — 적용무게 기준</caption>
       <tr><th>25~29kg</th><th>30~39</th><th>40~49</th><th>50~59</th><th>60~69</th></tr>
       <tr><td>10€</td><td>25€</td><td>35€</td><td>45€</td><td>55€</td></tr>
     </table>
     <table class="rt">
-      <caption>박스 구매비 — 박스 부피 기준 · 캐리어 제외</caption>
+      <caption data-t="capBox">박스 구매비 — 박스 부피 기준 · 캐리어 제외</caption>
       <tr><th>~5kg</th><th>~10</th><th>~15</th><th>~20</th><th>21~</th></tr>
       <tr><td>3€</td><td>3.5€</td><td>4€</td><td>4.5€</td><td>8€</td></tr>
     </table>
-    <p class="ex">예) 60×40×40cm · 16.5kg 박스 — 부피무게 19.2kg → 청구무게 <b>20kg</b> → 19€ + 6€×19 = <b>133€</b></p>
+    <p class="ex" data-t="ex">예) 60×40×40cm · 16.5kg 박스 — 부피무게 19.2kg → 청구무게 <b>20kg</b> → 19€ + 6€×19 = <b>133€</b></p>
   </section>
 
   <section class="plain">
-    <h2>견적에 포함된 서비스</h2>
-    <div class="svc">
-      <div><b>Door to Door</b> — 파리 자택에서 한국 자택까지 문 앞 배송</div>
-      <div><b>통관 업무 대행</b> — 한국 도착 후 통관 절차 대행 처리 (귀국이삿짐 면세통관)</div>
-      <div><b>파리센터 보관</b> — 최대 3주까지 무료 보관 후 발송 가능</div>
-    </div>
-    <p style="font-size:12px;color:var(--mute)">궁금한 점은 고프랑 카카오톡 채널로 편하게 문의해 주세요 💚</p>
+    <h2 data-t="svcH">견적에 포함된 서비스</h2>
+    <div class="svc" id="svcList"></div>
+    <p style="font-size:12px;color:var(--mute)" data-t="contact">궁금한 점은 고프랑 카카오톡 채널로 편하게 문의해 주세요 💚</p>
   </section>
 
   <footer class="ft">
-    <span class="logo" style="font-family:'Parisienne',cursive">gofrance</span> · 고프랑 인터내셔널 · 대표 윤은미<br>
+    <span class="logo2">gofrance</span> · 고프랑 인터내셔널 · 대표 윤은미<br>
     FR 103 rue du Cherche-Midi, 75006 Paris<br>
     KR 서울시 서대문구 홍제천로 54-140, 401호<br>
     사업자등록번호 606-86-63165 · gofran.co.kr
@@ -237,12 +207,120 @@ body{padding-top:10px}
 <script>
 (function(){
   var boxes=[{type:'box',l:'',w:'',h:'',kg:'',buy:false}];
-  var student=false,delivery='visit';
+  var student=false,delivery='visit',lang='ko';
+
+  var STR={
+  ko:{
+    h1:'배송비 셀프 견적',
+    sub:'세 단계면 충분해요 — 짐, 옵션, 그리고 견적.',
+    s1h:'어떤 짐을 보내세요?',
+    addBox:'＋ 짐 추가하기 (박스/캐리어)',
+    s2h:'해당되는 것이 있나요?',
+    stu:'🎓 학생이세요?<small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small>',
+    s3h:'짐은 어떻게 전달하세요?',
+    dVisit:'🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small>',
+    dDepot:'📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>',
+    dPickR:'🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small>',
+    dPickP:'🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small>',
+    s4h:'예상 견적이에요',
+    grand:'예상 배송비',
+    hint:'자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.<br>200kg 이상은 대량짐 할인 적용이 있으니 별도 견적 문의주세요 💚',
+    btnGo:'배송 신청서 작성하러 가기',
+    btnCopy:'견적 내용 복사하기 — 카톡 문의용',
+    rateH:'요금은 이렇게 계산돼요',
+    rateList:'<li>박스 — 첫 1kg <b>19€</b>, 이후 1kg당 <b>+6€</b></li><li>캐리어 — 첫 1kg <b>19.5€</b>, 이후 1kg당 <b>+6.5€</b></li><li>캐리어 사이즈는 <b>바퀴 포함</b> · 포장 기준 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b> 자동 반영</li><li>부피무게 = 가로 × 세로 × 높이(cm) ÷ 5000</li><li>실제무게와 부피무게 중 큰 쪽이 적용무게, 1kg 올림이 청구무게</li><li>무게를 모르시면 비워두세요 — 부피무게 기준으로 계산해요</li><li>적용무게 25kg 이상 무거운 짐은 헤비차지가 추가돼요</li><li>파리 외 지역 — 라포스트 데포: 박스 <b>20€</b> · 캐리어 <b>30€</b> / 자택 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li><li>파리 자택 픽업은 가능 여부·비용을 조율해야 해서 상담부서 문의가 필요해요</li>',
+    capHeavy:'헤비차지 — 적용무게 기준',
+    capBox:'박스 구매비 — 박스 부피 기준 · 캐리어 제외',
+    ex:'예) 60×40×40cm · 16.5kg 박스 — 부피무게 19.2kg → 청구무게 <b>20kg</b> → 19€ + 6€×19 = <b>133€</b>',
+    svcH:'견적에 포함된 서비스',
+    svcList:'<div><b>Door to Door</b> — 파리 자택에서 한국 자택까지 문 앞 배송</div><div><b>통관 업무 대행</b> — 한국 도착 후 통관 절차 대행 처리 (귀국이삿짐 면세통관)</div><div><b>파리센터 보관</b> — 최대 3주까지 무료 보관 후 발송 가능</div>',
+    contact:'궁금한 점은 고프랑 카카오톡 채널로 편하게 문의해 주세요 💚',
+    box:'박스',carrier:'캐리어',item:'짐',
+    lenL:'가로 cm',lenW:'세로 cm',lenH:'높이 cm',phL:'예: 60',phW:'예: 40',phH:'예: 40',
+    wLabel:'실제 무게 kg — 모르시면 비워두세요',phKg:'선택 입력',
+    buy:'고프랑 박스 구매 <small>박스가 없으시면 체크하세요 — 크기에 따라 3~8€</small>',
+    vnote:'사이즈는 <b>바퀴 포함</b>으로 재주세요! 포장 기준으로 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 반영돼요',
+    del:'삭제',
+    vol:'부피',act:'실중량',pack:' (포장 +2kg)',app:'적용',chg:'청구',
+    base:'기본',heavy:'헤비차지',boxfee:'박스구매',stud:'학생할인',
+    wVol:'⚠️ 부피무게 기준 — 실제 무게가 더 무거우면 달라질 수 있어요',
+    wDim:'⚠️ 실제무게 기준 — 짐 크기(부피무게)에 따라 달라질 수 있어요',
+    w70:'⚠️ 70kg 이상 초중량 짐은 헤비차지가 별도 안내돼요',
+    empty:'위에서 크기 또는 무게를 입력하시면 견적이 여기에 나타나요',
+    rCount:'짐 개수',rWeight:'총 청구무게',rBase:'기본 배송비',rHeavy:'헤비차지',rFee:'박스 구매비',rDisc:'학생할인',
+    rDepot:'지방데포 — 라포스트 접수',rPick:'지방픽업 (짐당 20€ + 30€)',rParis:'파리 자택 픽업',rConsult:'상담 필요',
+    cTitle:'[고프랑 배송비 셀프 견적]',cNoDim:'크기 미입력',cNoKg:'무게 미입력',cChg:'청구',cPack:'포장 +3cm/+2kg 반영',
+    cTotal:'총',cW:'청구무게',cDv:'전달 방법',cDepot:'지방데포(라포스트 접수)',cPick:'지방픽업',cPrice:'예상 배송비',
+    cNote:'※ 자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.',
+    dv:{visit:'6구 사무실 방문',depot:'라포스트 데포 (파리 외 지역)',pickup_region:'자택 픽업 (파리 외 지역)',pickup_paris:'자택 픽업 (파리) — 상담 필요'},
+    tCopied:'복사되었습니다! 카톡에 붙여넣어 주세요 💚',tNone:'입력된 짐이 없어요',tNoCopy:'복사가 지원되지 않는 환경이에요'
+  },
+  fr:{
+    h1:'Estimation de livraison',
+    sub:'Trois étapes suffisent — vos bagages, vos options, votre estimation.',
+    s1h:"Qu'envoyez-vous ?",
+    addBox:'＋ Ajouter un bagage (carton/valise)',
+    s2h:'Êtes-vous concerné(e) ?',
+    stu:'🎓 Êtes-vous étudiant(e) ?<small>Carton : dès 10 kg, 1€ de remise par kg, max 20€ par carton · Valise : 10€ dès 20 kg, 20€ dès 25 kg (carte étudiante demandée)</small>',
+    s3h:'Comment nous remettez-vous vos bagages ?',
+    dVisit:'🏠 Je dépose au bureau du 6e<small>Dépôt direct au 103 rue du Cherche-Midi, Paris 6e — sans frais</small>',
+    dDepot:'📮 J\'envoie par La Poste (hors Paris)<small>Réception dépôt province : carton 20€ · valise 30€</small>',
+    dPickR:'🚚 Enlèvement à domicile (hors Paris)<small>20€ par bagage + 30€ de frais d\'enlèvement (une seule fois)</small>',
+    dPickP:'🚚 Enlèvement à domicile (Paris)<small>Disponibilité et tarif à convenir avec notre service client — non inclus dans l\'estimation</small>',
+    s4h:'Votre estimation',
+    grand:'Total estimé',
+    hint:'Estimation indicative — le montant final est confirmé après pesée à réception.<br>Au-delà de 200 kg, remise gros volume : demandez un devis personnalisé 💚',
+    btnGo:'Remplir le formulaire d\'expédition',
+    btnCopy:'Copier l\'estimation — pour nous contacter',
+    rateH:'Comment calculons-nous ?',
+    rateList:'<li>Carton — <b>19€</b> le premier kg, puis <b>+6€</b> par kg</li><li>Valise — <b>19.5€</b> le premier kg, puis <b>+6.5€</b> par kg</li><li>Valise : mesurez <b>roues comprises</b> · <b>+3 cm</b> par côté et <b>+2 kg</b> ajoutés pour l\'emballage</li><li>Poids volumétrique = L × l × H (cm) ÷ 5000</li><li>Le plus élevé des deux poids est retenu, arrondi au kg supérieur</li><li>Poids inconnu ? Laissez vide — calcul sur le poids volumétrique</li><li>Au-delà de 25 kg, un supplément poids lourd s\'applique</li><li>Hors Paris — dépôt La Poste : carton <b>20€</b> · valise <b>30€</b> / enlèvement : <b>20€</b> par bagage + <b>30€</b> (une fois)</li><li>Enlèvement à Paris : disponibilité et tarif sur consultation</li>',
+    capHeavy:'Supplément poids lourd — selon le poids retenu',
+    capBox:'Prix des cartons — selon le volume · hors valises',
+    ex:'ex : carton 60×40×40 cm · 16.5 kg — vol. 19.2 kg → facturé <b>20 kg</b> → 19€ + 6€×19 = <b>133€</b>',
+    svcH:'Services inclus',
+    svcList:'<div><b>Door to Door</b> — de votre domicile parisien jusqu\'à votre porte en Corée</div><div><b>Dédouanement</b> — formalités douanières à l\'arrivée en Corée (déménagement en franchise)</div><div><b>Stockage à Paris</b> — jusqu\'à 3 semaines de stockage gratuit avant expédition</div>',
+    contact:'Des questions ? Écrivez-nous sur KakaoTalk ou WhatsApp 💚',
+    box:'Carton',carrier:'Valise',item:'Bagage',
+    lenL:'Longueur cm',lenW:'Largeur cm',lenH:'Hauteur cm',phL:'ex : 60',phW:'ex : 40',phH:'ex : 40',
+    wLabel:'Poids réel kg — laissez vide si inconnu',phKg:'facultatif',
+    buy:'Acheter un carton Gofrance <small>Cochez si vous n\'avez pas de carton — 3 à 8€ selon la taille</small>',
+    vnote:'Mesurez la valise <b>roues comprises</b> ! Pour l\'emballage, <b>+3 cm</b> par côté et <b>+2 kg</b> sont ajoutés automatiquement',
+    del:'Suppr.',
+    vol:'Vol.',act:'Poids réel',pack:' (emballage +2 kg)',app:'Retenu',chg:'Facturé',
+    base:'Base',heavy:'Poids lourd',boxfee:'Carton',stud:'Remise étudiante',
+    wVol:'⚠️ Calcul sur le poids volumétrique — peut changer si le poids réel est supérieur',
+    wDim:'⚠️ Calcul sur le poids réel — peut varier selon les dimensions',
+    w70:'⚠️ Au-delà de 70 kg, le supplément poids lourd est communiqué séparément',
+    empty:'Renseignez les dimensions ou le poids ci-dessus pour voir l\'estimation',
+    rCount:'Bagages',rWeight:'Poids facturé total',rBase:'Transport de base',rHeavy:'Suppl. poids lourd',rFee:'Cartons',rDisc:'Remise étudiante',
+    rDepot:'Dépôt province — La Poste',rPick:'Enlèvement province (20€/bagage + 30€)',rParis:'Enlèvement Paris',rConsult:'sur consultation',
+    cTitle:'[Estimation Gofrance]',cNoDim:'dimensions non renseignées',cNoKg:'poids non renseigné',cChg:'facturé',cPack:'emballage +3cm/+2kg inclus',
+    cTotal:'Total',cW:'poids facturé',cDv:'Remise des bagages',cDepot:'Dépôt province (La Poste)',cPick:'Enlèvement province',cPrice:'Total estimé',
+    cNote:'※ Estimation indicative, confirmée après pesée à réception.',
+    dv:{visit:'Dépôt au bureau du 6e',depot:'La Poste (hors Paris)',pickup_region:'Enlèvement à domicile (hors Paris)',pickup_paris:'Enlèvement à domicile (Paris) — sur consultation'},
+    tCopied:'Copié ! Collez-le dans votre message 💚',tNone:'Aucun bagage renseigné',tNoCopy:'La copie n\'est pas prise en charge ici'
+  }};
+
+  function T(k){return STR[lang][k];}
   var boxesEl=document.getElementById('boxes');
   var itemsEl=document.getElementById('items');
 
+  function setLang(l){
+    lang=l;
+    document.getElementById('htmlRoot').setAttribute('lang',l==='fr'?'fr':'ko');
+    document.getElementById('langKo').classList.toggle('on',l==='ko');
+    document.getElementById('langFr').classList.toggle('on',l==='fr');
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      var v=STR[l][el.getAttribute('data-t')];
+      if(v!==undefined)el.innerHTML=v;
+    });
+    document.getElementById('rateList').innerHTML=T('rateList');
+    document.getElementById('svcList').innerHTML=T('svcList');
+    render();
+  }
+
   function fmt(n){return (n%1?n.toFixed(1):n.toLocaleString())+'€';}
-  function typeName(t){return t==='carrier'?'캐리어':'박스';}
+  function typeName(t){return t==='carrier'?T('carrier'):T('box');}
 
   function heavyCharge(applied){
     if(applied<25)return 0;
@@ -299,16 +377,16 @@ body{padding-top:10px}
     var html='';
     boxes.forEach(function(b,i){
       var r=calc(b);
-      html+='<div class="bcard"><div class="bhead"><h3>짐 '+(i+1)+'</h3><div class="sub2">'+
+      html+='<div class="bcard"><div class="bhead"><h3>'+T('item')+' '+(i+1)+'</h3><div class="sub2">'+
         (r.ok?'<span class="pr">'+fmt(r.price)+'</span>':'')+
-        (boxes.length>1?'<button class="del" data-del="'+i+'">삭제</button>':'')+'</div></div>'+
+        (boxes.length>1?'<button class="del" data-del="'+i+'">'+T('del')+'</button>':'')+'</div></div>'+
         '<div class="seg">'+
-        '<button data-type="box" data-ti="'+i+'" class="'+(b.type==='box'?'on':'')+'">박스</button>'+
-        '<button data-type="carrier" data-ti="'+i+'" class="'+(b.type==='carrier'?'on':'')+'">캐리어</button></div>'+
-        (b.type==='carrier'?'<p class="vnote">사이즈는 <b>바퀴 포함</b>으로 재주세요! 포장 기준으로 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b>이 자동 반영돼요</p>':'')+
-        '<div class="grid3">'+fld('가로 cm','l',i,'예: 60')+fld('세로 cm','w',i,'예: 40')+fld('높이 cm','h',i,'예: 40')+'</div>'+
-        fld('실제 무게 kg — 모르시면 비워두세요','kg',i,'선택 입력')+
-        (b.type==='box'?'<label class="chk"><input type="checkbox" data-buy="'+i+'"'+(b.buy?' checked':'')+'><span>고프랑 박스 구매 <small>박스가 없으시면 체크하세요 — 크기에 따라 3~8€</small></span></label>':'')+
+        '<button data-type="box" data-ti="'+i+'" class="'+(b.type==='box'?'on':'')+'">'+T('box')+'</button>'+
+        '<button data-type="carrier" data-ti="'+i+'" class="'+(b.type==='carrier'?'on':'')+'">'+T('carrier')+'</button></div>'+
+        (b.type==='carrier'?'<p class="vnote">'+T('vnote')+'</p>':'')+
+        '<div class="grid3">'+fld(T('lenL'),'l',i,T('phL'))+fld(T('lenW'),'w',i,T('phW'))+fld(T('lenH'),'h',i,T('phH'))+'</div>'+
+        fld(T('wLabel'),'kg',i,T('phKg'))+
+        (b.type==='box'?'<label class="chk"><input type="checkbox" data-buy="'+i+'"'+(b.buy?' checked':'')+'><span>'+T('buy')+'</span></label>':'')+
         '</div>';
     });
     boxesEl.innerHTML=html;
@@ -321,22 +399,22 @@ body{padding-top:10px}
     boxes.forEach(function(b,i){
       var r=calc(b);if(!r.ok)return;any=true;
       var w=[];
-      if(r.vol>0)w.push('부피 '+r.vol.toFixed(1));
-      if(b.type==='carrier'&&r.actKg>0)w.push('실중량 '+(r.actKg%1?r.actKg.toFixed(1):r.actKg)+' (포장 +2kg)');
-      w.push('적용 '+(r.applied%1?r.applied.toFixed(1):r.applied));
-      w.push('청구 '+r.charge+'kg');
-      var ln=['기본 '+fmt(r.base)];
-      if(r.heavy>0)ln.push('헤비차지 +'+fmt(r.heavy));
-      if(r.fee>0)ln.push('박스구매 +'+fmt(r.fee));
-      if(r.disc>0)ln.push('학생할인 −'+fmt(r.disc));
+      if(r.vol>0)w.push(T('vol')+' '+r.vol.toFixed(1));
+      if(b.type==='carrier'&&r.actKg>0)w.push(T('act')+' '+(r.actKg%1?r.actKg.toFixed(1):r.actKg)+T('pack'));
+      w.push(T('app')+' '+(r.applied%1?r.applied.toFixed(1):r.applied));
+      w.push(T('chg')+' '+r.charge+'kg');
+      var ln=[T('base')+' '+fmt(r.base)];
+      if(r.heavy>0)ln.push(T('heavy')+' +'+fmt(r.heavy));
+      if(r.fee>0)ln.push(T('boxfee')+' +'+fmt(r.fee));
+      if(r.disc>0)ln.push(T('stud')+' −'+fmt(r.disc));
       html+='<div class="item"><div class="t"><span>'+typeName(b.type)+' '+(i+1)+'</span><span>'+fmt(r.price)+'</span></div>'+
         '<div class="d">'+w.join(' · ')+'<br>'+ln.join(' · ')+
-        (r.volBased?'<br>⚠️ 부피무게 기준 — 실제 무게가 더 무거우면 달라질 수 있어요':'')+
-        (r.noDim?'<br>⚠️ 실제무게 기준 — 짐 크기(부피무게)에 따라 달라질 수 있어요':'')+
-        (r.over70?'<br>⚠️ 70kg 이상 초중량 짐은 헤비차지가 별도 안내돼요':'')+
+        (r.volBased?'<br>'+T('wVol'):'')+
+        (r.noDim?'<br>'+T('wDim'):'')+
+        (r.over70?'<br>'+T('w70'):'')+
         '</div></div>';
     });
-    itemsEl.innerHTML=any?html:'<div class="item"><div class="d">위에서 크기 또는 무게를 입력하시면 견적이 여기에 나타나요</div></div>';
+    itemsEl.innerHTML=any?html:'<div class="item"><div class="d">'+T('empty')+'</div></div>';
   }
 
   function totals(){
@@ -354,27 +432,26 @@ body{padding-top:10px}
   }
   function countLabel(t){
     var p=[];
-    if(t.nb>0)p.push('박스 '+t.nb);
-    if(t.nc>0)p.push('캐리어 '+t.nc);
-    return p.length?p.join(' · '):'0개';
+    if(t.nb>0)p.push(T('box')+' '+t.nb);
+    if(t.nc>0)p.push(T('carrier')+' '+t.nc);
+    return p.length?p.join(' · '):'0';
   }
   function updateTotal(){
     var t=totals();
-    var rows='<div class="row"><span>짐 개수</span><span>'+countLabel(t)+'</span></div>'+
-      '<div class="row"><span>총 청구무게</span><span>'+t.w+'kg</span></div>'+
-      '<div class="row"><span>기본 배송비</span><span>'+fmt(t.base)+'</span></div>';
-    if(t.heavy>0)rows+='<div class="row"><span>헤비차지</span><span>+'+fmt(t.heavy)+'</span></div>';
-    if(t.fee>0)rows+='<div class="row"><span>박스 구매비</span><span>+'+fmt(t.fee)+'</span></div>';
-    if(t.disc>0)rows+='<div class="row"><span>학생할인</span><span>−'+fmt(t.disc)+'</span></div>';
-    if(t.laposte>0)rows+='<div class="row"><span>지방데포 — 라포스트 접수</span><span>+'+fmt(t.laposte)+'</span></div>';
-    if(t.pickup>0)rows+='<div class="row"><span>지방픽업 (짐당 20€ + 30€)</span><span>+'+fmt(t.pickup)+'</span></div>';
-    if(t.parisPickup)rows+='<div class="row"><span>파리 자택 픽업</span><span>상담 필요</span></div>';
+    var rows='<div class="row"><span>'+T('rCount')+'</span><span>'+countLabel(t)+'</span></div>'+
+      '<div class="row"><span>'+T('rWeight')+'</span><span>'+t.w+'kg</span></div>'+
+      '<div class="row"><span>'+T('rBase')+'</span><span>'+fmt(t.base)+'</span></div>';
+    if(t.heavy>0)rows+='<div class="row"><span>'+T('rHeavy')+'</span><span>+'+fmt(t.heavy)+'</span></div>';
+    if(t.fee>0)rows+='<div class="row"><span>'+T('rFee')+'</span><span>+'+fmt(t.fee)+'</span></div>';
+    if(t.disc>0)rows+='<div class="row"><span>'+T('rDisc')+'</span><span>−'+fmt(t.disc)+'</span></div>';
+    if(t.laposte>0)rows+='<div class="row"><span>'+T('rDepot')+'</span><span>+'+fmt(t.laposte)+'</span></div>';
+    if(t.pickup>0)rows+='<div class="row"><span>'+T('rPick')+'</span><span>+'+fmt(t.pickup)+'</span></div>';
+    if(t.parisPickup)rows+='<div class="row"><span>'+T('rParis')+'</span><span>'+T('rConsult')+'</span></div>';
     document.getElementById('tRows').innerHTML=rows;
     document.getElementById('tPrice').textContent=fmt(t.price);
   }
 
   function refresh(i){
-    // 가격칩·결과·합계만 갱신 (입력 포커스 유지)
     var card=boxesEl.children[i];
     if(card){
       var r=calc(boxes[i]);
@@ -413,6 +490,8 @@ body{padding-top:10px}
       if(e.target.checked){delivery=e.target.value;updateTotal();}
     });
   });
+  document.getElementById('langKo').addEventListener('click',function(){setLang('ko')});
+  document.getElementById('langFr').addEventListener('click',function(){setLang('fr')});
   document.getElementById('addBox').addEventListener('click',function(){
     boxes.push({type:'box',l:'',w:'',h:'',kg:'',buy:false});
     render();
@@ -422,34 +501,33 @@ body{padding-top:10px}
 
   document.getElementById('copyBtn').addEventListener('click',function(){
     var t=totals();
-    if(t.nb+t.nc===0){showToast('입력된 짐이 없어요');return;}
-    var lines=['[고프랑 배송비 셀프 견적]',''];
+    if(t.nb+t.nc===0){showToast(T('tNone'));return;}
+    var lines=[T('cTitle'),''];
     boxes.forEach(function(b,i){
       var r=calc(b);if(!r.ok)return;
-      var dim=(b.l&&b.w&&b.h)?(b.l+'×'+b.w+'×'+b.h+'cm'):'크기 미입력';
-      var kg=b.kg?b.kg+'kg':'무게 미입력';
+      var dim=(b.l&&b.w&&b.h)?(b.l+'×'+b.w+'×'+b.h+'cm'):T('cNoDim');
+      var kg=b.kg?b.kg+'kg':T('cNoKg');
       var extra=[];
-      if(b.type==='carrier')extra.push('포장 +3cm/+2kg 반영');
-      if(r.heavy>0)extra.push('헤비차지 +'+r.heavy+'€');
-      if(r.fee>0)extra.push('박스구매 +'+(r.fee%1?r.fee.toFixed(1):r.fee)+'€');
-      if(r.disc>0)extra.push('학생할인 -'+r.disc+'€');
-      lines.push(typeName(b.type)+(i+1)+' : '+dim+' / '+kg+' → 청구 '+r.charge+'kg / '+(r.price%1?r.price.toFixed(1):r.price)+'€'+(extra.length?' ('+extra.join(', ')+')':''));
+      if(b.type==='carrier')extra.push(T('cPack'));
+      if(r.heavy>0)extra.push(T('heavy')+' +'+r.heavy+'€');
+      if(r.fee>0)extra.push(T('boxfee')+' +'+(r.fee%1?r.fee.toFixed(1):r.fee)+'€');
+      if(r.disc>0)extra.push(T('stud')+' -'+r.disc+'€');
+      lines.push(typeName(b.type)+(i+1)+' : '+dim+' / '+kg+' → '+T('cChg')+' '+r.charge+'kg / '+(r.price%1?r.price.toFixed(1):r.price)+'€'+(extra.length?' ('+extra.join(', ')+')':''));
     });
     lines.push('');
-    lines.push('총 '+countLabel(t)+' · 청구무게 '+t.w+'kg');
-    if(t.heavy>0)lines.push('헤비차지 : +'+t.heavy+'€');
-    if(t.fee>0)lines.push('박스 구매비 : +'+(t.fee%1?t.fee.toFixed(1):t.fee)+'€');
-    if(t.disc>0)lines.push('학생할인 : -'+t.disc+'€');
-    var dv={visit:'6구 사무실 방문',depot:'라포스트 데포 (파리 외 지역)',pickup_region:'자택 픽업 (파리 외 지역)',pickup_paris:'자택 픽업 (파리) — 상담 필요'};
-    lines.push('전달 방법 : '+dv[delivery]);
-    if(t.laposte>0)lines.push('지방데포(라포스트 접수) : +'+t.laposte+'€');
-    if(t.pickup>0)lines.push('지방픽업 : +'+t.pickup+'€');
-    lines.push('예상 배송비 : '+(t.price%1?t.price.toFixed(1):t.price.toLocaleString())+'€');
+    lines.push(T('cTotal')+' '+countLabel(t)+' · '+T('cW')+' '+t.w+'kg');
+    lines.push(T('cDv')+' : '+T('dv')[delivery]);
+    if(t.heavy>0)lines.push(T('rHeavy')+' : +'+t.heavy+'€');
+    if(t.fee>0)lines.push(T('rFee')+' : +'+(t.fee%1?t.fee.toFixed(1):t.fee)+'€');
+    if(t.disc>0)lines.push(T('rDisc')+' : -'+t.disc+'€');
+    if(t.laposte>0)lines.push(T('cDepot')+' : +'+t.laposte+'€');
+    if(t.pickup>0)lines.push(T('cPick')+' : +'+t.pickup+'€');
+    lines.push(T('cPrice')+' : '+(t.price%1?t.price.toFixed(1):t.price.toLocaleString())+'€');
     lines.push('');
-    lines.push('※ 자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.');
+    lines.push(T('cNote'));
     var text=lines.join('\n');
     try{
-      navigator.clipboard.writeText(text).then(function(){showToast('복사되었습니다! 카톡에 붙여넣어 주세요 💚')},function(){fallbackCopy(text)});
+      navigator.clipboard.writeText(text).then(function(){showToast(T('tCopied'))},function(){fallbackCopy(text)});
     }catch(err){fallbackCopy(text)}
   });
 
@@ -457,7 +535,7 @@ body{padding-top:10px}
     var ta=document.createElement('textarea');
     ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');showToast('복사되었습니다!')}catch(e){showToast('복사가 지원되지 않는 환경이에요')}
+    try{document.execCommand('copy');showToast(T('tCopied'))}catch(e){showToast(T('tNoCopy'))}
     document.body.removeChild(ta);
   }
 
