@@ -226,6 +226,7 @@ header p{color:var(--mut);font-size:14px}
     <b>고프랑 구매대행 수수료</b>
     <ul>
       <li><span>기본</span><span>30유로</span></li>
+      <li><span>명품 매장 픽업</span><span>50~70유로</span></li>
       <li><span>기계류 및 업체 컨택·소통 후 구매가 필요한 경우</span><span>물품 금액의 7~10%</span></li>
     </ul>
   </div>
@@ -278,7 +279,7 @@ footer{margin-top:36px;text-align:center;font-size:12px;color:var(--mut)}
 const $=id=>document.getElementById(id);
 const fmt=v=>'€ '+v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const SHIP=15;
-const FX_RATE=1460,FX_DATE='12/4';
+const FX_RATE=1469,FX_DATE='12/7';
 $('fxShow').textContent=FX_RATE.toLocaleString('ko-KR');
 $('fxInfo').textContent='('+FX_DATE+' 기준 · 매주 월요일 갱신)';
 function gofranFee(a){if(a<=0)return{fee:0,rule:''};if(a<500)return{fee:30,rule:'(500€ 미만 · 정액 30€)'};if(a<1000)return{fee:a*.06,rule:'(1,000€ 미만 · 6%)'};return{fee:a*.05,rule:'(1,000€ 이상 · 5%)'}}
