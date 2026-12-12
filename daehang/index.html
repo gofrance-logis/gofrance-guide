@@ -4,72 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고프랑 구매대행 안내</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="고프랑(Gofrance) 구매대행 안내 페이지. 르봉꾸앙·빈테드 중고 구매대행과 신품·브랜드·전문용품 일반 구매대행의 수수료, 유의사항, 배송 기간, 견적 계산기. 주간 적용 환율 자동 갱신.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Noto+Serif+KR:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Parisienne&display=swap">
 <style>
-:root{--paper:#F6F6F2;--card:#FFFFFF;--ink:#22272E;--mut:#6D7680;--blue:#2D55A5;--tint:#EDF1FA;--line:#DFE2DC;--ok:#2E7D4F}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans KR',sans-serif;line-height:1.6;font-size:15px}
-.wrap{max-width:620px;margin:0 auto;padding:28px 18px 64px}
-h1,h2{line-height:1.3;letter-spacing:-.01em}
-input[type=number]{font-family:inherit;font-size:16px;color:var(--ink)}
-a{color:var(--blue)}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#111111;--mute:#686868;--line:#e5e5e5;--soft:#f4f4f2;
+--bleu:#0055A4;--rouge:#EF4135;--vert:#1e6b3a;
+--lb:'Libre Baskerville',Georgia,serif;--ser:'Noto Serif KR','Apple SD Gothic Neo',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-top:10px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px 72px}
+.tri{position:fixed;top:0;left:0;right:0;z-index:50;height:9px;background:linear-gradient(90deg,var(--bleu) 0 33.4%,#fff 33.4% 66.7%,var(--rouge) 66.7%);border-bottom:1px solid var(--line)}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="tri"></div>
 <div class="wrap">
 
 <style>
-.brand{font-weight:700;color:var(--blue);font-size:14px;letter-spacing:.14em}
-header h1{font-size:25px;font-weight:700;margin:6px 0 4px}
-header p{color:var(--mut);font-size:14px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px}
-.tabs button{font-family:inherit;font-size:14px;font-weight:600;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
-.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hd{padding:38px 0 26px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.logo{font:400 32px/1 'Parisienne',cursive}
+.hd h1{margin-top:12px;font:500 25px/1.3 var(--ser);letter-spacing:-.03em}
+.hd .sub{margin-top:4px;font-size:12.5px;color:var(--mute)}
+.hd .fr{font:italic 11px/1.5 var(--lb);color:var(--mute);text-align:right;white-space:nowrap;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:22px}
+.tabs button{font-size:13.5px;font-weight:500;padding:11px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;line-height:1.35;transition:.15s}
+.tabs button small{font-size:11px;color:inherit;opacity:.75}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
 </style>
-<header>
-  <div class="brand">GOFRANCE 고프랑</div>
-  <h1>고프랑 구매대행 안내</h1>
-  <p>해당하시는 구매대행 종류를 선택해 주세요.</p>
-  <div class="tabs" role="tablist">
-    <button id="tabAbout" class="on" role="tab" aria-selected="true">고프랑 소개<br><small>왜 고프랑인가요?</small></button>
-    <button id="tabUsed" role="tab" aria-selected="false">중고 구매대행<br><small>르봉꾸앙 · 빈테드</small></button>
-    <button id="tabNew" role="tab" aria-selected="false">일반 구매대행<br><small>신품 · 브랜드 · 전문용품</small></button>
+<header class="hd">
+  <div>
+    <div class="logo">gofrance</div>
+    <h1>구매대행 안내</h1>
+    <div class="sub">해당하시는 구매대행 종류를 선택해 주세요.</div>
   </div>
+  <div class="fr">Service d'achat<br>Paris&nbsp;→&nbsp;Corée</div>
 </header>
+<div class="tabs" role="tablist">
+  <button id="tabAbout" class="on" role="tab" aria-selected="true">고프랑 소개<br><small>왜 고프랑인가요?</small></button>
+  <button id="tabUsed" role="tab" aria-selected="false">중고 구매대행<br><small>르봉꾸앙 · 빈테드</small></button>
+  <button id="tabNew" role="tab" aria-selected="false">일반 구매대행<br><small>신품 · 브랜드 · 전문용품</small></button>
+</div>
 
 <style>
 .view{display:none}
 .view.on{display:block}
-.vtitle{font-size:19px;font-weight:700;margin-top:26px}
-.vsub{color:var(--mut);font-size:13.5px;margin-top:2px}
-.info{margin-top:18px}
-.info h2{font-size:17px;margin-bottom:12px}
-.info ol{padding-left:20px;display:grid;gap:10px;font-size:14px}
-.info ol li b{font-weight:600}
-.info .sub{color:var(--mut);font-size:13px;margin-top:2px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
-.note h3{font-size:14.5px;margin-bottom:8px}
-.note ul{padding-left:18px;font-size:13.5px;color:var(--mut);display:grid;gap:6px}
+.vtitle{font:500 20px/1.4 var(--ser);letter-spacing:-.02em;margin-top:30px}
+.vsub{color:var(--mute);font-size:13.5px;margin-top:4px}
+.info{margin-top:20px}
+.info h2{font:500 17px/1.4 var(--ser);margin-bottom:12px}
+.info ol{padding-left:20px;display:grid;gap:11px;font-size:14px}
+.info ol li::marker{color:var(--bleu);font-weight:700}
+.info ol li b{font-weight:700}
+.info .sub{color:var(--mute);font-size:13px;margin-top:2px}
+.note{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.note ul{padding-left:18px;font-size:13.5px;color:var(--mute);display:grid;gap:6px}
 </style>
 
 <!-- ───────── 고프랑 소개 ───────── -->
 <style>
-.about-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;font-size:14px}
-.about-card h2{font-size:16px;margin-bottom:8px}
-.about-card p{color:var(--mut);font-size:13.5px}
-.about-card p b{color:var(--ink);font-weight:600}
+.about-card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px;font-size:14px}
+.about-card h2{font:500 16.5px/1.4 var(--ser);margin-bottom:8px}
+.about-card p{color:var(--mute);font-size:13.5px}
+.about-card p b{color:var(--ink);font-weight:700}
 .diff{list-style:none;margin-top:10px;display:grid;gap:8px}
-.diff li{padding-left:20px;position:relative;font-size:13.5px;color:var(--mut)}
-.diff li::before{content:"·";position:absolute;left:6px;color:var(--blue);font-weight:700}
-.diff li b{color:var(--ink);font-weight:600}
-.incl{background:var(--blue);color:#fff;border-radius:14px;padding:20px 18px;margin-top:16px}
-.incl h2{font-size:16px;margin-bottom:12px}
+.diff li{padding-left:20px;position:relative;font-size:13.5px;color:var(--mute)}
+.diff li::before{content:"·";position:absolute;left:6px;color:var(--rouge);font-weight:700}
+.diff li b{color:var(--ink);font-weight:700}
+.incl{border:1.5px solid var(--ink);border-radius:12px;padding:20px;margin-top:16px}
+.incl h2{font:500 16.5px/1.4 var(--ser);margin-bottom:12px}
 .incl ul{list-style:none;display:grid;gap:8px;font-size:14px}
 .incl li{padding-left:24px;position:relative}
-.incl li::before{content:"✓";position:absolute;left:0;font-weight:700}
+.incl li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--rouge)}
 </style>
 <div class="view on" id="viewAbout">
 <div class="vtitle">왜 고프랑 구매대행일까요?</div>
@@ -135,9 +146,9 @@ header p{color:var(--mut);font-size:14px}
 </section>
 
 <style>
-.lead{margin-top:26px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px}
-.lead b{font-weight:600}
-.lead .sub{color:var(--mut);font-size:13px;margin-top:3px}
+.lead{margin-top:28px;border:1px solid var(--line);border-left:4px solid var(--bleu);border-radius:10px;padding:14px 18px;font-size:14px}
+.lead b{font-weight:700}
+.lead .sub{color:var(--mute);font-size:13px;margin-top:3px}
 </style>
 <section class="lead">
   <b>대략적인 견적 확인을 원하시면 하단 견적서를 활용해 주세요.</b>
@@ -145,13 +156,13 @@ header p{color:var(--mut);font-size:14px}
 </section>
 
 <style>
-.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:14px}
-.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.field .hint{font-weight:400;color:var(--mut);font-size:12.5px;margin-top:5px}
+.calc{border:1px solid var(--line);border-radius:12px;padding:22px 20px;margin-top:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--mute);font-size:12.5px;margin-top:5px}
 .euro{position:relative}
-.euro input{width:100%;padding:12px 14px 12px 38px;border:1.5px solid var(--line);border-radius:10px;background:#FCFCFA}
-.euro input:focus{outline:none;border-color:var(--blue)}
-.euro::before{content:"€";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}
+.euro input{width:100%;padding:12px 14px 12px 38px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
+.euro input:focus{outline:none;border-color:var(--ink);background:#fff}
+.euro::before{content:"€";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:500}
 </style>
 <section class="calc">
   <div class="field">
@@ -162,23 +173,22 @@ header p{color:var(--mut);font-size:14px}
 </section>
 
 <style>
-.receipt{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
-.receipt h2{font-size:15px;padding:16px 20px 0}
+.receipt{border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}
+.receipt h2{font:500 15.5px/1.4 var(--ser);padding:16px 20px 0}
 .rows{padding:10px 20px 16px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.row .l{color:var(--mut)}.row .l b{color:var(--ink);font-weight:600}
+.row .l{color:var(--mute)}.row .l b{color:var(--ink);font-weight:700}
 .row:last-child{border-bottom:none}
-.total{background:var(--tint);padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline}
-.total .cap{font-weight:600;font-size:14px}
-.total .amt{font-size:27px;font-weight:700;color:var(--blue)}
-.krw{padding:0 20px 16px;background:var(--tint);font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.krw input{width:88px;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px}
+.total{background:var(--soft);padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline}
+.total .cap{font-weight:700;font-size:14px}
+.total .amt{font-size:26px;font-weight:700;color:var(--bleu)}
+.krw{padding:0 20px 16px;background:var(--soft);font-size:13px;color:var(--mute)}
 .aftr{padding:14px 20px 18px;border-top:1px solid var(--line)}
-.aftr h3{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.aftr h3{font-size:13.5px;font-weight:700;margin-bottom:6px}
 .aftr ul{list-style:none}
-.aftr li{font-size:13px;color:var(--mut);padding:4px 0;display:flex;justify-content:space-between;gap:10px}
+.aftr li{font-size:13px;color:var(--mute);padding:4px 0;display:flex;justify-content:space-between;gap:10px}
 .aftr li span:last-child{color:var(--ink);font-weight:500;text-align:right;white-space:nowrap}
-.tax-free{color:var(--ok)!important}
+.tax-free{color:var(--vert)!important}
 </style>
 <section class="receipt">
   <h2>1차 결제 예상 금액 (송금 시점)</h2>
@@ -202,19 +212,19 @@ header p{color:var(--mut);font-size:14px}
 </section>
 </div>
 
-<!-- ───────── 새상품 · 명품 일반 구매대행 ───────── -->
+<!-- ───────── 일반 구매대행 ───────── -->
 <style>
 .flow{list-style:none;margin-top:14px;display:grid;gap:0}
-.flow li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;position:relative}
+.flow li{border:1px solid var(--line);border-radius:12px;padding:14px 18px;position:relative;background:var(--bg)}
 .flow li+li{margin-top:22px}
-.flow li+li::before{content:"+";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:22px;height:22px;line-height:22px;text-align:center;color:var(--mut);font-weight:600}
-.flow b{font-weight:600;font-size:14.5px}
-.flow .sub{color:var(--mut);font-size:13px;margin-top:3px}
-.feebox{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:14px}
-.feebox b{font-weight:600}
+.flow li+li::before{content:"+";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:22px;height:22px;line-height:22px;text-align:center;color:var(--mute);font-weight:700}
+.flow b{font-weight:700;font-size:14.5px}
+.flow .sub{color:var(--mute);font-size:13px;margin-top:3px}
+.feebox{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:14px}
+.feebox b{font-weight:700}
 .feebox ul{list-style:none;margin-top:8px;display:grid;gap:6px;font-size:13.5px}
 .feebox li{display:flex;justify-content:space-between;gap:12px}
-.feebox li span:last-child{font-weight:600;color:var(--blue);text-align:right;white-space:nowrap}
+.feebox li span:last-child{font-weight:700;color:var(--bleu);text-align:right;white-space:nowrap}
 </style>
 <div class="view" id="viewNew">
 <div class="vtitle">일반 구매대행</div>
@@ -261,18 +271,19 @@ header p{color:var(--mut);font-size:14px}
 </div>
 
 <style>
-.cta{margin-top:28px;text-align:center}
-.cta p{font-size:14px;color:var(--mut);margin-bottom:12px}
-.cta a.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:12px}
-.cta .url{font-size:12.5px;color:var(--mut);margin-top:10px;word-break:break-all}
-footer{margin-top:36px;text-align:center;font-size:12px;color:var(--mut)}
+.cta{margin-top:34px;text-align:center}
+.cta p{font-size:14px;color:var(--mute);margin-bottom:12px}
+.cta a.btn{display:inline-block;background:var(--bleu);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:10px}
+.cta .url{font-size:12.5px;color:var(--mute);margin-top:10px;word-break:break-all}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--mute)}
+footer .flogo{font:400 20px/1 'Parisienne',cursive;color:var(--ink);margin-bottom:4px}
 </style>
 <section class="cta">
   <p>위 내용을 모두 확인하셨다면, 카카오톡으로 구매 컨펌 후 신청서를 작성해 주세요.<br>(이미 작성하셨다면 생략해 주세요)</p>
   <a class="btn" href="https://gofran.co.kr/Booking?svc=daehang">구매대행 신청서 작성하기</a>
   <div class="url">gofran.co.kr/Booking?svc=daehang</div>
 </section>
-<footer>GOFRANCE 고프랑 · 중고 · 일반 구매대행</footer>
+<footer><div class="flogo">gofrance</div>중고 · 일반 구매대행 · Paris → Corée</footer>
 
 </div>
 <script>
