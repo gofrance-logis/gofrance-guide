@@ -68,6 +68,15 @@ body:not(.fr) .t.fr{display:none}
 .ph figcaption{padding:8px 11px;font-size:11.5px;color:var(--mute);border-top:1px solid var(--line)}
 .ph figcaption b{color:var(--ink);font-weight:500}
 
+/* depot 하단 구분 밴드 */
+.band{margin-top:30px;background:var(--vsoft);padding:22px 20px}
+.band h3{font:700 16px/1.4 var(--ser);color:var(--vert)}
+.band .row2{margin-top:12px;display:grid;gap:10px}
+.band .opt{background:#fff;border:1px solid var(--line);padding:13px 15px;font-size:13.5px}
+.band .opt b{font-weight:700;font-family:var(--ser)}
+.band .opt .d{color:var(--mute);font-size:12.5px;margin-top:3px}
+.band a.go{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--bleu);font-weight:500;text-underline-offset:3px}
+
 /* contact */
 .total{margin-top:36px;background:var(--ink);color:#fff;padding:24px 20px;text-align:center}
 .total .t2{font-size:13px;opacity:.8;line-height:1.8}
@@ -388,6 +397,21 @@ section[data-pane].show{display:block}
         <ul class="t fr">
           <li class="ok-o">Après le dépôt, <b>envoyez-nous la photo de la moitié tamponnée sur WhatsApp (06 95 69 02 15)</b> — nous vous tiendrons informé(e) de la suite</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="band">
+      <h3><span class="t ko">📦 우체국 접수는 두 가지예요</span><span class="t fr">📦 Deux types de dépôt à La Poste</span></h3>
+      <div class="row2">
+        <div class="opt">
+          <b><span class="t ko">1. 박스 접수</span><span class="t fr">1. Dépôt de cartons</span></b>
+          <div class="d"><span class="t ko">위의 안내 순서대로 준비해서 접수해주시면 됩니다.</span><span class="t fr">Suivez simplement les étapes ci-dessus.</span></div>
+        </div>
+        <div class="opt">
+          <b><span class="t ko">2. 캐리어 접수</span><span class="t fr">2. Dépôt de valises</span></b>
+          <div class="d"><span class="t ko">캐리어는 무게 확인(포장 +2kg 여유!)과 운송장 부착 방법이 조금 달라요.</span><span class="t fr">Pour les valises, la pesée (prévoir +2 kg d'emballage !) et la pose du bordereau sont un peu différentes.</span></div>
+          <a class="go" href="https://gofran.co.kr/Information/?bmode=view&amp;idx=1460993&amp;back_url=&amp;t=board&amp;page=1"><span class="t ko">캐리어 접수 안내 보기 →</span><span class="t fr">Voir le guide valises (en coréen) →</span></a>
+        </div>
       </div>
     </div>
   </section>
