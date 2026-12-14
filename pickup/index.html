@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>고프랑 지방 발송 안내</title>
-<meta name="claude:search" content="고프랑(Gofrance) 지방→파리 발송 안내 페이지. 자택 픽업(UPS·FedEx)과 우체국 접수(La Poste 데포) 두 가지 방법의 준비 순서, 운송장·별도주소 부착법, 포장 방법, 픽업 당일 유의사항, 도장 받기 안내. 국기 클릭으로 한국어/프랑스어 전환. envoi depuis la province, enlèvement à domicile, dépôt à La Poste.">
+<meta name="claude:search" content="고프랑(Gofrance) 지방→파리 발송 안내 페이지. 자택 픽업(UPS·FedEx), 우체국 접수(La Poste 데포), 파리 픽업 세 가지 방법의 준비 순서, 운송장·별도주소 부착법, 포장 방법, 픽업 당일 유의사항, 도장 받기 안내. 국기 클릭으로 한국어/프랑스어 전환. envoi depuis la province, enlèvement à domicile, dépôt à La Poste.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@300;400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Parisienne&display=swap">
 <style>
 :root{color-scheme:light;
@@ -32,7 +32,7 @@ body:not(.fr) .t.fr{display:none}
 
 /* tabs */
 .seg{display:flex;gap:8px;margin-top:26px;position:sticky;top:9px;z-index:40;background:var(--bg);padding:10px 0}
-.seg button{flex:1;font:500 14px/1 var(--sans);padding:13px 8px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
+.seg button{flex:1;font:500 13px/1.3 var(--sans);padding:11px 4px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
 .seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
 
 /* intro notice */
@@ -107,8 +107,8 @@ section[data-pane].show{display:block}
         </svg>
         </button>
       </span></div>
-      <h1><span class="t ko">지방 발송 안내</span><span class="t fr">Envoyer vos bagages depuis la province</span></h1>
-      <p class="sub"><span class="t ko">지방에서 파리 창고로 짐을 보내는 두 가지 방법이에요 :)</span><span class="t fr">Deux façons d'envoyer vos cartons vers notre entrepôt à Paris :)</span></p>
+      <h1><span class="t ko">픽업 · 발송 안내</span><span class="t fr">Enlèvement &amp; envoi de vos bagages</span></h1>
+      <p class="sub"><span class="t ko">짐을 저희 파리 창고로 보내는 세 가지 방법이에요 :)</span><span class="t fr">Trois façons d'envoyer vos cartons vers notre entrepôt à Paris :)</span></p>
     </div>
     <div class="fr-col">Paris<br>— Corée<br><span style="letter-spacing:.14em;font-style:normal;font-size:10px">DOOR TO DOOR</span></div>
   </header>
@@ -116,6 +116,7 @@ section[data-pane].show{display:block}
   <div class="seg" role="tablist">
     <button type="button" id="tabPickup" role="tab">🏠 <span class="t ko">자택 픽업</span><span class="t fr">Enlèvement à domicile</span></button>
     <button type="button" id="tabDepot" role="tab">📮 <span class="t ko">우체국 접수</span><span class="t fr">Dépôt à La Poste</span></button>
+    <button type="button" id="tabParis" role="tab">🚐 <span class="t ko">파리 픽업</span><span class="t fr">Enlèvement à Paris</span></button>
   </div>
 
   <!-- ───────── 자택 픽업 ───────── -->
@@ -391,6 +392,102 @@ section[data-pane].show{display:block}
     </div>
   </section>
 
+
+  <!-- ───────── 파리 픽업 ───────── -->
+  <section data-pane="paris">
+    <div class="notice">
+      <span class="t ko"><b>고프랑 파리 픽업팀이 자택으로 방문하는 경우</b>예요.<br>
+      예약된 픽업일에 아래 유의사항을 확인하고 준비해주세요!</span>
+      <span class="t fr"><b>Cas d'un enlèvement à domicile par l'équipe Gofrance à Paris.</b><br>
+      Le jour de l'enlèvement réservé, merci de vérifier les points ci-dessous !</span>
+    </div>
+
+    <div class="item">
+      <div class="no"><b>1</b><span>📦</span></div>
+      <div>
+        <h2><span class="t ko">포장 확인 + 사진 전달</span><span class="t fr">Emballage + photo</span></h2>
+        <ul class="t ko">
+          <li class="tip">박스 포장이 <b>튼튼하게</b> 잘 되었는지 확인해주세요</li>
+          <li class="tip">준비되시면 <span class="hl">포장 완료된 사진</span>을 전달 부탁드려요!</li>
+          <li class="ok-o">포장이 불가능한 물품은 <b>물품 사진</b>으로 전달해주세요</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Vérifiez que vos cartons sont <b>solidement</b> emballés</li>
+          <li class="tip">Une fois prêts, envoyez-nous <span class="hl">une photo des cartons emballés</span> !</li>
+          <li class="ok-o">Pour les objets impossibles à emballer, envoyez simplement <b>une photo de l'objet</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no"><b>2</b><span>✍️</span></div>
+      <div>
+        <h2><span class="t ko">성함 기재 + 넘버링</span><span class="t fr">Nom + numérotation des cartons</span></h2>
+        <ul class="t ko">
+          <li class="tip">박스마다 <span class="hl">윗면과 옆면 두 곳</span>에 성함을 기재해주세요</li>
+          <li class="tip">박스에 <b>넘버링</b>도 해주세요 (예: 1/3, 2/3, 3/3)</li>
+          <li class="ok-o">매직이나 두꺼운 펜이 없으면 <b>볼펜으로 적고 말씀</b>해주셔도 됩니다</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Écrivez votre nom sur chaque carton, <span class="hl">sur le dessus et sur un côté</span></li>
+          <li class="tip"><b>Numérotez</b> aussi les cartons (ex. 1/3, 2/3, 3/3)</li>
+          <li class="ok-o">Pas de marqueur ? Un <b>stylo suffit</b> — prévenez-nous simplement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no"><b>3</b><span>🛗</span></div>
+      <div>
+        <h2><span class="t ko">도착시간 연락 → 짐은 미리 0층으로</span><span class="t fr">Heure d'arrivée → cartons au rez-de-chaussée</span></h2>
+        <ul class="t ko">
+          <li class="tip">픽업팀이 <b>출발 전에 대략적인 도착시간</b>을 연락드려요</li>
+          <li class="tip">예정된 시간에 맞춰 짐을 미리 <span class="hl">0층(로비)</span>에 내려다 놓아주세요</li>
+          <li class="ok-o">아께이(관리인)가 있다면 맡겨놓으시는 것도 괜찮아요!</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">L'équipe vous communique <b>une heure d'arrivée approximative</b> avant de partir</li>
+          <li class="tip">Descendez les cartons au <span class="hl">rez-de-chaussée (hall)</span> pour l'heure prévue</li>
+          <li class="ok-o">S'il y a un(e) gardien(ne), vous pouvez les lui confier !</li>
+        </ul>
+        <div class="notice rouge" style="margin-top:12px">
+          <span class="t ko"><b>양해 부탁드려요!</b> 파리는 <b>주정차 문제</b>로 인하여 문앞으로 올라가지 않습니다.</span>
+          <span class="t fr"><b>Merci de votre compréhension !</b> En raison du <b>stationnement à Paris</b>, nous ne montons pas jusqu'à votre porte.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no"><b>4</b><span>🅿️</span></div>
+      <div>
+        <h2><span class="t ko">주차 환경 미리 알려주세요</span><span class="t fr">Signalez les conditions de stationnement</span></h2>
+        <ul class="t ko">
+          <li class="tip">원활한 픽업을 위해 <b>자택 앞 주차 환경</b>을 체크해서 방문 담당자님께 미리 말씀해주시면 큰 도움이 돼요</li>
+          <li class="no-x">차가 들어오기 힘든 <b class="r">좁은 골목</b>일 경우, 담당자님과 통화 시 <span class="hl">미리 상황 전달</span> 꼭 해주세요!</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Vérifiez les <b>possibilités de stationnement devant chez vous</b> et prévenez notre chauffeur à l'avance</li>
+          <li class="no-x">Si votre rue est une <b class="r">ruelle étroite</b> difficile d'accès, <span class="hl">signalez-le impérativement</span> lors de l'appel !</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="no"><b>5</b><span>💶</span></div>
+      <div>
+        <h2><span class="t ko">실측 후 배송비 안내</span><span class="t fr">Pesée puis frais d'expédition</span></h2>
+        <ul class="t ko">
+          <li class="tip">짐을 전달해주시면 <b>센터 도착 후 실측</b>하여 배송비를 안내드려요</li>
+          <li class="ok-o">안내받으신 후 <b>배송비를 송금</b>해주시면 됩니다</li>
+        </ul>
+        <ul class="t fr">
+          <li class="tip">Après remise des cartons, nous les <b>pesons à l'entrepôt</b> et vous communiquons les frais d'expédition</li>
+          <li class="ok-o">Il vous suffit ensuite de <b>régler les frais par virement</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <div class="total">
     <div class="t2"><span class="t ko">송장 부착, 짐 준비 중 조금이라도 문제되거나<br>궁금한 점이 있다면 바로 전화주세요!</span><span class="t fr">Un souci ou une question en préparant vos cartons ?<br>Appelez-nous ou écrivez-nous sur WhatsApp !</span></div>
     <div class="n"><a href="tel:+33695690215">06 95 69 02 15</a></div>
@@ -408,8 +505,8 @@ section[data-pane].show{display:block}
 <script>
 (function(){
   /* 탭 */
-  var tabs={pickup:document.getElementById('tabPickup'),depot:document.getElementById('tabDepot')};
-  var panes={pickup:document.querySelector('[data-pane="pickup"]'),depot:document.querySelector('[data-pane="depot"]')};
+  var tabs={pickup:document.getElementById('tabPickup'),depot:document.getElementById('tabDepot'),paris:document.getElementById('tabParis')};
+  var panes={pickup:document.querySelector('[data-pane="pickup"]'),depot:document.querySelector('[data-pane="depot"]'),paris:document.querySelector('[data-pane="paris"]')};
   function show(n){
     if(!panes[n])n='pickup';
     for(var k in panes){
@@ -420,7 +517,8 @@ section[data-pane].show{display:block}
   }
   tabs.pickup.addEventListener('click',function(){show('pickup');try{location.hash='pickup'}catch(e){}});
   tabs.depot.addEventListener('click',function(){show('depot');try{location.hash='depot'}catch(e){}});
-  function fromHash(){var h=(location.hash||'').replace('#','');show(h==='depot'?'depot':'pickup')}
+  tabs.paris.addEventListener('click',function(){show('paris');try{location.hash='paris'}catch(e){}});
+  function fromHash(){var h=(location.hash||'').replace('#','');show(h==='depot'||h==='paris'?h:'pickup')}
   window.addEventListener('hashchange',fromHash);
   fromHash();
 
