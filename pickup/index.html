@@ -278,10 +278,26 @@ section[data-pane].show{display:block}
   <!-- ───────── 우체국 접수 ───────── -->
   <section data-pane="depot">
     <div class="notice">
-      <span class="t ko"><b>고객님이 직접 우체국(La Poste)에 접수하는 경우입니다.<br>
+      <span class="t ko"><b>고객님이 직접 우체국(La Poste)에 접수하는 경우입니다.</b><br>
       라포스트 접수 운송장은 이메일로 보내드립니다. 메일이 안 보이면 <b>스팸함</b>도 꼭 확인 부탁드립니다!</span>
       <span class="t fr"><b>Cas d'un dépôt effectué par vos soins à La Poste.</b><br>
       Le bordereau de dépôt vous est envoyé par e-mail. Pensez à vérifier vos <b>spams</b> !</span>
+    </div>
+
+    <div class="band" style="margin-top:14px">
+      <h3><span class="t ko">📦 우체국 접수는 두 가지예요</span><span class="t fr">📦 Deux types de dépôt à La Poste</span></h3>
+      <div class="row2">
+        <div class="opt">
+          <b><span class="t ko">① 박스 접수</span><span class="t fr">① Cartons</span></b>
+          <div class="d"><span class="t ko">박스에 담아 접수하는 경우</span><span class="t fr">Dépôt de cartons emballés</span></div>
+        </div>
+        <div class="opt">
+          <b><span class="t ko">② 캐리어 접수</span><span class="t fr">② Valises</span></b>
+          <div class="d"><span class="t ko">캐리어 그대로 접수하는 경우</span><span class="t fr">Dépôt de valises telles quelles</span></div>
+          <a class="go" href="https://gofran.co.kr/Information/?bmode=view&amp;idx=1460993&amp;back_url=&amp;t=board&amp;page=1"><span class="t ko">캐리어 상세 안내 보기 →</span><span class="t fr">Guide détaillé valises (en coréen) →</span></a>
+        </div>
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:#3d5244"><span class="t ko">준비 순서는 같아요 — 아래 단계에서 <b>박스의 경우 / 캐리어의 경우</b>로 나누어 안내드립니다.</span><span class="t fr">Les étapes sont les mêmes — chaque cas <b>carton / valise</b> est précisé ci-dessous.</span></p>
     </div>
 
     <div class="item">
@@ -289,12 +305,14 @@ section[data-pane].show{display:block}
       <div>
         <h2><span class="t ko">무게 확인</span><span class="t fr">Vérifier le poids</span></h2>
         <ul class="t ko">
-          <li class="tip">안내드린 내용을 참고해서 박스 <span class="hl">무게를 꼭 확인</span>해주세요</li>
-          <li class="tip">운송장에 신고된 무게와 맞아야 접수가 원활합니다</li>
+          <li class="tip">접수 전에 <span class="hl">무게를 꼭 확인</span>해주세요 — 운송장에 신고된 무게와 맞아야 접수가 원활합니다</li>
+          <li class="tip"><b>박스의 경우</b> — 안내드린 기준 무게에 맞춰주세요</li>
+          <li class="no-x"><b>캐리어의 경우</b> — 파리 센터에서 보호 포장(+약 2kg)이 더해져요. 기준 무게보다 <b class="r">2kg 여유</b> 있게 맞춰주세요! (예: 19.8kg → 포장 후 21.8kg로 25kg 요금)</li>
         </ul>
         <ul class="t fr">
-          <li class="tip"><span class="hl">Vérifiez bien le poids</span> de chaque carton selon nos indications</li>
-          <li class="tip">Il doit correspondre au poids déclaré sur le bordereau pour un dépôt sans souci</li>
+          <li class="tip"><span class="hl">Pesez bien</span> avant le dépôt — le poids doit correspondre à celui déclaré sur le bordereau</li>
+          <li class="tip"><b>Cartons</b> — respectez le poids indiqué dans nos consignes</li>
+          <li class="no-x"><b>Valises</b> — un emballage de protection (+2 kg env.) est ajouté à l'entrepôt. Gardez <b class="r">2 kg de marge</b> sous le palier ! (ex. 19,8 kg → 21,8 kg emballée, tarif 25 kg)</li>
         </ul>
       </div>
     </div>
@@ -304,25 +322,33 @@ section[data-pane].show{display:block}
       <div>
         <h2><span class="t ko">운송장 출력 → 반 잘라서 부착 <small>별도주소 필수!!</small></span><span class="t fr">Imprimer, couper en deux et coller <small>adresse supplémentaire obligatoire !!</small></span></h2>
         <ul class="t ko">
-          <li class="tip">이메일로 받은 운송장을 출력한 뒤 <span class="hl">반으로 잘라</span>, 바코드 면을 박스 위에 <b>단단히</b> 붙여주세요</li>
+          <li class="tip">이메일로 받은 운송장을 출력한 뒤 <span class="hl">반으로 잘라</span>, 바코드 면을 <b>단단히</b> 붙여주세요</li>
           <li class="no-x">남은 반장은 버리지 마세요 — 우체국에서 <b class="r">도장을 받으셔야 합니다!</b> (5번 참고)</li>
           <li class="no-x"><b class="r">별도주소는 반드시 송장과 함께</b> 붙여주셔야 합니다!!</li>
-          <li class="tip">송장·별도주소 모두 <span class="hl">투명테이프로 덮어주세요</span></li>
+          <li class="tip"><b>박스의 경우</b> — 윗면에 붙이고 <span class="hl">투명테이프로 전체 덮기</span></li>
+          <li class="tip"><b>캐리어의 경우</b> — 하드캐리어는 테이프가 잘 붙지 않으니 <span class="hl">테이프를 위아래로 넉넉히 둘러</span> 고정해주세요</li>
         </ul>
         <ul class="t fr">
-          <li class="tip">Imprimez le bordereau reçu par e-mail, <span class="hl">coupez-le en deux</span> et collez <b>solidement</b> la partie code-barres sur le carton</li>
+          <li class="tip">Imprimez le bordereau reçu par e-mail, <span class="hl">coupez-le en deux</span> et collez <b>solidement</b> la partie code-barres</li>
           <li class="no-x">Ne jetez pas l'autre moitié — elle doit être <b class="r">tamponnée à La Poste</b> ! (voir étape 5)</li>
           <li class="no-x"><b class="r">L'adresse supplémentaire doit impérativement être collée avec le bordereau</b> !!</li>
-          <li class="tip">Recouvrez les deux de <span class="hl">ruban adhésif transparent</span></li>
+          <li class="tip"><b>Cartons</b> — sur le dessus, <span class="hl">entièrement recouvert d'adhésif transparent</span></li>
+          <li class="tip"><b>Valises</b> — l'adhésif tient mal sur les coques rigides : <span class="hl">entourez largement de ruban adhésif</span>, en haut et en bas</li>
         </ul>
-        <div class="ph">
+        <div class="ph one">
           <figure>
             <img src="depot_label.png" alt="운송장 샘플" loading="lazy">
-            <figcaption><span class="t ko"><b>운송장 샘플</b> — 오른쪽 면은 박스 위에, 왼쪽 반장은 도장용</span><span class="t fr"><b>Bordereau</b> — moitié droite sur le carton, moitié gauche pour le tampon</span></figcaption>
+            <figcaption><span class="t ko"><b>운송장 샘플</b> — 오른쪽 면은 짐 위에, 왼쪽 반장은 도장용 (박스·캐리어 동일)</span><span class="t fr"><b>Bordereau</b> — moitié droite sur le bagage, moitié gauche pour le tampon (carton et valise)</span></figcaption>
+          </figure>
+        </div>
+        <div class="ph">
+          <figure>
+            <img src="labels.png" alt="박스 부착 예시" loading="lazy">
+            <figcaption><span class="t ko"><b>① 박스의 경우</b> — 운송장 + 별도주소를 윗면에 함께</span><span class="t fr"><b>① Carton</b> — bordereau + adresse ensemble sur le dessus</span></figcaption>
           </figure>
           <figure>
-            <img src="labels.png" alt="부착 샘플" loading="lazy">
-            <figcaption><span class="t ko"><b>부착 샘플</b> — 운송장 + 별도주소를 윗면에 함께</span><span class="t fr"><b>Exemple</b> — bordereau + adresse ensemble sur le dessus</span></figcaption>
+            <img src="carrier_slip.jpg" alt="캐리어 부착 예시" loading="lazy">
+            <figcaption><span class="t ko"><b>② 캐리어의 경우</b> — 테이프를 위아래로 넉넉히 둘러 고정</span><span class="t fr"><b>② Valise</b> — bien entouré de ruban adhésif, haut et bas</span></figcaption>
           </figure>
         </div>
       </div>
@@ -333,19 +359,19 @@ section[data-pane].show{display:block}
       <div>
         <h2><span class="t ko">포장 상태 확인</span><span class="t fr">Vérifier l'emballage</span></h2>
         <ul class="t ko">
-          <li class="no-x">박스 옆 <b>손잡이 구멍</b>은 반드시 테이프로 단단히 막아주세요</li>
-          <li class="tip">박스 내부는 <b>여유 공간 없이</b>, 테이핑은 아래·위로 <span class="hl">단단하게</span></li>
-          <li class="no-x">여유 공간이 있거나 테이핑이 부실하면 배송 중 <b class="r">파손 위험</b>이 있습니다</li>
+          <li class="tip"><b>박스의 경우</b> — 내부는 <b>여유 공간 없이</b>, 테이핑은 아래·위로 <span class="hl">단단하게</span></li>
+          <li class="no-x"><b>박스의 경우</b> — 옆면 <b>손잡이 구멍</b>은 반드시 테이프로 막아주세요. 부실하면 배송 중 <b class="r">파손 위험</b>이 있습니다</li>
+          <li class="ok-o"><b>캐리어의 경우</b> — 따로 포장하지 않으셔도 됩니다. 파리 센터 도착 후 보호 포장을 해드려요 (운송장·별도주소만 단단히!)</li>
         </ul>
         <ul class="t fr">
-          <li class="no-x">Fermez soigneusement les <b>poignées ajourées</b> du carton avec du ruban adhésif</li>
-          <li class="tip">Pas d'espace vide à l'intérieur, et du ruban adhésif <span class="hl">solide</span> en haut et en bas</li>
-          <li class="no-x">Un carton mal rempli ou mal scotché risque d'être <b class="r">endommagé pendant le transport</b></li>
+          <li class="tip"><b>Cartons</b> — pas d'espace vide à l'intérieur, ruban adhésif <span class="hl">solide</span> en haut et en bas</li>
+          <li class="no-x"><b>Cartons</b> — fermez les <b>poignées ajourées</b> avec de l'adhésif. Un carton fragile risque d'être <b class="r">endommagé</b></li>
+          <li class="ok-o"><b>Valises</b> — pas besoin de les emballer : un emballage de protection est ajouté à l'entrepôt (fixez seulement bien le bordereau et l'adresse !)</li>
         </ul>
         <div class="ph one">
           <figure>
-            <img src="depot_box.png" alt="포장 샘플" loading="lazy">
-            <figcaption><span class="t ko"><b>포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</span><span class="t fr"><b>Exemple d'emballage</b> — ruban adhésif partout, haut et bas</span></figcaption>
+            <img src="depot_box.png" alt="박스 포장 샘플" loading="lazy">
+            <figcaption><span class="t ko"><b>박스 포장 샘플</b> — 테이핑을 아래·위로 빈틈없이</span><span class="t fr"><b>Exemple carton</b> — ruban adhésif partout, haut et bas</span></figcaption>
           </figure>
         </div>
       </div>
@@ -356,7 +382,7 @@ section[data-pane].show{display:block}
       <div>
         <h2><span class="t ko">우체국 가기 전 — 사진 점검!</span><span class="t fr">Avant d'aller à La Poste — contrôle photo !</span></h2>
         <ul class="t ko">
-          <li class="tip">안내대로 박스에 송장을 붙이신 후 <b>사진 한 장</b> 보내주세요!</li>
+          <li class="tip">안내대로 운송장을 붙이신 후 <b>사진 한 장</b> 보내주세요!</li>
           <li class="ok-o">우체국 가시기 전에 <span class="hl">점검해드리겠습니다 ^^</span></li>
         </ul>
         <ul class="t fr">
@@ -371,11 +397,11 @@ section[data-pane].show{display:block}
       <div>
         <h2><span class="t ko">우체국 접수 + 도장 받기</span><span class="t fr">Dépôt à La Poste + tampon</span></h2>
         <ul class="t ko">
-          <li class="tip">우체국에 박스를 접수해주세요</li>
+          <li class="tip">우체국에 짐을 접수해주세요 (박스·캐리어 동일)</li>
           <li class="tip">접수하실 때 <span class="hl">송장의 남은 반장에 도장(Cachet)</span>을 받아오시면 됩니다 — 아래 사진처럼요!</li>
         </ul>
         <ul class="t fr">
-          <li class="tip">Déposez vos cartons au guichet de La Poste</li>
+          <li class="tip">Déposez vos bagages au guichet de La Poste (carton ou valise)</li>
           <li class="tip">Faites <span class="hl">tamponner (cachet) l'autre moitié du bordereau</span> lors du dépôt — comme sur la photo !</li>
         </ul>
         <div class="ph one">
@@ -399,33 +425,7 @@ section[data-pane].show{display:block}
         </ul>
       </div>
     </div>
-
-    <div class="band">
-      <h3><span class="t ko">📦 우체국 접수는 두 가지예요</span><span class="t fr">📦 Deux types de dépôt à La Poste</span></h3>
-      <div class="row2">
-        <div class="opt">
-          <b><span class="t ko">1. 박스 접수</span><span class="t fr">1. Dépôt de cartons</span></b>
-          <div class="d"><span class="t ko">위의 안내 순서대로 준비해서 접수해주시면 됩니다.</span><span class="t fr">Suivez simplement les étapes ci-dessus.</span></div>
-        </div>
-        <div class="opt">
-          <b><span class="t ko">2. 캐리어 접수</span><span class="t fr">2. Dépôt de valises</span></b>
-          <div class="d"><span class="t ko">캐리어는 무게 확인(포장 +2kg 여유!)과 운송장 부착 방법이 조금 달라요.</span><span class="t fr">Pour les valises, la pesée (prévoir +2 kg d'emballage !) et la pose du bordereau sont un peu différentes.</span></div>
-          <a class="go" href="https://gofran.co.kr/Information/?bmode=view&amp;idx=1460993&amp;back_url=&amp;t=board&amp;page=1"><span class="t ko">캐리어 접수 안내 보기 →</span><span class="t fr">Voir le guide valises (en coréen) →</span></a>
-          <div class="ph" style="margin-top:12px">
-            <figure>
-              <img src="carrier_label.jpg" alt="캐리어 별도주소 부착 샘플" loading="lazy">
-              <figcaption><span class="t ko"><b>별도주소</b> — 캐리어에 붙이고 투명테이프로 고정</span><span class="t fr"><b>Adresse supplémentaire</b> — collée et fixée sous adhésif transparent</span></figcaption>
-            </figure>
-            <figure>
-              <img src="carrier_slip.jpg" alt="캐리어 운송장 부착 샘플" loading="lazy">
-              <figcaption><span class="t ko"><b>운송장</b> — 테이프를 위아래로 넉넉히 둘러 고정</span><span class="t fr"><b>Bordereau</b> — bien entouré de ruban adhésif, haut et bas</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
-
 
   <!-- ───────── 파리 픽업 ───────── -->
   <section data-pane="paris">
