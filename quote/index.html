@@ -315,6 +315,7 @@ button,input{font:inherit;color:inherit}
 
   function setLang(l){
     lang=l;
+    try{localStorage.setItem('gofrance-lang',l)}catch(e){}
     document.getElementById('htmlRoot').setAttribute('lang',l==='fr'?'fr':'ko');
     document.getElementById('langKo').classList.toggle('on',l==='ko');
     document.getElementById('langFr').classList.toggle('on',l==='fr');
@@ -568,6 +569,14 @@ button,input{font:inherit;color:inherit}
   }
 
   render();
+  (function(){
+    var q=null,saved=null;
+    try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+    try{saved=localStorage.getItem('gofrance-lang')}catch(e){}
+    if(q==='fr')setLang('fr');
+    else if(q==='ko')setLang('ko');
+    else if(saved==='fr')setLang('fr');
+  })();
 })();
 </script>
 </body>

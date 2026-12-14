@@ -586,7 +586,11 @@ section[data-pane].show{display:block}
   btnKo.addEventListener('click',function(){setLang('ko')});
   var saved=null;
   try{saved=localStorage.getItem('gofrance-lang')}catch(e){}
-  if(saved==='fr')setLang('fr');
+  var q=null;
+  try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(q==='fr')setLang('fr');
+  else if(q==='ko')setLang('ko');
+  else if(saved==='fr')setLang('fr');
 })();
 </script>
 </body>
