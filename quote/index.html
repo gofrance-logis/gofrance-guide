@@ -107,6 +107,10 @@ button,input{font:inherit;color:inherit}
         <input type="checkbox" id="studentChk">
         <span data-t="stu">🎓 학생이세요?<small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small></span>
       </label>
+      <label class="chk optbox">
+        <input type="checkbox" id="blogChk">
+        <span data-t="blog">📝 블로그 작성 이벤트 참여 예정이에요<small>국제배송 20kg 이상 이용 시 블로그 이벤트로 20€ 할인!</small></span>
+      </label>
     </div>
   </section>
 
@@ -114,7 +118,7 @@ button,input{font:inherit;color:inherit}
     <div class="sn"><b>03</b><i></i></div>
     <div class="sc">
       <h2 data-t="s3h">짐은 어떻게 전달하세요?</h2>
-      <label class="chk optbox"><input type="radio" name="delivery" value="visit" checked><span data-t="dVisit">🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small></span></label>
+      <label class="chk optbox"><input type="radio" name="delivery" value="visit" checked><span data-t="dVisit">🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음<br>☕ 파리 사무실 방문 시 커피이벤트 6€ 혜택도 가능합니다!</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="depot"><span data-t="dDepot">📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="pickup_region"><span data-t="dPickR">🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="pickup_paris"><span data-t="dPickP">🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small></span></label>
@@ -207,7 +211,7 @@ button,input{font:inherit;color:inherit}
 <script>
 (function(){
   var boxes=[{type:'box',l:'',w:'',h:'',kg:'',buy:false}];
-  var student=false,delivery='visit',lang='ko';
+  var student=false,blog=false,delivery='visit',lang='ko';
 
   var STR={
   ko:{
@@ -217,8 +221,9 @@ button,input{font:inherit;color:inherit}
     addBox:'＋ 짐 추가하기 (박스/캐리어)',
     s2h:'해당되는 것이 있나요?',
     stu:'🎓 학생이세요?<small>박스: 10kg부터 1kg당 1€ 할인, 박스당 최대 20€ · 캐리어: 20kg~ 10€, 25kg~ 20€ (학생증 있음)</small>',
+    blog:'📝 블로그 작성 이벤트 참여 예정이에요<small>국제배송 20kg 이상 이용 시 블로그 이벤트로 20€ 할인!</small>',
     s3h:'짐은 어떻게 전달하세요?',
-    dVisit:'🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음</small>',
+    dVisit:'🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음<br>☕ 파리 사무실 방문 시 커피이벤트 6€ 혜택도 가능합니다!</small>',
     dDepot:'📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>',
     dPickR:'🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small>',
     dPickP:'🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small>',
@@ -228,7 +233,7 @@ button,input{font:inherit;color:inherit}
     btnGo:'배송 신청서 작성하러 가기',
     btnCopy:'견적 내용 복사하기 — 카톡 문의용',
     rateH:'요금은 이렇게 계산돼요',
-    rateList:'<li>박스 — 첫 1kg <b>19€</b>, 이후 1kg당 <b>+6€</b></li><li>캐리어 — 첫 1kg <b>19.5€</b>, 이후 1kg당 <b>+6.5€</b></li><li>캐리어 사이즈는 <b>바퀴 포함</b> · 포장 기준 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b> 자동 반영</li><li>부피무게 = 가로 × 세로 × 높이(cm) ÷ 5000</li><li>실제무게와 부피무게 중 큰 쪽이 적용무게, 1kg 올림이 청구무게</li><li>무게를 모르시면 비워두세요 — 부피무게 기준으로 계산해요</li><li>적용무게 25kg 이상 무거운 짐은 헤비차지가 추가돼요</li><li>파리 외 지역 — 라포스트 데포: 박스 <b>20€</b> · 캐리어 <b>30€</b> / 자택 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li><li>파리 자택 픽업은 가능 여부·비용을 조율해야 해서 상담부서 문의가 필요해요</li>',
+    rateList:'<li>박스 — 첫 1kg <b>19€</b>, 이후 1kg당 <b>+6€</b></li><li>캐리어 — 첫 1kg <b>19.5€</b>, 이후 1kg당 <b>+6.5€</b></li><li>캐리어 사이즈는 <b>바퀴 포함</b> · 포장 기준 각 변 <b>+3cm</b>, 실무게 <b>+2kg</b> 자동 반영</li><li>부피무게 = 가로 × 세로 × 높이(cm) ÷ 5000</li><li>실제무게와 부피무게 중 큰 쪽이 적용무게, 1kg 올림이 청구무게</li><li>무게를 모르시면 비워두세요 — 부피무게 기준으로 계산해요</li><li>적용무게 25kg 이상 무거운 짐은 헤비차지가 추가돼요</li><li>파리 외 지역 — 라포스트 데포: 박스 <b>20€</b> · 캐리어 <b>30€</b> / 자택 픽업: 짐당 <b>20€</b> + 픽업비 <b>30€</b> (1회)</li><li>파리 자택 픽업은 가능 여부·비용을 조율해야 해서 상담부서 문의가 필요해요</li><li>📝 블로그 작성 이벤트 — 국제배송 <b>20kg 이상</b> 이용 시 <b>20€ 할인</b></li><li>☕ 커피 이벤트 — 파리 사무실 방문 시 <b>6€ 혜택</b> 가능</li>',
     capHeavy:'헤비차지 — 적용무게 기준',
     capBox:'박스 구매비 — 박스 부피 기준 · 캐리어 제외',
     ex:'예) 60×40×40cm · 16.5kg 박스 — 부피무게 19.2kg → 청구무게 <b>20kg</b> → 19€ + 6€×19 = <b>133€</b>',
@@ -249,6 +254,7 @@ button,input{font:inherit;color:inherit}
     empty:'위에서 크기 또는 무게를 입력하시면 견적이 여기에 나타나요',
     rCount:'짐 개수',rWeight:'총 청구무게',rBase:'기본 배송비',rHeavy:'헤비차지',rFee:'박스 구매비',rDisc:'학생할인',
     rDepot:'지방데포 — 라포스트 접수',rPick:'지방픽업 (짐당 20€ + 30€)',rParis:'파리 자택 픽업',rConsult:'상담 필요',
+    rBlog:'블로그 이벤트 할인',rBlogCond:'20kg 이상 시 −20€',
     cTitle:'[고프랑 배송비 셀프 견적]',cNoDim:'크기 미입력',cNoKg:'무게 미입력',cChg:'청구',cPack:'포장 +3cm/+2kg 반영',
     cTotal:'총',cW:'청구무게',cDv:'전달 방법',cDepot:'지방데포(라포스트 접수)',cPick:'지방픽업',cPrice:'예상 배송비',
     cNote:'※ 자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.',
@@ -262,8 +268,9 @@ button,input{font:inherit;color:inherit}
     addBox:'＋ Ajouter un bagage (carton/valise)',
     s2h:'Êtes-vous concerné(e) ?',
     stu:'🎓 Êtes-vous étudiant(e) ?<small>Carton : dès 10 kg, 1€ de remise par kg, max 20€ par carton · Valise : 10€ dès 20 kg, 20€ dès 25 kg (carte étudiante demandée)</small>',
+    blog:'📝 Je participe à l\'événement blog<small>20€ de remise dès 20 kg d\'envoi international !</small>',
     s3h:'Comment nous remettez-vous vos bagages ?',
-    dVisit:'🏠 Je dépose au bureau du 6e<small>Dépôt direct au 103 rue du Cherche-Midi, Paris 6e — sans frais</small>',
+    dVisit:'🏠 Je dépose au bureau du 6e<small>Dépôt direct au 103 rue du Cherche-Midi, Paris 6e — sans frais<br>☕ Événement café : 6€ d\'avantage possible lors de votre visite !</small>',
     dDepot:'📮 J\'envoie par La Poste (hors Paris)<small>Réception dépôt province : carton 20€ · valise 30€</small>',
     dPickR:'🚚 Enlèvement à domicile (hors Paris)<small>20€ par bagage + 30€ de frais d\'enlèvement (une seule fois)</small>',
     dPickP:'🚚 Enlèvement à domicile (Paris)<small>Disponibilité et tarif à convenir avec notre service client — non inclus dans l\'estimation</small>',
@@ -273,7 +280,7 @@ button,input{font:inherit;color:inherit}
     btnGo:'Remplir le formulaire d\'expédition',
     btnCopy:'Copier l\'estimation — pour nous contacter',
     rateH:'Comment calculons-nous ?',
-    rateList:'<li>Carton — <b>19€</b> le premier kg, puis <b>+6€</b> par kg</li><li>Valise — <b>19.5€</b> le premier kg, puis <b>+6.5€</b> par kg</li><li>Valise : mesurez <b>roues comprises</b> · <b>+3 cm</b> par côté et <b>+2 kg</b> ajoutés pour l\'emballage</li><li>Poids volumétrique = L × l × H (cm) ÷ 5000</li><li>Le plus élevé des deux poids est retenu, arrondi au kg supérieur</li><li>Poids inconnu ? Laissez vide — calcul sur le poids volumétrique</li><li>Au-delà de 25 kg, un supplément poids lourd s\'applique</li><li>Hors Paris — dépôt La Poste : carton <b>20€</b> · valise <b>30€</b> / enlèvement : <b>20€</b> par bagage + <b>30€</b> (une fois)</li><li>Enlèvement à Paris : disponibilité et tarif sur consultation</li>',
+    rateList:'<li>Carton — <b>19€</b> le premier kg, puis <b>+6€</b> par kg</li><li>Valise — <b>19.5€</b> le premier kg, puis <b>+6.5€</b> par kg</li><li>Valise : mesurez <b>roues comprises</b> · <b>+3 cm</b> par côté et <b>+2 kg</b> ajoutés pour l\'emballage</li><li>Poids volumétrique = L × l × H (cm) ÷ 5000</li><li>Le plus élevé des deux poids est retenu, arrondi au kg supérieur</li><li>Poids inconnu ? Laissez vide — calcul sur le poids volumétrique</li><li>Au-delà de 25 kg, un supplément poids lourd s\'applique</li><li>Hors Paris — dépôt La Poste : carton <b>20€</b> · valise <b>30€</b> / enlèvement : <b>20€</b> par bagage + <b>30€</b> (une fois)</li><li>Enlèvement à Paris : disponibilité et tarif sur consultation</li><li>📝 Événement blog — <b>20€ de remise</b> dès <b>20 kg</b> d\'envoi international</li><li>☕ Événement café — <b>6€ d\'avantage</b> possible en déposant au bureau de Paris</li>',
     capHeavy:'Supplément poids lourd — selon le poids retenu',
     capBox:'Prix des cartons — selon le volume · hors valises',
     ex:'ex : carton 60×40×40 cm · 16.5 kg — vol. 19.2 kg → facturé <b>20 kg</b> → 19€ + 6€×19 = <b>133€</b>',
@@ -294,6 +301,7 @@ button,input{font:inherit;color:inherit}
     empty:'Renseignez les dimensions ou le poids ci-dessus pour voir l\'estimation',
     rCount:'Bagages',rWeight:'Poids facturé total',rBase:'Transport de base',rHeavy:'Suppl. poids lourd',rFee:'Cartons',rDisc:'Remise étudiante',
     rDepot:'Dépôt province — La Poste',rPick:'Enlèvement province (20€/bagage + 30€)',rParis:'Enlèvement Paris',rConsult:'sur consultation',
+    rBlog:'Remise événement blog',rBlogCond:'−20€ dès 20 kg',
     cTitle:'[Estimation Gofrance]',cNoDim:'dimensions non renseignées',cNoKg:'poids non renseigné',cChg:'facturé',cPack:'emballage +3cm/+2kg inclus',
     cTotal:'Total',cW:'poids facturé',cDv:'Remise des bagages',cDepot:'Dépôt province (La Poste)',cPick:'Enlèvement province',cPrice:'Total estimé',
     cNote:'※ Estimation indicative, confirmée après pesée à réception.',
@@ -428,6 +436,11 @@ button,input{font:inherit;color:inherit}
       if(delivery==='pickup_region'){t.pickup=n*20+30;t.price+=t.pickup;}
     }
     t.parisPickup=(delivery==='pickup_paris'&&n>0);
+    t.blog=0;t.blogPending=false;
+    if(blog&&n>0){
+      if(t.w>=20){t.blog=20;t.price-=20;}
+      else t.blogPending=true;
+    }
     return t;
   }
   function countLabel(t){
@@ -447,6 +460,8 @@ button,input{font:inherit;color:inherit}
     if(t.laposte>0)rows+='<div class="row"><span>'+T('rDepot')+'</span><span>+'+fmt(t.laposte)+'</span></div>';
     if(t.pickup>0)rows+='<div class="row"><span>'+T('rPick')+'</span><span>+'+fmt(t.pickup)+'</span></div>';
     if(t.parisPickup)rows+='<div class="row"><span>'+T('rParis')+'</span><span>'+T('rConsult')+'</span></div>';
+    if(t.blog>0)rows+='<div class="row"><span>'+T('rBlog')+'</span><span>−'+fmt(t.blog)+'</span></div>';
+    else if(t.blogPending)rows+='<div class="row"><span>'+T('rBlog')+'</span><span>'+T('rBlogCond')+'</span></div>';
     document.getElementById('tRows').innerHTML=rows;
     document.getElementById('tPrice').textContent=fmt(t.price);
   }
@@ -485,6 +500,10 @@ button,input{font:inherit;color:inherit}
     student=e.target.checked;
     render();
   });
+  document.getElementById('blogChk').addEventListener('change',function(e){
+    blog=e.target.checked;
+    updateTotal();
+  });
   document.querySelectorAll('input[name="delivery"]').forEach(function(r){
     r.addEventListener('change',function(e){
       if(e.target.checked){delivery=e.target.value;updateTotal();}
@@ -522,6 +541,7 @@ button,input{font:inherit;color:inherit}
     if(t.disc>0)lines.push(T('rDisc')+' : -'+t.disc+'€');
     if(t.laposte>0)lines.push(T('cDepot')+' : +'+t.laposte+'€');
     if(t.pickup>0)lines.push(T('cPick')+' : +'+t.pickup+'€');
+    if(t.blog>0)lines.push(T('rBlog')+' : -'+t.blog+'€');
     lines.push(T('cPrice')+' : '+(t.price%1?t.price.toFixed(1):t.price.toLocaleString())+'€');
     lines.push('');
     lines.push(T('cNote'));
