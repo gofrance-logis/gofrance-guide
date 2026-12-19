@@ -119,6 +119,7 @@ button,input{font:inherit;color:inherit}
     <div class="sc">
       <h2 data-t="s3h">짐은 어떻게 전달하세요?</h2>
       <label class="chk optbox"><input type="radio" name="delivery" value="visit" checked><span data-t="dVisit">🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음<br>☕ 파리 사무실 방문 시 커피이벤트 6€ 혜택도 가능합니다!</small></span></label>
+      <label class="chk optbox"><input type="radio" name="delivery" value="warehouse"><span data-t="dWh">📦 고프랑 창고로 직접 보냅니다<small>택배 등 원하시는 방법으로 고프랑 창고에 직접 도착하도록 발송 — 추가 비용 없음</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="depot"><span data-t="dDepot">📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="pickup_region"><span data-t="dPickR">🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small></span></label>
       <label class="chk optbox"><input type="radio" name="delivery" value="pickup_paris"><span data-t="dPickP">🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small></span></label>
@@ -224,6 +225,7 @@ button,input{font:inherit;color:inherit}
     blog:'📝 블로그 작성 이벤트 참여 예정이에요<small>국제배송 20kg 이상 이용 시 블로그 이벤트로 20€ 할인!</small>',
     s3h:'짐은 어떻게 전달하세요?',
     dVisit:'🏠 6구 사무실에 방문할게요<small>파리 6구 센터(103 rue du Cherche-Midi)에 직접 접수 — 추가 비용 없음<br>☕ 파리 사무실 방문 시 커피이벤트 6€ 혜택도 가능합니다!</small>',
+    dWh:'📦 고프랑 창고로 직접 보냅니다<small>택배 등 원하시는 방법으로 고프랑 창고에 직접 도착하도록 발송 — 추가 비용 없음</small>',
     dDepot:'📮 라포스트에 직접 데포할게요 (파리 외 지역)<small>La Poste 접수 — 지방데포 수령비: 박스 20€ · 캐리어 30€</small>',
     dPickR:'🚚 자택 픽업 신청해요 (파리 외 지역)<small>짐당 20€ + 픽업비 30€ (1회)</small>',
     dPickP:'🚚 자택 픽업 신청해요 (파리)<small>가능 여부와 비용을 조율해야 해서 상담부서 문의가 필요해요 — 견적 금액에는 포함되지 않아요</small>',
@@ -258,7 +260,7 @@ button,input{font:inherit;color:inherit}
     cTitle:'[고프랑 배송비 셀프 견적]',cNoDim:'크기 미입력',cNoKg:'무게 미입력',cChg:'청구',cPack:'포장 +3cm/+2kg 반영',
     cTotal:'총',cW:'청구무게',cDv:'전달 방법',cDepot:'지방데포(라포스트 접수)',cPick:'지방픽업',cPrice:'예상 배송비',
     cNote:'※ 자동 계산 참고용이며, 입고 후 실측 기준으로 확정됩니다.',
-    dv:{visit:'6구 사무실 방문',depot:'라포스트 데포 (파리 외 지역)',pickup_region:'자택 픽업 (파리 외 지역)',pickup_paris:'자택 픽업 (파리) — 상담 필요'},
+    dv:{visit:'6구 사무실 방문',warehouse:'고프랑 창고로 직접 발송',depot:'라포스트 데포 (파리 외 지역)',pickup_region:'자택 픽업 (파리 외 지역)',pickup_paris:'자택 픽업 (파리) — 상담 필요'},
     tCopied:'복사되었습니다! 카톡에 붙여넣어 주세요 💚',tNone:'입력된 짐이 없어요',tNoCopy:'복사가 지원되지 않는 환경이에요'
   },
   fr:{
@@ -271,6 +273,7 @@ button,input{font:inherit;color:inherit}
     blog:'📝 Je participe à l\'événement blog<small>20€ de remise dès 20 kg d\'envoi international !</small>',
     s3h:'Comment nous remettez-vous vos bagages ?',
     dVisit:'🏠 Je dépose au bureau du 6e<small>Dépôt direct au 103 rue du Cherche-Midi, Paris 6e — sans frais<br>☕ Événement café : 6€ d\'avantage possible lors de votre visite !</small>',
+    dWh:'📦 J\'envoie directement à l\'entrepôt Gofrance<small>Par le transporteur de votre choix, directement à l\'entrepôt — sans frais supplémentaires</small>',
     dDepot:'📮 J\'envoie par La Poste (hors Paris)<small>Réception dépôt province : carton 20€ · valise 30€</small>',
     dPickR:'🚚 Enlèvement à domicile (hors Paris)<small>20€ par bagage + 30€ de frais d\'enlèvement (une seule fois)</small>',
     dPickP:'🚚 Enlèvement à domicile (Paris)<small>Disponibilité et tarif à convenir avec notre service client — non inclus dans l\'estimation</small>',
@@ -305,7 +308,7 @@ button,input{font:inherit;color:inherit}
     cTitle:'[Estimation Gofrance]',cNoDim:'dimensions non renseignées',cNoKg:'poids non renseigné',cChg:'facturé',cPack:'emballage +3cm/+2kg inclus',
     cTotal:'Total',cW:'poids facturé',cDv:'Remise des bagages',cDepot:'Dépôt province (La Poste)',cPick:'Enlèvement province',cPrice:'Total estimé',
     cNote:'※ Estimation indicative, confirmée après pesée à réception.',
-    dv:{visit:'Dépôt au bureau du 6e',depot:'La Poste (hors Paris)',pickup_region:'Enlèvement à domicile (hors Paris)',pickup_paris:'Enlèvement à domicile (Paris) — sur consultation'},
+    dv:{visit:'Dépôt au bureau du 6e',warehouse:'Envoi direct à l\'entrepôt Gofrance',depot:'La Poste (hors Paris)',pickup_region:'Enlèvement à domicile (hors Paris)',pickup_paris:'Enlèvement à domicile (Paris) — sur consultation'},
     tCopied:'Copié ! Collez-le dans votre message 💚',tNone:'Aucun bagage renseigné',tNoCopy:'La copie n\'est pas prise en charge ici'
   }};
 
