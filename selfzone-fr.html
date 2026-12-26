@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide Self-Zone Gofrance</title>
+<meta name="description" content="Self-Zone Gofrance à Paris 6e : comment emballer soi-même ses cartons pour la Corée, guidé photo par photo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gofrance 고프랑">
+<meta property="og:title" content="Guide Self-Zone Gofrance">
+<meta property="og:description" content="Venir · Emballer · Avant de partir — un guide photo pas à pas.">
+<meta property="og:url" content="https://gofrance-logis.github.io/gofrance-guide/selfzone-fr.html">
+<meta property="og:image" content="https://gofrance-logis.github.io/gofrance-guide/img/og.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Parisienne&display=swap">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+/* Layout: a front page (three points, before-visit checklist, three guide tiles) that opens one detail screen at a time; steps are a ruled numbered flow; the site's 6px tricolor band under the header; one-line bottom menu. */
+.band{height:6px;display:flex;margin-top:14px}.band i{flex:1}.band i:nth-child(1){background:var(--bleu)}.band i:nth-child(2){background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.band i:nth-child(3){background:var(--rouge)}
+.view{padding-block:20px 12px;display:grid;gap:24px}
+.vh{display:grid;gap:6px}
+.vh h1{font-size:1.55rem}
+.vh p{color:var(--mute);font-size:.93rem}
+.home-link{font-size:.85rem;color:var(--mute);text-decoration:none;justify-self:start;min-height:32px;display:inline-flex;align-items:center}
+.sec-t{font-family:var(--f-fr);letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--mute);margin-bottom:-14px}
+
+/* three points */
+.three{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.three li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.three .num{font:600 1.7rem/1 var(--f-fr);font-style:italic}
+.three li:nth-child(1) .num{color:var(--bleu)}.three li:nth-child(3) .num{color:var(--rouge)}
+.three b{display:block;font-size:.98rem;line-height:1.4}
+.three p{font-size:.85rem;color:var(--mute);margin-top:2px}
+
+/* checklists */
+.check{border-radius:14px;padding:16px 16px 6px;background:var(--tint);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);display:grid;gap:4px}
+.check .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.check h2{font-size:1.15rem}
+.check .count{font-size:.82rem;font-weight:700;color:var(--c);white-space:nowrap}
+.check ul{list-style:none;margin:6px 0 0;padding:0}
+.check li{border-top:1px solid rgba(0,0,0,.07)}
+.check li:first-child{border-top:0}
+.ci{width:100%;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;text-align:left;background:none;border:0;padding:12px 0 8px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.box{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--c);background:#fff;display:grid;place-items:center;margin-top:1px}
+.box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ci[aria-pressed="true"] .box{background:var(--c)}
+.ci[aria-pressed="true"] .box svg{opacity:1}
+.ci b{display:block;font-size:.98rem;line-height:1.4;font-weight:600}
+.ci[aria-pressed="true"] b{color:var(--mute)}
+.ci small{display:block;font-size:.84rem;color:var(--mute);margin-top:2px}
+.ci .fr{display:block;font-size:.88rem}
+.cextra{padding:0 0 12px 38px;display:grid;gap:8px}
+.lk{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-weight:700;font-size:.85rem;text-decoration:none}
+.lk.solid{background:var(--c);color:#fff}
+.flag-imp{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:var(--rouge);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.check li.imp{background:#fff;border-radius:8px;border:1.5px solid var(--rouge);margin:6px 0;padding:0 10px}
+.check li.imp .box{border-color:var(--rouge)}
+.check li.imp .ci[aria-pressed="true"] .box{background:var(--rouge)}
+.check li.imp .lk{border-color:var(--rouge);color:#fff;background:var(--rouge)}
+.check li.imp+li{border-top:0}
+
+/* guide tiles */
+.tiles{display:grid;gap:10px}
+.tile{display:grid;grid-template-columns:46px 1fr 20px;gap:12px;align-items:center;padding:16px;border-radius:10px;text-decoration:none;color:var(--ink);border-top:4px solid var(--c);background:var(--tint);min-height:84px}
+.tile .tn{font:600 2rem/1 var(--f-fr);font-style:italic;color:var(--c)}
+.tile b{display:block;font-family:var(--f-head);font-size:1.15rem}
+.tile span.d{display:block;font-size:.85rem;color:var(--mute);margin-top:2px}
+.tile .ar{color:var(--c);font-size:1.2rem}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.steps>li{display:grid;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bleu);color:var(--bleu);display:grid;place-items:center;font:600 .9rem var(--f-head);margin-top:1px}
+.sh b{display:block;font-family:var(--f-head);font-size:1.06rem;line-height:1.38}
+.sh .fr{display:block;font-size:.9rem}
+.sb{display:grid;gap:12px;padding-left:42px;min-width:0}
+@media (max-width:380px){.sb{padding-left:0}}
+
+/* rate table: popular rows stand out */
+.rate tr.pop td{background:var(--bleu-tint);font-weight:700;color:var(--ink)}
+.rate tr.pop td:first-child{box-shadow:inset 3px 0 0 var(--bleu);padding-left:8px}
+.rate td:first-child{padding-left:8px}
+.rate tr.pop i{font-style:normal;font-size:.68rem;font-weight:700;color:#fff;background:var(--bleu);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.rate td:nth-child(2){color:var(--mute);font-size:.82rem}
+.rate tr.pop td:nth-child(2){color:var(--ink)}
+
+/* offer + coffee */
+.offer{display:grid;gap:10px}
+.offer h2{font-size:1.15rem;display:flex;align-items:baseline;gap:10px}
+.offer h2 .fr{font-size:.95rem}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.offer li{background:var(--soft);border-radius:8px;padding:12px;font-size:.88rem;line-height:1.45}
+.offer li b{display:block;font-size:.95rem;margin-bottom:2px}
+.offer li.wide{grid-column:1/-1}
+.offer .ph{max-width:200px}
+.coffee{border-radius:10px;border-top:4px solid var(--rouge);background:var(--rouge-tint);padding:16px;display:grid;gap:8px;--c:var(--rouge)}
+.coffee h3{font-size:1.05rem}
+.coffee p{font-size:.9rem}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--bleu);color:#fff;text-decoration:none;font-weight:700}
+.bye{text-align:center;display:grid;gap:6px;padding:26px 0 6px;border-top:1px solid var(--line)}
+.bye .logo{font-size:2.4rem}
+.bye b{font-family:var(--f-head);font-size:1.2rem}
+.bye p{color:var(--mute);font-size:.92rem}
+.bye .fr{font-size:1.1rem}
+/* post-it example */
+.pfig{margin:0;display:grid;gap:6px}
+.postit{position:relative;max-width:300px}
+.postit .ex{position:absolute;top:-10px;right:-8px;background:var(--rouge);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;transform:rotate(3deg)}
+.postit dd .e{font-weight:500;opacity:.75;font-size:.85rem}
+.pfig figcaption{font-size:.82rem;color:var(--rouge);font-weight:600}
+
+/* estimator */
+.calc{border:1.5px solid var(--bleu);border-radius:10px;padding:16px;display:grid;gap:12px;background:#fff}
+.calc h3{font-size:1.05rem;display:flex;align-items:baseline;gap:8px}
+.calc h3 .fr{font-size:.9rem}
+.calc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc label{display:grid;gap:4px;font-size:.78rem;color:var(--mute);font-weight:600}
+.calc input,.calc select{width:100%;min-height:44px;border:1px solid #CFCFCF;border-radius:8px;padding:8px 10px;font:600 1rem var(--f-body);color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.calc input:focus,.calc select:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bleu)}
+.calc .wide{grid-column:1/-1}
+.calc .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.res{background:var(--bleu-tint);border-radius:8px;padding:12px 14px;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.res .r{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.res .r span:first-child{color:var(--mute)}
+.res .r.on span:last-child{font-weight:700;color:var(--bleu)}
+.res .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(0,35,149,.2);margin-top:4px;padding-top:8px}
+.res .tot b{font-family:var(--f-head);font-size:1rem}
+.res .tot strong{font-size:1.5rem;color:var(--bleu)}
+.res .empty{font-size:.88rem;color:var(--mute)}
+.warn{display:grid;gap:4px;font-size:.84rem;color:var(--ink)}
+.warn p{padding-left:16px;position:relative}
+.warn p::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--rouge)}
+
+/* snack row */
+.snack{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;background:var(--soft);border-radius:8px;padding:10px}
+.snack img{width:110px;height:110px;object-fit:cover;border-radius:6px}
+.snack b{display:block;font-size:.95rem;margin-bottom:2px}
+.snack p{font-size:.86rem;line-height:1.5}
+.snack .tag{display:block;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--bleu);line-height:1.45;border-left:2px solid var(--bleu);padding-left:8px}
+/* action list (site sketch 04/09 "바로 시작하기" rows) */
+.acts{display:grid}
+.acts-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.acts-h b{font-family:var(--f-head);font-size:1.15rem}
+.act{display:grid;grid-template-columns:44px 1fr 18px;gap:14px;align-items:center;min-height:86px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.act .ai{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--c);display:grid;place-items:center;color:var(--c)}
+.act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.act .ak{display:block;font-family:var(--f-fr);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--mute)}
+.act b{display:block;font-family:var(--f-head);font-size:1.15rem;line-height:1.3}
+.act .d{display:block;font-size:.85rem;color:var(--mute)}
+.act .ar{color:var(--c);font-size:1.2rem;transition:transform .15s}
+.act:active .ar,.act:hover .ar{transform:translateX(3px)}
+
+/* equal photo pairs */
+.pair .ph{aspect-ratio:3/4;object-fit:cover;height:auto}
+
+/* codes shown in the guide */
+.code{justify-content:space-between}
+.code .ct{font-weight:600;color:var(--bleu)}
+.code .slot{font:700 1.3rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--ink);padding:4px 12px}
+
+/* perks hint in step 4 */
+.perks{display:grid;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.perks>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}
+.perks .pk{font-size:.75rem;font-weight:700;color:var(--bleu);border:1px solid var(--bleu);border-radius:999px;text-align:center;padding:2px 6px;margin-top:2px}
+.perks .pk.cafe-k{color:var(--rouge);border-color:var(--rouge)}
+.perks p{font-size:.88rem}
+.perks small{color:var(--mute);font-size:.78rem}
+
+/* estimator trigger + dialog */
+.ask{display:grid;gap:10px;background:var(--bleu-tint);border-radius:10px;padding:14px 16px}
+.ask p{font-size:.88rem;color:var(--mute)}
+.ask p b{display:block;color:var(--ink);font-family:var(--f-head);font-size:1.02rem;margin-bottom:2px}
+.ask-btn{justify-self:start;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--bleu);color:#fff;font:700 .95rem var(--f-body);cursor:pointer}
+dialog#calc-dlg{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);border-radius:14px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#calc-dlg::backdrop{background:rgba(10,20,50,.45)}
+dialog#calc-dlg .calc{border:0;border-radius:0;padding-top:20px}
+.dlg-x{position:absolute;top:10px;right:10px;margin:0;z-index:1}
+.dlg-x button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.perk-on{margin-top:6px;font-size:.85rem;font-weight:700;color:var(--bleu)}
+.perk-on.cafe{color:var(--rouge)}
+
+/* Go-Café block */
+.cafe{border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:14px}
+.cafe-top{display:flex;justify-content:space-between;align-items:center}
+.cafe-main{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.price{font:800 3rem/1 var(--f-body);letter-spacing:-.03em;color:var(--rouge);display:flex;align-items:flex-start;gap:2px;padding-right:16px;border-right:1px solid var(--line)}
+.price span{font-size:1.4rem;margin-top:.35rem}
+.cafe h3{font-size:1.1rem;margin-bottom:4px}
+.cafe-main p{font-size:.88rem;color:var(--mute)}
+.cafe-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cafe-steps li{font-size:.8rem;line-height:1.45;background:var(--rouge-tint);border-radius:8px;padding:10px;display:grid;gap:4px}
+.cafe-steps li span{font:800 .95rem/1 var(--f-body);color:var(--rouge)}
+.cafe-link{justify-self:start;font:700 .9rem var(--f-body);color:var(--rouge);background:none;border:0;border-bottom:1.5px solid var(--rouge);padding:0 0 1px;cursor:pointer;min-height:32px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.flag{display:inline-flex;width:24px;height:10px;flex:none}.flag i{flex:1}.flag i:nth-child(1){background:var(--bleu)}.flag i:nth-child(2){background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.flag i:nth-child(3){background:var(--rouge)}
+/* address: text on its own line, two equal buttons below */
+.addrline{display:grid;gap:8px;justify-items:stretch}
+.addrline strong{text-align:center;font-size:.95rem}
+.addr-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addr-btns .chip{justify-content:center;min-height:40px}
+.chip.solid{background:var(--bleu);color:#fff}
+.chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;margin-right:4px}
+/* shared popup */
+dialog#modal{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);border-radius:16px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#modal::backdrop{background:rgba(10,20,50,.45)}
+#modal-body{padding:22px 18px 20px;display:grid;gap:12px}
+#modal-body h2{font-size:1.25rem;padding-right:40px}
+#modal-body h3{font-size:1rem;margin-top:6px}
+.mnote{font-size:.85rem;color:var(--mute)}
+.mwarn{font-size:.85rem;color:var(--rouge);font-weight:500}
+.kv{display:grid;border-top:1px solid var(--ink)}
+.kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.kv b{font-variant-numeric:tabular-nums}
+.mtarget{background:var(--rouge-tint);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.mtarget b{display:block;color:var(--rouge);font-size:.8rem;margin-bottom:2px}
+.msteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.msteps li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.88rem;color:var(--mute)}
+.msteps li>span{width:28px;height:28px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.msteps li b{display:block;color:var(--ink);font-size:.95rem}
+.mphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--soft)}
+.mrate th,.mrate td{padding:7px 8px}
+.mrate th:last-child,.mrate td:last-child{text-align:right}
+.mrate th:first-child,.mrate td:first-child{padding-left:10px}
+.mrate tr.pop td{background:var(--bleu-tint);font-weight:700;color:var(--bleu)}
+.mrate tr.pop td:first-child{box-shadow:inset 3px 0 0 var(--bleu)}
+.mrate tr.pop i{font-style:normal;font-size:.68rem;font-weight:700;color:#fff;background:var(--bleu);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.carrier-card{display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.carrier-card .ci2{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--bleu);color:var(--bleu);display:grid;place-items:center}
+.carrier-card svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.carrier-card b{display:block;font-size:1rem}
+.carrier-card .d{display:block;font-size:.84rem;color:var(--mute)}
+.carrier-card .ar{color:var(--bleu)}
+.msteps.blue li>span{background:var(--bleu)}
+.tbc{background:#FFF3B0;color:var(--ink);padding:0 4px;border-radius:3px;font-weight:600}
+.cnote{display:grid;gap:8px}
+.cnote div{background:var(--bleu-tint);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--mute)}
+.cnote b{display:block;color:var(--bleu);font-size:.92rem}
+.howfee{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;background:#fff}
+.hf-t{font-size:.98rem}
+.hf-row{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:.88rem;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.hf-k{font-weight:700;color:var(--mute);font-size:.82rem}
+.hf-on .hf-k{color:var(--bleu)}
+.hf-on{background:var(--bleu-tint);border-radius:8px;padding:8px 10px;border-top:0}
+.hf-ex{display:grid;gap:6px;font-size:.84rem;color:var(--mute)}
+.hf-et{font-size:.75rem;font-weight:700;color:var(--mute)}
+.hf-case{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:8px 10px;line-height:1.5}
+.hf-case b{color:var(--ink)}
+.hf-res{text-align:right;white-space:nowrap;font-size:.8rem;color:var(--mute);display:grid}
+.hf-res strong{font-size:1.05rem;color:var(--bleu)}
+.postits{display:flex;flex-wrap:wrap;gap:22px 16px;padding:10px 4px 6px}
+.postits .postit{flex:1 1 220px;max-width:280px}
+.postits .postit:nth-child(2){transform:rotate(1deg)}
+.mpost{padding:12px 4px 4px}
+.mpost .postit{max-width:260px}
+.appay{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.86rem;background:var(--soft);border-radius:8px;padding:8px 12px}
+.appay b{font-size:.8rem;color:var(--mute)}
+.perks .pk-h{font-weight:700;font-size:.92rem;color:var(--ink)}
+.pk-snack{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center}
+.pk-snack img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.pk-snack .pk{display:inline-block;margin-bottom:4px}
+.perks>.pk-snack{grid-template-columns:84px 1fr;gap:12px}
+.perks>.pk-cafe{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center}
+.pk-cafe .pk{justify-self:stretch;text-align:center;margin:0}
+.measure{background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:12px 8px 6px}
+.msvg{display:block;width:100%;height:auto}
+.mdims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mdims div{background:var(--soft);border-radius:10px;padding:10px 8px;font-size:.78rem;line-height:1.45;color:var(--mute);display:grid;gap:2px}
+.mdims span{width:22px;height:22px;border-radius:50%;background:var(--bleu);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem}
+.mdims b{color:var(--ink);font-size:.95rem}
+.mplus{border:1.5px solid var(--rouge);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:#fff}
+.mplus>b{color:var(--rouge);font-size:.98rem}
+.mplus p{font-size:.86rem;color:var(--mute)}
+.mex{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:.9rem;background:var(--rouge-tint);border-radius:8px;padding:8px 10px}
+.mex strong{color:var(--rouge);font-size:1.05rem}
+#modal-body .ask-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* ===== AIR — 고운돋움 한 가지 굵기 + 넉넉한 여백. 굵기 대신 크기·색·여백으로 위계를 만든다 ===== */
+:root{--f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-head:var(--f-body);--f-fr:var(--f-body);--ink:#1F2433;--mute:#7A7F8C;--line:#ECEDF1;--soft:#F7F8FA}
+body{font-size:17px;line-height:1.85;letter-spacing:.005em;font-synthesis:none;color:#2E3340}
+b,strong,h1,h2,h3,dt,dd,th,td,button,.chip,.lk,.next,.ask-btn,.kicker,.count,.pk,.flag-imp,.n,.price,.tag{font-weight:400!important}
+h1,h2,h3{letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+.kicker{letter-spacing:.24em;font-size:.68rem;color:var(--bleu)}
+/* header: quieter */
+.top{padding-block:20px 16px;border-bottom:0}
+.logo{font-size:2.3rem}
+.top .meta b{font-size:.9rem;color:var(--mute)}
+.addrline{gap:12px;padding-block:4px 6px}
+.addrline strong{font-size:1rem;color:var(--ink)}
+.addr-btns{gap:10px}
+.addr-btns .chip{min-height:44px;font-size:.88rem;border-width:1px}
+.band{height:3px;margin-top:22px}
+/* views breathe */
+.view{padding-block:52px 32px;gap:64px}
+.vh{gap:14px}
+.vh h1{font-size:2.05rem;line-height:1.35}
+.vh p{font-size:1rem;line-height:1.9}
+.home-link{margin-bottom:-36px}
+/* checklist: open sheet instead of tinted card */
+.check{background:none;border:0;border-top:2px solid var(--c);border-radius:0;padding:22px 0 0;gap:8px}
+.check h2{font-size:1.35rem}
+.check .count{font-size:.9rem}
+.check li{border-top:1px solid var(--line)}
+.ci{padding:20px 0 14px;gap:14px;grid-template-columns:26px 1fr}
+.ci b{font-size:1.06rem;line-height:1.55;color:var(--ink)}
+.ci small{font-size:.9rem;margin-top:6px;line-height:1.7}
+.box{border-width:1.2px;border-radius:50%}
+.cextra{padding:0 0 20px 40px}
+.lk{border-width:1px;min-height:40px;padding:4px 16px}
+.check li.imp{background:var(--rouge-tint);border:0;border-radius:14px;margin:10px 0;padding:0 16px}
+.check li.imp .ci{padding-top:18px}
+.flag-imp{border-radius:999px;padding:1px 9px;vertical-align:1px}
+/* guide rows */
+.acts-h{padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.acts-h b{font-size:1.35rem}
+.act{min-height:112px;gap:18px;grid-template-columns:52px 1fr 18px}
+.act .ai{width:52px;height:52px;border:0;background:var(--tint)}
+.act .ak{font-size:.66rem;letter-spacing:.22em;margin-bottom:4px}
+.act b{font-size:1.3rem}
+.act .d{font-size:.9rem;margin-top:2px}
+/* steps */
+.steps{border-top:2px solid var(--ink)}
+.steps>li{padding:36px 0;gap:20px}
+.sh{grid-template-columns:36px 1fr;gap:14px}
+.n{width:36px;height:36px;border:0;background:var(--bleu);color:#fff;font-size:1rem}
+.sh b{font-size:1.28rem;line-height:1.45}
+.sb{gap:18px;padding-left:50px}
+@media (max-width:380px){.sb{padding-left:0}}
+.ph{border-radius:12px}
+.pair{gap:10px}
+.note{font-size:.9rem;line-height:1.75}
+.code{border-width:1px;border-radius:14px;padding:14px 16px}
+.tbl th,.tbl td{padding:11px 8px}
+/* blocks: fewer borders, more air */
+.ask{border-radius:18px;padding:22px}
+.ask p b{font-size:1.15rem;margin-bottom:6px}
+.ask-btn{min-height:50px;padding:0 26px;font-size:1rem}
+.perks{gap:16px;padding:22px 0}
+.perks .pk-h{font-size:1.02rem}
+.snack,.howfee,.appay,.hf-case{border-radius:14px}
+.howfee{padding:20px;gap:12px}
+.postit{font-size:1rem;padding:18px 20px 20px}
+.postits{gap:30px 20px;padding:14px 4px 10px}
+.next{min-height:58px;padding:0 26px;font-size:1.05rem}
+.bye{gap:12px;padding:44px 0 12px}
+.bye b{font-size:1.45rem}
+.cafe{gap:20px;padding-top:22px}
+.cafe-steps li{border-radius:12px;padding:14px 12px}
+/* popups */
+#modal-body{padding:30px 22px 26px;gap:18px}
+#modal-body h2{font-size:1.45rem}
+#modal-body h3{font-size:1.12rem;margin-top:12px}
+.msteps{gap:14px}
+.msteps li>span,.mdims span{font-weight:400}
+dialog#modal,dialog#calc-dlg{border-radius:22px}
+/* bottom menu: labels lighter */
+.bnav a{font-size:.8rem}
+
+/* multi-item estimator */
+.c-disc{background:var(--rouge-tint);border-radius:14px;padding:12px 16px;font-size:.9rem;color:var(--mute);line-height:1.7}
+.c-disc b{display:block;color:var(--rouge);font-size:.98rem}
+.c-items{display:grid;gap:14px}
+.c-item{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:grid;gap:10px;background:#fff}
+.c-ih{display:flex;justify-content:space-between;align-items:center}
+.c-tag{flex:none;white-space:nowrap;display:inline-block;width:auto;height:auto;line-height:1.6;font-size:.82rem;color:#fff;background:var(--bleu);border-radius:999px;padding:2px 12px}
+.c-tag.carrier{background:var(--ink)}
+.c-del{background:none;border:0;color:var(--mute);font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.c-line{font-size:.86rem;color:var(--mute);line-height:1.6;display:flex;flex-wrap:wrap;gap:0 4px;align-items:baseline;border-top:1px dashed var(--line);padding-top:10px}
+.c-line b{color:var(--ink)}
+.c-line strong{margin-left:auto;font-size:1.1rem;color:var(--bleu)}
+.c-line .warnline{color:var(--rouge)}
+.c-add{display:flex;gap:10px;flex-wrap:wrap}
+.c-add .chip{min-height:44px;flex:1;justify-content:center;font-size:.92rem;border-style:dashed}
+.c-tot-note{font-size:.8rem;color:var(--rouge);text-align:right;margin-top:2px}
+.c-ev{display:grid;gap:10px}
+.c-ev-h{font-size:.72rem;letter-spacing:.2em;color:var(--bleu)}
+.c-evi{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--mute);font-size:.86rem;line-height:1.6}
+.c-evi>div:only-child{grid-column:1/-1}
+.c-evi b{display:block;color:var(--ink);font-size:.98rem}
+.c-evi img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.c-evi.on{background:var(--bleu-tint);border-color:transparent}
+.c-evi.on b{color:var(--bleu)}
+.c-evi.cafe.on{background:var(--rouge-tint)}
+.c-evi.cafe.on b{color:var(--rouge)}
+.c-cafe{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--rouge);border:1px solid var(--rouge);font-size:1.05rem}
+.c-evi.on .c-cafe{background:var(--rouge);color:#fff}
+.c-evi .cafe-link{display:inline-block;margin-top:6px;min-height:30px;font-size:.85rem}
+
+.c-hint{font-size:.8rem;color:var(--rouge);margin-top:-4px}
+.c-must{border:1.5px solid var(--rouge);border-radius:16px;padding:16px 16px 14px;display:grid;gap:10px;background:#fff}
+.c-must-h{color:var(--rouge);font-size:1.02rem}
+.c-must ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:m}
+.c-must li{counter-increment:m;display:grid;grid-template-columns:26px 1fr;column-gap:10px;font-size:.86rem;color:var(--mute);line-height:1.65}
+.c-must li::before{content:counter(m);grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;font-size:.8rem;margin-top:2px}
+.c-must li b{color:var(--ink);font-size:.95rem}
+
+/* perks: photo left, both labels in one column on the right */
+.perks>.pk-body{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.pk-body img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.pk-rows{display:grid;gap:12px;min-width:0}
+.pk-row{display:grid;gap:4px;justify-items:start}
+.pk-row .pk{display:inline-block;margin:0;padding:2px 10px}
+.pk-row+.pk-row{border-top:1px dashed var(--line);padding-top:12px}
+
+/* step 4: send-photo block */
+.sendk{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--bleu-tint);border-radius:16px;padding:16px}
+.sendk-i{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--bleu)}
+.sendk-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.sendk b{display:block;color:var(--bleu);font-size:1.02rem;line-height:1.5}
+.sendk p{font-size:.88rem;color:var(--mute);margin-top:4px;line-height:1.7}
+
+/* exit: event checker */
+.evbtn{display:grid;grid-template-columns:40px 1fr 16px;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--c);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:64px}
+.evbtn-i{width:40px;height:40px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--c)}
+.evbtn-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.evbtn b{display:block;color:var(--c);font-size:1rem}
+.evbtn span span{display:block;font-size:.82rem;color:var(--mute);line-height:1.5}
+dialog#ev-dlg{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);border-radius:22px;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#ev-dlg::backdrop{background:rgba(10,20,50,.45)}
+.evx{padding:26px 18px 22px;display:grid;gap:14px}
+.evx h3{font-size:1.3rem;padding-right:44px}
+.evx-lead{font-size:.9rem;color:var(--mute);line-height:1.7}
+.ev-items{display:grid;gap:10px}
+.ev-row{display:grid;grid-template-columns:22px minmax(0,1fr) 104px 30px;gap:8px;align-items:center}
+.ev-n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.75rem}
+.ev-row select,.ev-row input{width:100%;min-height:46px;border:1px solid #CFCFCF;border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff}
+.ev-kg{position:relative;display:block}
+.ev-kg input{padding-right:30px}
+.ev-kg span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.82rem;color:var(--mute)}
+.ev-del{width:30px;height:30px;border:0;background:none;color:var(--mute);font-size:1.2rem;cursor:pointer}
+.ev-add{justify-self:start;min-height:42px;border-style:dashed}
+.ev-out{display:grid;gap:10px}
+.ev-empty{font-size:.88rem;color:var(--mute);background:var(--soft);border-radius:12px;padding:14px}
+.ev-sum{font-size:.85rem;color:var(--mute)}
+.ev-card{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--mute);font-size:.88rem;line-height:1.65}
+.ev-card img{width:60px;height:60px;object-fit:cover;border-radius:12px;filter:grayscale(1);opacity:.6}
+.ev-card.on img{filter:none;opacity:1}
+.ev-card b{display:block;color:var(--ink);font-size:1.02rem}
+.ev-st{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 10px;background:var(--soft);color:var(--mute);margin-bottom:4px}
+.ev-card.on{background:var(--bleu-tint);border-color:transparent}
+.ev-card.on .ev-st{background:var(--bleu);color:#fff}
+.ev-card.cafe.on{background:var(--rouge-tint)}
+.ev-card.cafe.on .ev-st{background:var(--rouge)}
+.ev-cafe{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--mute);font-size:1.1rem}
+.ev-card.cafe.on .ev-cafe{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.ev-card .cafe-link{display:inline-block;margin-top:6px;min-height:30px;font-size:.85rem}
+.evx-note{font-size:.8rem;color:var(--mute)}
+.after.pay .paynote{font-size:.9rem;color:var(--ink);background:var(--soft);border-radius:12px;padding:12px 14px;line-height:1.7}
+
+/* event block: stand out under the total */
+.c-ev{border:2px solid var(--bleu);border-radius:20px;padding:16px;gap:12px;background:#fff}
+.c-ev.has{box-shadow:0 10px 24px -14px rgba(0,35,149,.45)}
+.c-ev-h{display:flex;align-items:center;gap:10px}
+.c-ev-ic{width:38px;height:38px;border-radius:50%;background:var(--bleu);color:#fff;display:grid;place-items:center;flex:none}
+.c-ev-ic svg,.c-ev-jump svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.c-ev-h b{font-size:1.18rem;color:var(--ink);letter-spacing:0}
+.c-ev-n{margin-left:auto;font-size:.82rem;color:#fff;background:var(--rouge);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.c-ev-n.off{background:var(--soft);color:var(--mute)}
+.c-ev-jump{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:8px;background:var(--bleu);color:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem}
+.ev-rule{display:block;margin-top:4px;font-size:.82rem;color:var(--rouge)}
+
+.ev-card.blog.on{background:#F3F6EF;border-color:transparent}
+.ev-card.blog.on .ev-st{background:#2F6B3A}
+.ev-blog{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#2F6B3A;color:#fff}
+.ev-blog svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.blog-link{color:#2F6B3A!important;border-bottom-color:#2F6B3A!important;text-decoration:none;display:inline-block;margin-top:6px}
+/* step 3: flat packing callout */
+.flatbox{border:1.5px solid var(--rouge);border-radius:16px;padding:16px;display:grid;gap:8px;background:#fff}
+.flatbox>b{color:var(--rouge);font-size:1.05rem}
+.flatbox>p{font-size:.9rem;color:var(--mute);line-height:1.75}
+.flat-ex{display:grid;gap:2px;background:var(--rouge-tint);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.flat-ex strong{color:var(--rouge);font-size:.95rem}
+.flat-ex span+strong{margin-top:6px}
+/* language switch */
+.langsw{display:inline-flex;align-items:center;gap:7px;justify-self:end;margin-top:6px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--mute);font-size:.74rem;background:#fff}
+.langsw:hover{border-color:var(--ink);color:var(--ink)}
+.lsflag{width:20px;height:13px;display:block}
+
+</style>
+</head>
+<body>
+<div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap">
+  <div class="top"><a class="logo" href="#" aria-label="gofrance — accueil">gofrance</a><div class="meta"><b>Guide Self-Zone</b><span class="kicker">Paris 6ᵉ</span><a class="langsw" id="langsw" data-href="selfzone.html" href="selfzone.html"><svg class="lsflag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ffffff" stroke="#E6E6E6" stroke-width="1"/><circle cx="15" cy="10" r="5.5" fill="#0047A0"/><path d="M9.5,10 a5.5,5.5 0 0 1 11,0 a2.75,2.75 0 0 1 -5.5,0 a2.75,2.75 0 0 0 -5.5,0 Z" fill="#CD2E3A"/><g fill="#1A1A1A"><g transform="translate(5,4.8) rotate(-34)"><rect x="-2.5" y="-2.2" width="5" height="1"/><rect x="-2.5" y="-0.5" width="5" height="1"/><rect x="-2.5" y="1.2" width="5" height="1"/></g><g transform="translate(25,15.2) rotate(-34)"><rect x="-2.5" y="-2.2" width="2.1" height="1"/><rect x="0.4" y="-2.2" width="2.1" height="1"/><rect x="-2.5" y="-0.5" width="2.1" height="1"/><rect x="0.4" y="-0.5" width="2.1" height="1"/><rect x="-2.5" y="1.2" width="2.1" height="1"/><rect x="0.4" y="1.2" width="2.1" height="1"/></g></g></svg>한국어</a></div></div>
+  <div class="addrline"><strong>103 rue du Cherche-Midi, 75006 Paris</strong><span class="addr-btns"><button class="chip" type="button" id="copy">Copier l’adresse</button><a class="chip solid" id="maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=103+rue+du+Cherche-Midi+75006+Paris" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Itinéraire Google Maps</a></span></div>
+</header>
+<div class="band wrap" aria-hidden="true" style="padding:0"><i></i><i></i><i></i></div>
+<main class="wrap" id="app"></main>
+<dialog id="modal" aria-labelledby="modal-t"><form method="dialog" class="dlg-x"><button type="submit" aria-label="Fermer">×</button></form><div id="modal-body"></div></dialog>
+<script src="data-fr.js?v=1"></script>
+<script>
+(function(){
+var G=GUIDE,X=GX,app=document.getElementById('app'),ROMAN=['I','II','III'],checked={};
+var COL={visit:['#002395','#EEF1FA'],pack:['#1A1A1A','#F6F7FA'],exit:['#ED2939','#FDF1F1']};
+try{checked=JSON.parse(localStorage.getItem('gf-self-check')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('gf-self-check',JSON.stringify(checked))}catch(e){}}
+document.body.insertAdjacentHTML('beforeend',X.bottomNav(''));X.toTop();X.copyAddr(document.getElementById('copy'));
+var TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+
+function checklist(key,title,items,c,tint){
+  var d=items.filter(function(_,k){return checked[key+k]}).length;
+  return '<section class="check" style="--c:'+c+';--tint:'+tint+'" data-key="'+key+'"><div class="ch"><h2>'+title+'</h2><span class="count">'+d+' / '+items.length+'</span></div><ul>'+
+    items.map(function(it,k){var on=!!checked[key+k];
+      var ex='';
+      if(it.link) ex+='<a class="lk" href="'+it.link+'" target="_blank" rel="noopener">'+X.esc(it.linkT||'Ouvrir')+' →</a>';
+      if(it.kakao) ex+='<a class="lk solid" href="'+G.wa+'" target="_blank" rel="noopener">Photo pas encore envoyée ? Par WhatsApp →</a>';
+      if(it.events) ex+='<button class="evbtn" type="button" id="open-ev"><span class="evbtn-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg></span><span><b>Vérifier mes événements</b><span>Indiquez les poids — on vous dit ce qui est pour vous</span></span><span aria-hidden="true">→</span></button>';
+      if(it.img) ex+=X.photos(it);
+      return '<li'+(it.important?' class="imp"':'')+'><button class="ci" type="button" data-k="'+k+'" aria-pressed="'+on+'"><span class="box">'+TICK+'</span><span><b>'+(it.important?'<span class="flag-imp">Important</span>':'')+X.esc(it.t)+'</b>'+(it.fr?'<span class="fr">'+X.esc(it.fr)+'</span>':'')+'<small>'+X.esc(it.d).replace(/\n/g,'<br>')+'</small></span></button>'+(ex?'<div class="cextra">'+ex+'</div>':'')+'</li>';
+    }).join('')+'</ul></section>';
+}
+function steps(p){
+  return '<ol class="steps">'+p.steps.map(function(s,k){
+    return '<li><div class="sh"><span class="n">'+(k+1)+'</span><span><b>'+X.esc(s.t)+'</b><span class="fr">'+X.esc(s.fr)+'</span></span></div><div class="sb"><p>'+X.esc(s.d).replace(/\n/g,'<br>')+'</p>'+X.extras(s)+X.photos(s)+'</div></li>';
+  }).join('')+'</ol>';
+}
+function offer(o){
+  var cells=[],snack='';
+  o.list.forEach(function(x){var parts=x.split(' · '),t=parts[0],d=parts.slice(1).join(' · ');
+    if(t==='간식 꾸러미'){ var i=d.indexOf('. '); snack='<div class="snack"><img src="img/snacks.webp" alt="Panier de snacks avec l’étiquette Merci GoFrance" loading="lazy"><div><b>Panier de snacks</b><p>'+X.esc(d.slice(0,i+1))+'</p><span class="tag">'+X.esc(d.slice(i+2))+'</span></div></div>'; }
+    else cells.push('<li'+(t==='Toilettes'?' class="wide"':'')+'><b>'+X.esc(t)+'</b>'+X.esc(d)+'</li>');
+  });
+  return '<section class="offer"><h2>'+X.esc(o.t)+' <span class="fr">'+o.fr+'</span></h2>'+snack+'<ul>'+cells.join('')+'</ul></section>';
+}
+function coffee(c){
+  return '<section class="cafe" aria-labelledby="cafe-t"><div class="cafe-top"><span class="kicker">Go-Café · événement</span><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span></div>'+
+    '<div class="cafe-main"><div class="price"><span>€</span>6</div><div><h3 id="cafe-t">'+X.esc(c.t)+'</h3><p>'+X.esc(c.d)+'</p></div></div>'+
+    '<ol class="cafe-steps">'+c.steps.map(function(x,k){return '<li><span>'+(k+1)+'</span>'+X.esc(x)+'</li>'}).join('')+'</ol>'+
+    '<button class="cafe-link" type="button" data-modal="cafe">'+X.esc(c.linkT)+' <span aria-hidden="true">→</span></button></section>';
+}
+function evDialog(){
+  return '<dialog id="ev-dlg" aria-labelledby="ev-t"><form method="dialog" class="dlg-x"><button type="submit" aria-label="Fermer">×</button></form><section class="evx">'+
+    '<h3 id="ev-t">Vérifier mes événements</h3><p class="evx-lead">Indiquez le carton utilisé et le poids mesuré.<br>Le montant exact figurera sur la facture Gofrance.</p>'+
+    '<div id="ev-items" class="ev-items"></div><button type="button" class="chip ev-add" id="ev-add">＋ Ajouter un bagage</button>'+
+    '<div id="ev-out" class="ev-out" aria-live="polite"></div><p class="evx-note">Sur la base du poids réel (balance).</p></section></dialog>';
+}
+function bindEv(){
+  var dlg=document.getElementById('ev-dlg'),ob=document.getElementById('open-ev'); if(!dlg||!ob) return;
+  var list=document.getElementById('ev-items'),out=document.getElementById('ev-out'),items=[{t:'',kg:''}];
+  ob.addEventListener('click',function(){ if(dlg.showModal){dlg.showModal()} else {dlg.setAttribute('open','')} });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  function opts(sel){return '<option value="">Type de bagage</option>'+G.rates.map(function(r){return '<option value="'+r.kg+'"'+(sel===String(r.kg)?' selected':'')+'>Carton '+r.kg+' kg</option>'}).join('')+'<option value="own"'+(sel==='own'?' selected':'')+'>Carton apporté</option><option value="carrier"'+(sel==='carrier'?' selected':'')+'>Valise</option>'}
+  function draw(){
+    list.innerHTML=items.map(function(it,i){return '<div class="ev-row" data-i="'+i+'"><span class="ev-n">'+(i+1)+'</span><select data-k="t" aria-label="Type du bagage '+(i+1)+'">'+opts(it.t)+'</select><label class="ev-kg"><input data-k="kg" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="poids" value="'+it.kg+'" aria-label="Poids du bagage '+(i+1)+' en kg"><span>kg</span></label>'+(items.length>1?'<button type="button" class="ev-del" data-del="'+i+'" aria-label="Retirer le bagage '+(i+1)+'">×</button>':'<span></span>')+'</div>'}).join('');
+    calc();
+  }
+  function calc(){
+    var ready=items.filter(function(x){return x.t&&+x.kg>0});
+    if(!ready.length){out.innerHTML='<p class="ev-empty">Indiquez le type et le poids pour voir le résultat.</p>';return}
+    var total=0,snack=false,hasBox=false;
+    var maxBox=0;ready.forEach(function(x){var kg=+x.kg;total+=kg;var b=+x.t;if(x.t&&x.t!=='carrier'&&kg>maxBox)maxBox=kg;if(b){hasBox=true;if(b<=10&&kg<=14)snack=true}});
+    total=Math.round(total*10)/10;
+    var cafe=maxBox>=15;
+    var h='<p class="ev-sum">Bagages : '+ready.length+' · carton le plus lourd : '+(Math.round(maxBox*10)/10)+' kg</p>';
+    h+='<div class="ev-card'+(snack?' on':'')+'"><img src="img/snacks.webp" alt="" loading="lazy"><div><span class="ev-st">'+(snack?'C’est pour vous !':'Pas cette fois')+'</span><b>Panier de snacks</b><p>'+(snack?'Prenez-en un avant de partir.'+'<span class="ev-rule">Un par formulaire — pas de cumul entre accompagnants.</span>':'Offert avec un carton Gofrance 1–10 kg pesant 14 kg ou moins.')+'</p></div></div>';
+    h+='<div class="ev-card cafe'+(cafe?' on':'')+'"><span class="ev-cafe">€6</span><div><span class="ev-st">'+(cafe?'C’est pour vous !':'Pas cette fois')+'</span><b>Go-Café : 6 € pour votre café</b><p>'+(cafe?'Prenez un post-it Go-Café au bureau avant de partir. Au café, photographiez votre boisson avec votre avis et envoyez-nous la photo.':'Il suffit d’un carton de 15 kg ou plus.')+'</p>'+(cafe?'<button type="button" class="cafe-link" data-modal="cafe">Comment participer</button>':'')+'</div></div>';
+    h+='<div class="ev-card blog on"><span class="ev-blog" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></span><div><span class="ev-st">Ouvert à tous</span><b>Événement avis de blog</b><p>Participez quel que soit le poids de vos bagages.</p><a class="cafe-link blog-link" href="'+G.wa+'" target="_blank" rel="noopener">Demander comment participer</a></div></div>';
+    out.innerHTML=h;
+  }
+  list.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;items[+e.target.closest('.ev-row').dataset.i][k]=e.target.value;calc()});
+  list.addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;items[+e.target.closest('.ev-row').dataset.i][k]=e.target.value;calc()});
+  list.addEventListener('click',function(e){var d=e.target.closest('[data-del]');if(!d)return;items.splice(+d.dataset.del,1);draw()});
+  document.getElementById('ev-add').addEventListener('click',function(){items.push({t:'',kg:''});draw();var s=list.lastElementChild.querySelector('select');if(s)s.focus()});
+  draw();
+}
+function perksHTML(){
+  return '<div class="perks"><p class="pk-h">Nos petites attentions pour vous remercier</p>'+
+    '<div class="pk-body"><img src="img/snacks.webp" alt="Panier de snacks avec l’étiquette Merci GoFrance" loading="lazy"><div class="pk-rows">'+
+      '<div class="pk-row"><span class="pk">Snacks</span><p>Carton 1–10 kg et 14 kg max : un panier de snacks offert.</p></div>'+
+      '<div class="pk-row"><span class="pk cafe-k">Café 6 €</span><p>Un carton de 15 kg ou plus : 6 € offerts pour votre café.</p></div>'+
+    '</div></div>'+
+    '<small>Sur la base du poids réel (balance).</small>'+
+    '<button class="evbtn" type="button" id="open-ev" style="--c:#002395;--tint:#EEF1FA"><span class="evbtn-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg></span><span><b>Vérifier mes événements</b><span>Indiquez les poids — on vous dit ce qui est pour vous</span></span><span aria-hidden="true">→</span></button></div>';
+}
+
+function calcHTML(){
+  return '<div class="ask"><p><b>Combien coûtera votre envoi ?</b>Ajoutez vos cartons et valises pour voir le montant estimé.<br>On vous dit aussi si un événement vous concerne.</p><button class="ask-btn" type="button" id="open-calc">Estimer le prix de mon envoi</button></div>'+
+    '<dialog id="calc-dlg" aria-labelledby="calc-t"><form method="dialog" class="dlg-x"><button type="submit" aria-label="Fermer">×</button></form>'+calcBody()+'</dialog>';
+}
+function calcBody(){
+  return '<section class="calc"><h3 id="calc-t">Estimer le prix de mon envoi</h3>'+
+    '<p class="c-disc"><b>Montant hors remises.</b>Les remises (étudiant, etc.) sont appliquées sur la facture Gofrance.</p>'+
+    '<div id="c-items" class="c-items"></div>'+
+    '<div class="c-add"><button type="button" class="chip" data-add="box">＋ Carton</button><button type="button" class="chip" data-add="carrier">＋ Valise</button></div>'+
+    '<div class="res" id="c-res" aria-live="polite"></div>'+
+    '<div id="c-ev" class="c-ev" aria-live="polite"></div>'+
+    '<div class="c-must"><p class="c-must-h">À vérifier absolument</p><ol>'+
+      '<li><b>Les décimales passent toujours au kg supérieur</b>Pas d’arrondi au plus proche : on compte le kg suivant.<br>ex : 10.1 kg → 11 kg</li>'+
+      '<li><b>Mesurez après emballage, parties saillantes comprises</b>Si le carton est bombé, la mesure inclut la partie qui dépasse.</li>'+
+      '<li><b>Réglez après réception de la facture</b>Après vérification et mesure, nous vous envoyons la facture Gofrance. Merci de régler le montant indiqué dessus.</li>'+
+    '</ol></div>'+
+    '<div class="warn"><p>Le calcul retient le plus élevé du poids réel et du poids volumétrique (L×l×H÷5 000).</p><p>Valises : l’emballage spécial ajoute 2 kg au poids réel et au poids volumétrique.</p><p>Ce montant est une estimation — il peut changer après vérification et mesure.</p></div></section>';
+}
+function bindCalc(){
+  var list=document.getElementById('c-items'); if(!list) return;
+  var dlg=document.getElementById('calc-dlg'),ob=document.getElementById('open-calc'),R=document.getElementById('c-res'),EV=document.getElementById('c-ev');
+  ob.addEventListener('click',function(){ if(dlg.showModal){dlg.showModal()} else {dlg.setAttribute('open','')} });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  var items=[],seq=0;
+  function eur(n){n=Math.round(n*10)/10;return '€'+(n%1?n.toFixed(1):String(n))}
+  function heavyOf(kg){var t=[[60,55],[50,45],[40,35],[30,25],[25,10]];for(var i=0;i<t.length;i++)if(kg>=t[i][0])return t[i][1];return 0}
+  function boxOpts(sel){return '<option value="">Choisir un carton</option>'+G.rates.map(function(r){return '<option value="'+r.kg+'"'+(String(sel)===String(r.kg)?' selected':'')+'>Carton '+r.kg+' kg ('+r.size+')</option>'}).join('')+'<option value="own"'+(sel==='own'?' selected':'')+'>Carton apporté (sans frais de carton)</option>'}
+  function add(type){items.push({id:++seq,type:type,box:'',l:'',w:'',h:'',kg:''});draw();var last=list.lastElementChild;if(last){var f=last.querySelector(type==='box'?'select':'input');if(f)f.focus()}}
+  function draw(){
+    list.innerHTML=items.map(function(it,i){
+      var n=items.filter(function(x,k){return k<=i&&x.type===it.type}).length;
+      return '<div class="c-item" data-id="'+it.id+'"><div class="c-ih"><span class="c-tag '+it.type+'">'+(it.type==='box'?'Carton '+n:'Valise '+n)+'</span>'+(items.length>1?'<button type="button" class="c-del" data-del="'+it.id+'" aria-label="Retirer ce bagage">Retirer</button>':'')+'</div>'+
+      (it.type==='box'?'<label class="wide">Carton utilisé<select data-k="box">'+boxOpts(it.box)+'</select></label>':'')+
+      '<div class="grid"><label>Longueur cm<input data-k="l" type="number" inputmode="decimal" min="1" value="'+it.l+'"></label><label>Largeur cm<input data-k="w" type="number" inputmode="decimal" min="1" value="'+it.w+'"></label><label>Hauteur cm<input data-k="h" type="number" inputmode="decimal" min="1" value="'+it.h+'"></label></div>'+
+      '<p class="c-hint">'+(it.type==='box'?'Mesures après emballage, parties saillantes comprises':'Dimensions extérieures max, roues et poignées comprises')+'</p>'+
+      '<label class="wide">'+(it.type==='box'?'Poids mesuré kg':'Poids de la valise kg (avant emballage)')+'<input data-k="kg" type="number" inputmode="decimal" min="0.1" step="0.1" value="'+it.kg+'"></label>'+
+      '<p class="c-line" data-line="'+it.id+'"></p></div>';
+    }).join('');
+    calc();
+  }
+  function one(it){
+    var l=+it.l,w=+it.w,h=+it.h,kg=+it.kg;
+    if(!(l>0&&w>0&&h>0&&kg>0)) return null;
+    var vol=l*w*h/5000,add=it.type==='carrier'?2:0,a=kg+add,v=vol+add,bill=Math.max(1,Math.ceil(Math.max(a,v)-1e-9)),o={kg:kg,bill:bill,volWin:v>a,raw:Math.max(a,v)};
+    if(it.type==='box'){
+      if(bill>30){o.err='Calculé à '+bill+' kg. Au-delà de 30 kg par carton, contactez-nous.';return o}
+      var r=G.rates.filter(function(x){return String(x.kg)===it.box})[0];
+      o.ship=G.tariff[bill-1];o.box=r?r.box:0;o.boxKg=r?r.kg:null;o.noBox=!it.box;
+    } else {
+      if(bill>42){o.err='Calculé à '+bill+' kg. Au-delà de 42 kg par valise, contactez-nous.';return o}
+      if(bill<10) bill=o.bill=10;
+      o.ship=G.carrier[bill-10][1];o.box=0;
+    }
+    o.heavy=heavyOf(bill);o.sum=o.ship+o.heavy+o.box;return o;
+  }
+  function calc(){
+    var maxBox=0,total=0,ok=0,actual=0,snack=false,anyErr=false,missing=0,boxIn=false;
+    items.forEach(function(it){
+      var o=one(it),el=list.querySelector('[data-line="'+it.id+'"]');
+      if(!o){el.innerHTML='<span class="empty">Renseignez les dimensions et le poids.</span>';missing++;return}
+      if(o.err){el.innerHTML='<span class="warnline">'+o.err+'</span>';anyErr=true;return}
+      ok++;total+=o.sum;actual+=o.kg;if(it.type==='box'&&o.kg>maxBox)maxBox=o.kg;
+      if(it.type==='box'&&o.boxKg&&o.boxKg<=10&&o.kg<=14) snack=true;
+      if(it.type==='box') boxIn=true;
+      el.innerHTML=(it.type==='carrier'?'après emballage ':'')+(o.volWin?'poids vol.':'poids réel')+' '+(Math.floor(o.raw*10)/10).toFixed(1)+' kg → arrondi <b>'+o.bill+' kg</b> · expédition '+eur(o.ship)+(o.heavy?' · suppl. poids lourd '+eur(o.heavy):'')+(it.type==='box'?(o.noBox?' · carton non choisi':' · carton '+eur(o.box)):'')+'<strong>'+eur(o.sum)+'</strong>';
+    });
+    if(!ok){R.innerHTML='<span class="empty">Renseignez dimensions et poids pour voir l’estimation.</span>';EV.innerHTML='';return}
+    R.innerHTML='<div class="r"><span>Bagages calculés</span><span>'+ok+(missing||anyErr?' (les autres : à compléter)':'')+'</span></div><div class="tot"><b>Montant estimé</b><strong>'+eur(total)+'</strong></div><p class="c-tot-note">Estimation hors remises · remises et paiement précisés sur la facture Gofrance</p>';
+    var nOn=(snack?1:0)+(maxBox>=15?1:0);
+    var ev='<div class="c-ev-h"><span class="c-ev-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg></span><b>Vos événements</b>'+(nOn?'<span class="c-ev-n">'+nOn+' pour vous</span>':'<span class="c-ev-n off">aucun pour l’instant</span>')+'</div>';
+    ev+= snack?'<div class="c-evi on"><img src="img/snacks.webp" alt="" loading="lazy"><div><b>Panier de snacks : pour vous !</b><span>Carton 1–10 kg et 14 kg max — prenez-en un en partant.</span><span class="ev-rule">Un par formulaire — pas de cumul entre accompagnants.</span></div></div>'
+      : (boxIn?'<div class="c-evi"><div><b>Panier de snacks</b><span>Offert avec un carton Gofrance 1–10 kg pesant 14 kg ou moins.</span></div></div>':'');
+        ev+= maxBox>=15?'<div class="c-evi on cafe"><span class="c-cafe">€6</span><div><b>Go-Café : 6 € offerts — pour vous !</b><span>Pour tout carton de 15 kg ou plus. Envoyez-nous la photo de votre boisson avec le post-it.</span><br><button type="button" class="cafe-link" data-modal="cafe">Comment participer</button></div></div>'
+      : '<div class="c-evi cafe"><span class="c-cafe">€6</span><div><b>Go-Café : 6 € pour votre café</b><span>Il suffit d’un carton de 15 kg ou plus.'+(boxIn?' Votre carton le plus lourd : '+(Math.round(maxBox*10)/10)+' kg.':'')+'</span></div></div>';
+    EV.innerHTML=ev; EV.classList.toggle('has',nOn>0);
+    if(nOn) R.insertAdjacentHTML('beforeend','<p class="c-ev-jump"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"9\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z\"/></svg>Événements pour vous : '+nOn+' ↓</p>');
+  }
+  list.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;var id=+e.target.closest('.c-item').dataset.id;var it=items.filter(function(x){return x.id===id})[0];it[k]=e.target.value;
+    if(k==='box'){var r=G.rates.filter(function(x){return String(x.kg)===it.box})[0];if(r&&r.size&&!it.l&&!it.w&&!it.h){var d=r.size.split('·');it.l=d[0];it.w=d[1];it.h=d[2];var c=e.target.closest('.c-item');c.querySelector('[data-k="l"]').value=d[0];c.querySelector('[data-k="w"]').value=d[1];c.querySelector('[data-k="h"]').value=d[2];}}
+    calc();});
+  list.addEventListener('change',function(e){if(e.target.dataset.k==='box'){list.dispatchEvent(new Event('input'));}});
+  list.addEventListener('click',function(e){var d=e.target.closest('[data-del]');if(!d)return;items=items.filter(function(x){return x.id!==+d.dataset.del});draw();});
+  dlg.addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b)add(b.dataset.add);});
+  add('box');
+}
+function modalHTML(kind){
+  var e=X.esc;
+  if(kind==='rates'){
+    var POP=[3,5,10,15,20];
+    var rows=G.tariff.map(function(v,k){var kg=k+1,pop=POP.indexOf(kg)>-1;return '<tr'+(pop?' class="pop"':'')+'><td>'+kg+'kg'+(pop?' <i>populaire</i>':'')+'</td><td>€'+v+'</td></tr>'}).join('');
+    return '<h2 id="modal-t">Tous les tarifs cartons</h2><p class="mnote">Tarifs au départ du bureau de Paris. Le poids facturé est le plus élevé du poids réel et du poids volumétrique ; les décimales passent au kg supérieur (10.1 kg → 11 kg).</p>'+
+      '<div class="tbl mrate"><table><thead><tr><th>Poids facturé</th><th>Expédition</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<h3>Prix des cartons</h3><div class="kv">'+G.boxSale.map(function(r){return '<div><span>'+e(r[0])+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div>'+
+      '<h3>Supplément poids lourd (par carton)</h3><div class="kv">'+G.heavy.map(function(r){return '<div><span>'+r[0]+'</span><b>+'+r[1]+'</b></div>'}).join('')+'</div>';
+  }
+  if(kind==='carrier'){
+    var rows=G.carrier.map(function(r){return '<tr><td>'+r[0]+'kg</td><td>€'+r[1]+'</td></tr>'}).join('');
+    return '<h2 id="modal-t">Tarifs valises</h2><p class="mnote">Tarifs au départ du bureau de Paris. Pas de limite de taille — expédition possible à partir de 10 kg.</p>'+
+      '<div class="cnote"><div><b>Emballage gratuit</b>Gofrance emballe votre valise (emballage spécial) sans frais.</div><div><b>+2 kg d’emballage</b>2 kg s’ajoutent au poids réel et au poids volumétrique. ex : valise de 17 kg → tarif 19 kg</div><div><b>Le plus élevé des deux poids</b>Comme pour les cartons, c’est le poids le plus élevé (réel ou volumétrique) qui compte.</div></div>'+
+      '<h3>Envoyer une valise</h3><ol class="msteps blue"><li><span>1</span><div><b>Apportez la valise telle quelle</b>Pas besoin de la remettre en carton.</div></li><li><span>2</span><div><b>Remplissez un post-it jaune</b>Notez nom, dimensions, poids et mode de paiement sur un post-it jaune et collez-le sur la valise.<div class="mpost">'+X.postitCarrier()+'</div></div></li><li><span>3</span><div><b>Envoyez une photo</b>Gofrance emballe, mesure, puis vous communique les frais d’expédition.</div></li></ol>'+
+      '<p class="mnote">Pour une valise de valeur (plus de 300 €), venez de préférence quand un membre de l’équipe est présent.</p>'+
+      '<h3>Mesurer sa valise</h3><p class="mnote">Mesurez les plus grandes dimensions extérieures en <b>cm</b>, parties saillantes comprises : roues, poignée, poignées latérales.</p>'+
+      '<div class="measure"><svg viewBox="0 0 330 200" class="msvg" role="img" aria-label="Où mesurer longueur, largeur et hauteur de la valise"><rect x="18" y="46" width="78" height="118" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><path d="M44 46v-8h26v8" fill="none" stroke="#1A1A1A" stroke-width="1.6"/><rect x="96" y="80" width="5" height="30" rx="2" fill="#1A1A1A"/><line x1="34" y1="58" x2="34" y2="152" stroke="#E6E6E6" stroke-width="1.4"/><line x1="57" y1="58" x2="57" y2="152" stroke="#E6E6E6" stroke-width="1.4"/><line x1="80" y1="58" x2="80" y2="152" stroke="#E6E6E6" stroke-width="1.4"/><circle cx="30" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><circle cx="84" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><line x1="18" y1="104" x2="101" y2="104" stroke="#ED2939" stroke-width="2"/><path d="M24 99l-6 5 6 5M95 99l6 5-6 5" fill="none" stroke="#ED2939" stroke-width="2"/><text x="59" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#002395">① Longueur</text><rect x="144" y="46" width="40" height="118" rx="7" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><line x1="164" y1="46" x2="164" y2="164" stroke="#1A1A1A" stroke-width="1.2"/><rect x="184" y="70" width="5" height="34" rx="2" fill="#1A1A1A"/><circle cx="152" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><circle cx="176" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><line x1="144" y1="134" x2="189" y2="134" stroke="#ED2939" stroke-width="2"/><path d="M150 129l-6 5 6 5M183 129l6 5-6 5" fill="none" stroke="#ED2939" stroke-width="2"/><text x="166" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#002395">② Largeur</text><rect x="232" y="62" width="62" height="102" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><path d="M250 62V14h26v48" fill="none" stroke="#1A1A1A" stroke-width="1.6"/><line x1="246" y1="14" x2="280" y2="14" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/><circle cx="243" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><circle cx="283" cy="171" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/><line x1="312" y1="12" x2="312" y2="177" stroke="#ED2939" stroke-width="2"/><path d="M307 18l5-6 5 6M307 171l5 6 5-6" fill="none" stroke="#ED2939" stroke-width="2"/><line x1="282" y1="12" x2="318" y2="12" stroke="#ED2939" stroke-width="1" stroke-dasharray="3 3"/><line x1="290" y1="177" x2="318" y2="177" stroke="#ED2939" stroke-width="1" stroke-dasharray="3 3"/><text x="270" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#002395">③ Hauteur</text></svg></div>'+
+      '<div class="mdims"><div><span>1</span><b>Longueur</b>la partie la plus large,<br>saillies comprises</div><div><span>2</span><b>Largeur</b>l’épaisseur, de l’avant<br>à l’arrière</div><div><span>3</span><b>Hauteur</b>du bas des roues<br>au haut de la poignée</div></div>'+
+      '<div class="mplus"><b>L’emballage ajoute 2 kg</b><p>La valise part avec un emballage spécial : 2 kg s’ajoutent au poids réel mesuré et au poids volumétrique.</p><div class="mex"><span>ex : poids réel 23.7 kg</span><span aria-hidden="true">→</span><strong>25.7 kg après emballage</strong></div></div>'+
+      '<p class="mnote">Posez la valise debout sur un sol plat pour mesurer plus précisément.</p>'+
+      '<h3>Tarifs par poids</h3>'+
+      '<div class="tbl mrate"><table><thead><tr><th>Poids après emballage</th><th>Expédition</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="mnote">€78 pour 10 kg, puis +€6.5 par kg.</p>'+
+      '<h3>Supplément poids lourd (par valise)</h3><div class="kv">'+G.heavy.map(function(r){return '<div><span>'+r[0]+'</span><b>+'+r[1]+'</b></div>'}).join('')+'</div>'+
+      '<p class="mnote">ex : valise de 28 kg → €195 + €10 = €205</p>';
+  }
+  if(kind==='cafe'){
+    var cf=G.cafe;
+    return '<span class="kicker">Go-Café</span><h2 id="modal-t">Un café offert — 6 €</h2><div class="mtarget"><b>Qui peut participer</b>'+e(cf.target)+'</div>'+
+      '<ol class="msteps">'+cf.steps.map(function(x,k){return '<li><span>'+(k+1)+'</span><div><b>'+e(x[0])+'</b>'+e(x[1])+'</div></li>'}).join('')+'</ol>'+
+      '<h3>Exemples de photos</h3><div class="mphotos">'+[1,2,3].map(function(n){return '<img src="img/cafe'+n+'.webp" alt="Exemple de photo Go-Café '+n+'" loading="lazy">'}).join('')+'</div>'+
+      '<h3>Versement</h3><p class="mnote">'+e(cf.payout)+'</p><p class="mwarn">'+e(cf.note).replace(/\n/g,'<br>')+'</p>'+
+      '<a class="ask-btn" href="'+G.wa+'" target="_blank" rel="noopener">Envoyer ma photo par WhatsApp</a>';
+  }
+  return '';
+}
+var modal=document.getElementById('modal');
+function openModal(kind){ document.getElementById('modal-body').innerHTML=modalHTML(kind); if(modal.showModal){modal.showModal()} else {modal.setAttribute('open','')} modal.scrollTop=0; }
+modal.addEventListener('click',function(e){ if(e.target===modal) modal.close(); });
+document.addEventListener('click',function(e){ var t=e.target.closest('[data-modal]'); if(t){ e.preventDefault(); openModal(t.getAttribute('data-modal')); } });
+function bind(){
+  app.querySelectorAll('.check').forEach(function(sec){
+    var key=sec.dataset.key;
+    sec.querySelectorAll('.ci').forEach(function(b){b.addEventListener('click',function(){
+      var k=key+b.dataset.k; checked[k]=!checked[k]; save();
+      b.setAttribute('aria-pressed',checked[k]?'true':'false');
+      sec.querySelector('.count').textContent=sec.querySelectorAll('.ci[aria-pressed="true"]').length+' / '+sec.querySelectorAll('.ci').length;
+    })});
+  });
+}
+function home(){
+  var h='<div class="vh"><span class="kicker">Bienvenue · Self-Zone</span><h1>Bienvenue dans la Self-Zone Gofrance</h1><p>Un espace où vous choisissez et emballez vos cartons vous-même.<br>Vérifiez la liste ci-dessous avant de venir, puis suivez le guide étape par étape.</p></div>';
+  h+=checklist('bv','Avant de venir',G.beforeVisit,'#002395','#EEF1FA');
+  var ICO={visit:'<path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-7h6v7"/>',pack:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',exit:'<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>'};
+  var SUB={visit:'Du portail bleu au bureau · 6 étapes',pack:'Du carton au post-it · 4 étapes',exit:'4 points avant de partir'};
+  h+='<section class="acts"><div class="acts-h"><span class="kicker">Le guide</span><b>Étape par étape</b></div>'+G.parts.map(function(p,i){
+    return '<a class="act" href="#'+p.id+'" style="--c:'+COL[p.id][0]+'"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[p.id]+'</svg></span><span class="at"><span class="ak">'+['I','II','III'][i]+' · '+p.fr+'</span><b>'+X.esc(p.title)+'</b><span class="d">'+SUB[p.id]+'</span></span><span class="ar" aria-hidden="true">→</span></a>';
+  }).join('')+'</section>';
+  app.innerHTML='<section class="view">'+h+'</section>'; bind(); X.setNav(''); window.scrollTo(0,0);
+}
+function detail(id){
+  var i=G.parts.findIndex(function(p){return p.id===id}),p=G.parts[i],nx=G.parts[i+1],h='';
+  h+='<a class="home-link" href="#">← Accueil</a><div class="vh"><span class="kicker">'+ROMAN[i]+' · '+p.fr+'</span><h1>'+X.esc(p.title)+'</h1><p>'+X.esc(p.lead).replace(/\n/g,'<br>')+'</p></div>';
+  if(id==='visit'){ h+=steps(p); }
+  else if(id==='pack'){ h+='<button class="carrier-card" type="button" data-modal="carrier"><span class="ci2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 6V3.5h6V6M9 20v1.5M15 20v1.5M10 10v6M14 10v6"/></svg></span><span><b>Vous envoyez une valise ?</b><span class="d">Apportez-la telle quelle et collez un post-it jaune · emballage gratuit</span></span><span class="ar" aria-hidden="true">→</span></button>'+steps(p)+offer(p.offer)+perksHTML()+coffee(p.coffee)+evDialog(); }
+  else {
+    h+=checklist('bl','Derniers points à vérifier',p.steps,'#ED2939','#FDF1F1')+X.pay()+evDialog();
+    h+='<div class="bye"><span class="logo" aria-hidden="true">gofrance</span><b>Merci d’avoir choisi Gofrance</b><p>On s’occupe de vos bagages jusqu’en Corée. Rentrez bien !</p><span class="fr">Merci et à très bientôt !</span></div>';
+  }
+  if(nx) h+='<a class="next" href="#'+nx.id+'"><span>Suivant · '+X.esc(nx.title)+'</span><span>→</span></a>';
+  app.innerHTML='<section class="view">'+h+'</section>'; var slot=app.querySelector('.calc-slot'); if(slot) slot.outerHTML=calcHTML(); var ps=app.querySelector('.perks-slot'); if(ps) ps.outerHTML=perksHTML(); bind(); bindCalc(); bindEv(); X.setNav(id); window.scrollTo(0,0);
+}
+function go(){var h=location.hash.slice(1); if(!h&&/#$/.test(location.href)&&history.replaceState){history.replaceState(null,'',location.pathname+location.search)} if(G.parts.some(function(p){return p.id===h})) detail(h); else home();}
+window.addEventListener('hashchange',go); go();
+})();
+</script>
+<footer style="max-width:720px;margin:48px auto 0;padding:18px 20px 40px;border-top:1px solid #e0ddd8;font-size:12px;color:#777;line-height:1.9"><span style="font-family:'Parisienne',cursive;font-size:17px;color:#222">gofrance</span> · Gofrance International · Eunmi Yoon<br>FR 103 rue du Cherche-Midi, 75006 Paris<br>KR 54-140 Hongjecheon-ro, Seodaemun-gu, Séoul (bureau 401)<br>N° d’entreprise (Corée) 606-86-63165 · gofran.co.kr<br>Contact <a href="http://pf.kakao.com/_qMxfxjn/chat" target="_blank" rel="noopener">KakaoTalk Gofrance</a> · <a href="https://wa.me/33695690215" target="_blank" rel="noopener">WhatsApp Gofrance</a></footer>
+<script>document.getElementById("langsw").addEventListener("click",function(){this.href=this.getAttribute("data-href")+location.hash});</script>
+</body>
+</html>
