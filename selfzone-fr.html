@@ -357,8 +357,10 @@ h1,h2,h3{letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
 .msteps{gap:14px}
 .msteps li>span,.mdims span{font-weight:400}
 dialog#modal,dialog#calc-dlg{border-radius:22px}
-/* bottom menu: labels lighter */
-.bnav a{font-size:.8rem}
+/* bottom menu: dark, readable labels */
+.bnav a{font-size:.88rem;color:var(--ink);font-weight:700!important}
+.bnav svg{stroke-width:2}
+.bnav a.talk{font-weight:700!important}
 
 /* multi-item estimator */
 .c-disc{background:var(--rouge-tint);border-radius:14px;padding:12px 16px;font-size:.9rem;color:var(--mute);line-height:1.7}
