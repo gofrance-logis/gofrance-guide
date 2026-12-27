@@ -493,7 +493,7 @@ dialog#ev-dlg::backdrop{background:rgba(10,20,50,.45)}
 <div class="band wrap" aria-hidden="true" style="padding:0"><i></i><i></i><i></i></div>
 <main class="wrap" id="app"></main>
 <dialog id="modal" aria-labelledby="modal-t"><form method="dialog" class="dlg-x"><button type="submit" aria-label="Fermer">×</button></form><div id="modal-body"></div></dialog>
-<script src="data-fr.js?v=1"></script>
+<script src="data-fr.js?v=9"></script>
 <script>
 (function(){
 var G=GUIDE,X=GX,app=document.getElementById('app'),ROMAN=['I','II','III'],checked={};
@@ -675,7 +675,8 @@ function modalHTML(kind){
       '<h3>Supplément poids lourd (par carton)</h3><div class="kv">'+G.heavy.map(function(r){return '<div><span>'+r[0]+'</span><b>+'+r[1]+'</b></div>'}).join('')+'</div>';
   }
   if(kind==='carrier'){
-    var rows=G.carrier.map(function(r){return '<tr><td>'+r[0]+'kg</td><td>€'+r[1]+'</td></tr>'}).join('');
+    var bands=[[10,14],[15,19],[20,24],[25,29],[30,34],[35,39],[40,42]];
+    var rows=bands.map(function(b){var lo=G.carrier[b[0]-10][1],hi=G.carrier[b[1]-10][1];return '<tr><td>'+b[0]+'–'+b[1]+' kg</td><td>€'+lo+' – €'+hi+'</td></tr>'}).join('');
     return '<h2 id="modal-t">Tarifs valises</h2><p class="mnote">Tarifs au départ du bureau de Paris. Pas de limite de taille — expédition possible à partir de 10 kg.</p>'+
       '<div class="cnote"><div><b>Emballage gratuit</b>Gofrance emballe votre valise (emballage spécial) sans frais.</div><div><b>+2 kg d’emballage</b>2 kg s’ajoutent au poids réel et au poids volumétrique. ex : valise de 17 kg → tarif 19 kg</div><div><b>Le plus élevé des deux poids</b>Comme pour les cartons, c’est le poids le plus élevé (réel ou volumétrique) qui compte.</div></div>'+
       '<h3>Envoyer une valise</h3><ol class="msteps blue"><li><span>1</span><div><b>Apportez la valise telle quelle</b>Pas besoin de la remettre en carton.</div></li><li><span>2</span><div><b>Remplissez un post-it jaune</b>Notez nom, dimensions, poids et mode de paiement sur un post-it jaune et collez-le sur la valise.<div class="mpost">'+X.postitCarrier()+'</div></div></li><li><span>3</span><div><b>Envoyez une photo</b>Gofrance emballe, mesure, puis vous communique les frais d’expédition.</div></li></ol>'+
@@ -731,7 +732,9 @@ function detail(id){
   if(id==='visit'){ h+=steps(p); }
   else if(id==='pack'){ h+='<button class="carrier-card" type="button" data-modal="carrier"><span class="ci2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 6V3.5h6V6M9 20v1.5M15 20v1.5M10 10v6M14 10v6"/></svg></span><span><b>Vous envoyez une valise ?</b><span class="d">Apportez-la telle quelle et collez un post-it jaune · emballage gratuit</span></span><span class="ar" aria-hidden="true">→</span></button>'+steps(p)+offer(p.offer)+perksHTML()+coffee(p.coffee)+evDialog(); }
   else {
-    h+=checklist('bl','Derniers points à vérifier',p.steps,'#ED2939','#FDF1F1')+X.pay()+evDialog();
+    h+=checklist('bl','Derniers points à vérifier',p.steps,'#ED2939','#FDF1F1');
+    h+='<div class="sendk"><span class="sendk-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M6.5 15h4"/></svg></span><div><b>Pas besoin de payer tout de suite</b><p>Après vérification et pesée, Gofrance vous envoie la facture par KakaoTalk ou WhatsApp.<br>Merci de régler une fois la facture reçue.</p></div></div>';
+    h+=X.pay()+evDialog();
     h+='<div class="bye"><span class="logo" aria-hidden="true">gofrance</span><b>Merci d’avoir choisi Gofrance</b><p>On s’occupe de vos bagages jusqu’en Corée. Rentrez bien !</p><span class="fr">Merci et à très bientôt !</span></div>';
   }
   if(nx) h+='<a class="next" href="#'+nx.id+'"><span>Suivant · '+X.esc(nx.title)+'</span><span>→</span></a>';

@@ -493,7 +493,7 @@ dialog#ev-dlg::backdrop{background:rgba(10,20,50,.45)}
 <div class="band wrap" aria-hidden="true" style="padding:0"><i></i><i></i><i></i></div>
 <main class="wrap" id="app"></main>
 <dialog id="modal" aria-labelledby="modal-t"><form method="dialog" class="dlg-x"><button type="submit" aria-label="닫기">×</button></form><div id="modal-body"></div></dialog>
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script>
 (function(){
 var G=GUIDE,X=GX,app=document.getElementById('app'),ROMAN=['I','II','III'],checked={};
@@ -675,7 +675,8 @@ function modalHTML(kind){
       '<h3>헤비차지 (한 박스 무게 기준)</h3><div class="kv">'+G.heavy.map(function(r){return '<div><span>'+r[0]+'</span><b>+'+r[1]+'</b></div>'}).join('')+'</div>';
   }
   if(kind==='carrier'){
-    var rows=G.carrier.map(function(r){return '<tr><td>'+r[0]+'kg</td><td>€'+r[1]+'</td></tr>'}).join('');
+    var bands=[[10,14],[15,19],[20,24],[25,29],[30,34],[35,39],[40,42]];
+    var rows=bands.map(function(b){var lo=G.carrier[b[0]-10][1],hi=G.carrier[b[1]-10][1];return '<tr><td>'+b[0]+'–'+b[1]+'kg</td><td>€'+lo+' – €'+hi+'</td></tr>'}).join('');
     return '<h2 id="modal-t">캐리어 배송 가격</h2><p class="mnote">파리 사무실 기준이에요. 캐리어 크기 제한은 없고, 10kg부터 보내실 수 있어요.</p>'+
       '<div class="cnote"><div><b>포장은 무료</b>캐리어는 고프랑이 특수포장해서 보내드려요. 포장비는 받지 않아요.</div><div><b>포장 무게 +2kg</b>실무게와 부피무게 모두 2kg씩 더해져요. 예) 실제 17kg 캐리어 → 19kg 요금</div><div><b>부피와 무게 중 큰 쪽</b>캐리어도 부피와 무게 중 더 무거운 쪽 요금이 적용돼요.</div></div>'+
       '<h3>캐리어로 보내는 법</h3><ol class="msteps blue"><li><span>1</span><div><b>캐리어 그대로 가져오기</b>박스에 다시 담지 않으셔도 돼요.</div></li><li><span>2</span><div><b>노란 포스트잇 쓰고 붙이기</b>박스와 같은 노란 포스트잇에 이름·크기·무게·결제 방법을 적어 캐리어에 붙여 주세요.<div class="mpost">'+X.postitCarrier()+'</div></div></li><li><span>3</span><div><b>사진 찍어 카톡으로 보내기</b>고프랑이 특수포장·계측한 뒤 배송비를 안내드려요.</div></li></ol>'+
@@ -731,7 +732,9 @@ function detail(id){
   if(id==='visit'){ h+=steps(p); }
   else if(id==='pack'){ h+='<button class="carrier-card" type="button" data-modal="carrier"><span class="ci2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9 6V3.5h6V6M9 20v1.5M15 20v1.5M10 10v6M14 10v6"/></svg></span><span><b>캐리어로 보내시나요?</b><span class="d">그대로 가져와 노란 포스트잇만 붙이면 돼요 · 포장은 무료</span></span><span class="ar" aria-hidden="true">→</span></button>'+steps(p)+offer(p.offer)+perksHTML()+coffee(p.coffee)+evDialog(); }
   else {
-    h+=checklist('bl','나가기 전에 확인',p.steps,'#ED2939','#FDF1F1')+X.pay()+evDialog();
+    h+=checklist('bl','나가기 전에 확인',p.steps,'#ED2939','#FDF1F1');
+    h+='<div class="sendk"><span class="sendk-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M6.5 15h4"/></svg></span><div><b>결제는 지금 하지 않으셔도 돼요</b><p>직원이 검수·계측한 뒤 카톡으로 고프랑 청구서를 보내드려요.<br>결제는 청구서를 받은 다음에 해 주세요.</p></div></div>';
+    h+=X.pay()+evDialog();
     h+='<div class="bye"><span class="logo" aria-hidden="true">gofrance</span><b>오늘도 고프랑을 이용해 주셔서 감사해요</b><p>짐은 저희가 한국까지 잘 보내드릴게요. 조심히 들어가세요.</p><span class="fr">Merci et à bientôt !</span></div>';
   }
   if(nx) h+='<a class="next" href="#'+nx.id+'"><span>다음 · '+X.esc(nx.title)+'</span><span>→</span></a>';
