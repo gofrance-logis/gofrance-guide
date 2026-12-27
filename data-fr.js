@@ -11,7 +11,7 @@ window.GUIDE = {
     { k: "button", t: "Le portail bleu s’ouvre avec le bouton blanc à droite", d: "En sortant, le portail ne s’ouvre pas tout seul." }
   ],
   beforeVisit: [
-    { t: "J’ai confirmé la date et l’heure de ma visite", d: "Visite sur rendez-vous uniquement. Si votre horaire change, prévenez-nous à l’avance par WhatsApp ou KakaoTalk." },
+    { t: "En cas de retard ou de changement d’horaire, prévenez-nous tout de suite", d: "Visite sur rendez-vous uniquement. Prévenez-nous à l’avance et nous ajusterons l’horaire.", link: "https://wa.me/33695690215", linkT: "Nous prévenir sur WhatsApp" },
     { t: "Apportez seulement vos affaires", d: "Ruban adhésif, ciseaux, mètre et balance sont déjà dans la Self-zone. Inutile d’apporter votre matériel d’emballage." },
     { t: "J’ai retiré les objets interdits", d: "Appareils électroniques (ordinateur, téléphone…), batteries, aérosols et gaz, produits carnés (saucisson, jambon, saucisses…) ne peuvent pas être expédiés. Vérifiez bien avant d’emballer.", link: "https://gofran.co.kr/Information/?bmode=view&idx=780673", linkT: "Voir les objets interdits", important: true }
   ],
